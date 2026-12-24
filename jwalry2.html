@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silver Charm Studio — 925 BIS Hallmarked Sterling Silver & Vermeil Jewelry</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#19110E',
+                        espresso: '#221713',
+                        espressoCard: '#261A16',
+                        terracotta: '#9C4426',
+                        terracottaRich: '#B35231',
+                        cream: '#F6F1EA',
+                        creamDark: '#EBE3D7',
+                        champagne: '#E3C79B',
+                        champagneMuted: '#B8A28A',
+                        hairlineDark: '#362721',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean invisible scrollbars for mobile horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle Dark Silk Drape Gradient Texture */
+        .bg-silk-drape {
+            background-color: #19110E;
+            background-image: 
+                radial-gradient(ellipse 80% 50% at 20% 15%, rgba(156, 68, 38, 0.16), transparent 60%),
+                radial-gradient(ellipse 70% 60% at 85% 40%, rgba(227, 199, 155, 0.08), transparent 65%),
+                radial-gradient(ellipse 90% 50% at 50% 85%, rgba(179, 82, 49, 0.14), transparent 70%);
+        }
+
+        /* Marble-Textured Luxury Pill Button */
+        .btn-marble {
+            background: linear-gradient(135deg, #F6F1EA 0%, #D9C3AE 35%, #8F7664 68%, #E3C79B 100%);
+            box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+        }
+        .btn-marble:hover {
+            background: linear-gradient(135deg, #FFFFFF 0%, #E3C79B 45%, #A38772 80%, #F6F1EA 100%);
+        }
+
+        /* Smooth editorial image hover zoom */
+        .zoom-editorial {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .zoom-editorial {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-silk-drape text-cream font-sans antialiased selection:bg-terracottaRich selection:text-cream overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. TOP EDITORIAL NAVIGATION BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-hairlineDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[74px] gap-4">
+                
+                <!-- Left: 'Silver Charm+' Serif Wordmark -->
+                <a href="#" class="flex items-baseline gap-1 shrink-0 group">
+                    <span class="font-serif font-semibold text-2xl sm:text-[28px] tracking-tight text-cream group-hover:text-champagne transition-colors">
+                        Silver Charm
+                    </span>
+                    <span class="text-champagne font-serif text-lg sm:text-xl leading-none">+</span>
+                </a>
+
+                <!-- Center: Editorial Links ('COLLECTIONS', 'INSPIRATION', 'SHOP', 'ABOUT US') -->
+                <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-[11px] font-medium tracking-[0.2em] uppercase text-champagneMuted">
+                    <a href="#collections" class="hover:text-champagne transition-colors">Collections</a>
+                    <a href="#inspiration" class="hover:text-champagne transition-colors">Inspiration</a>
+                    <a href="#collections" class="hover:text-champagne transition-colors">Shop</a>
+                    <a href="#about-studio" class="hover:text-champagne transition-colors">About Us</a>
+                </nav>
+
+                <!-- Right: Live Search Toggle, Bag Drawer Badge & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button 
+                        onclick="toggleSearchOverlay()" 
+                        aria-label="Toggle Search"
+                        class="w-9 h-9 rounded-full border border-hairlineDark hover:border-champagne bg-espresso/80 flex items-center justify-center text-cream hover:text-champagne text-xs transition-colors"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                    <button 
+                        onclick="toggleBagDrawer(true)" 
+                        aria-label="Open Shopping Bag"
+                        class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-hairlineDark hover:border-champagne bg-espresso/90 text-cream text-xs font-medium transition-colors"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-champagne"></i>
+                        <span class="hidden sm:inline tracking-wider uppercase text-[10px]">Bag</span>
+                        <span id="headerBagBadge" class="px-1.5 py-0.5 rounded-full bg-terracottaRich text-cream text-[10px] font-bold leading-none">
+                            0
+                        </span>
+                    </button>
+
+                    <button 
+                        onclick="toggleMobileNav()" 
+                        aria-label="Open Mobile Menu"
+                        class="md:hidden w-9 h-9 rounded-full border border-hairlineDark hover:border-champagne bg-espresso flex items-center justify-center text-cream text-xs"
+                    >
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Collapsible Live Search Bar -->
+            <div id="searchBarDropdown" class="hidden pb-3.5">
+                <div class="max-w-xl mx-auto relative">
+                    <i class="fa-solid fa-magnifying-glass text-xs text-champagneMuted absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="studioSearchInput"
+                        oninput="handleStudioSearch(this.value)"
+                        placeholder="Search 925 sterling rings, hoops, cuffs, vermeil pendants..." 
+                        class="w-full bg-espresso border border-hairlineDark focus:border-champagne rounded-full pl-10 pr-10 py-2.5 text-xs text-cream placeholder-champagneMuted focus:outline-none"
+                    >
+                    <button onclick="clearStudioSearch()" aria-label="Clear Search" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-champagneMuted hover:text-cream text-xs">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer Menu -->
+            <div id="mobileMenuPanel" class="hidden md:hidden pb-4 pt-2 border-t border-hairlineDark text-[11px] uppercase tracking-[0.2em] space-y-2.5 text-champagneMuted">
+                <a href="#collections" onclick="toggleMobileNav()" class="block py-1 hover:text-champagne">Collections</a>
+                <a href="#inspiration" onclick="toggleMobileNav()" class="block py-1 hover:text-champagne">Inspiration</a>
+                <a href="#collections" onclick="toggleMobileNav()" class="block py-1 hover:text-champagne">Shop</a>
+                <a href="#about-studio" onclick="toggleMobileNav()" class="block py-1 hover:text-champagne">About Us</a>
+                <button onclick="toggleMobileNav(); openStudioLocatorModal();" class="block py-1 text-champagne font-semibold uppercase tracking-[0.2em]">Find a Studio</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. ASYMMETRIC EDITORIAL HERO GRID (Matching Reference Composition)
+         ===================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-12 sm:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 border border-hairlineDark rounded-3xl overflow-hidden bg-espresso/45 backdrop-blur-xs shadow-2xl">
+            
+            <!-- LEFT MAIN COLUMN (8 Cols on Desktop): Headline Hero + 2-Col Sub-Grid -->
+            <div class="lg:col-span-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-hairlineDark">
+                
+                <!-- Upper Hero Headline Block -->
+                <div class="px-6 sm:px-10 lg:px-12 py-10 sm:py-14 text-center flex flex-col items-center justify-center relative">
+                    <div class="flex flex-col items-center gap-1.5 mb-3">
+                        <span class="text-champagne text-xs">✦</span>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-champagneMuted font-medium">
+                            EXQUISITE CRAFTSMANSHIP
+                        </span>
+                    </div>
+
+                    <!-- Huge Editorial Serif Headline with Inline Glowing Ring Visual -->
+                    <h1 class="font-serif font-normal text-4xl sm:text-6xl lg:text-[68px] text-cream leading-[1.06] tracking-tight max-w-2xl">
+                        <span class="italic font-normal text-champagne">Unleash</span> the<br>
+                        shining
+                        <span class="inline-flex items-center justify-center align-middle mx-1 sm:mx-2 w-11 h-11 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-tr from-terracottaRich via-champagne to-cream shadow-[0_0_24px_rgba(227,199,155,0.45)] overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=240&q=85" 
+                                alt="Inline 925 sterling silver ring emblem" 
+                                class="w-full h-full object-cover rounded-full"
+                            >
+                        </span>
+                        beauty
+                    </h1>
+
+                    <!-- Marble-Textured Pill CTA Button 'Find a Studio' + Circular Diagonal Arrow -->
+                    <div class="mt-7 sm:mt-8 flex items-center justify-center gap-2.5">
+                        <button 
+                            onclick="openStudioLocatorModal()"
+                            class="btn-marble px-7 py-3 rounded-full text-obsidian font-semibold text-xs sm:text-sm tracking-wide transition-transform active:scale-95"
+                        >
+                            Find a Studio
+                        </button>
+                        <button 
+                            onclick="openStudioLocatorModal()"
+                            aria-label="Explore Studio Locations"
+                            class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-hairlineDark hover:border-champagne bg-obsidian/80 text-cream hover:text-champagne flex items-center justify-center text-xs transition-colors"
+                        >
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lower 2-Column Sub-Grid inside Left Main Column -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-hairlineDark">
+                    
+                    <!-- Sub-Col 1: Designer Avatar Stack + 'Best Jewellery from the World's best designers' -->
+                    <div class="p-6 sm:p-8 flex flex-col justify-between border-b sm:border-b-0 sm:border-r border-hairlineDark bg-obsidian/50">
+                        <div>
+                            <!-- Overlapping Designer Avatar Stack -->
+                            <div class="flex items-center -space-x-2.5 mb-5">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" 
+                                    alt="Master Silversmith Kavita" 
+                                    class="w-10 h-10 rounded-full object-cover border-2 border-obsidian"
+                                >
+                                <img 
+                                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" 
+                                    alt="Lead Artisan Devansh" 
+                                    class="w-10 h-10 rounded-full object-cover border-2 border-obsidian"
+                                >
+                                <span class="w-10 h-10 rounded-full bg-terracottaRich border-2 border-obsidian flex items-center justify-center text-[10px] font-bold text-cream">
+                                    +18
+                                </span>
+                            </div>
+
+                            <h2 class="font-serif font-normal text-2xl sm:text-[26px] text-cream leading-snug">
+                                Best <span class="italic text-champagne">Jewellery</span> from the World’s best designers.
+                            </h2>
+                            <p class="text-xs text-champagneMuted leading-relaxed mt-2.5">
+                                Admire the hand-forged 925 sterling silver craftsmanship behind every heirloom piece in our studio.
+                            </p>
+                        </div>
+
+                        <div class="pt-5">
+                            <a 
+                                href="#about-studio" 
+                                class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-cream hover:text-champagne transition-colors"
+                            >
+                                <span>Learn More</span>
+                                <i class="fa-solid fa-arrow-right text-[10px] text-champagne"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Col 2: Terracotta Portrait Card with Circular Play/Lookbook Preview Icon & '925 STERLING SILVER' -->
+                    <div class="relative min-h-[260px] sm:min-h-[280px] bg-terracotta overflow-hidden group cursor-pointer" onclick="openLookbookModal()">
+                        <img 
+                            src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=85" 
+                            alt="925 Sterling Silver Editorial Portrait" 
+                            onerror="this.src='https://placehold.co/600x600/9C4426/F6F1EA?text=925+STERLING+SILVER'"
+                            class="w-full h-full object-cover mix-blend-luminosity opacity-85 zoom-editorial"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-tr from-terracotta/90 via-terracottaRich/45 to-transparent"></div>
+
+                        <!-- Circular Play / Lookbook Preview Button -->
+                        <button 
+                            aria-label="Open 925 Sterling Silver Lookbook"
+                            class="absolute top-4 left-4 w-10 h-10 rounded-full bg-cream/95 hover:bg-champagne text-obsidian flex items-center justify-center text-xs shadow-md transition-transform group-hover:scale-105"
+                        >
+                            <i class="fa-solid fa-play ml-0.5"></i>
+                        </button>
+
+                        <!-- Bottom-Left Label -->
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-cream block leading-tight">
+                                925 STERLING<br>SILVER
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN (4 Cols on Desktop): Spotlight Ring Carousel + Diamond Crown Divider + Handpicked Showcase -->
+            <div class="lg:col-span-4 flex flex-col justify-between bg-obsidian/70 relative">
+                
+                <!-- Top Block: 'Premium Grade — Sterling Silver Ring' with Velvet Box Visual + 3 Interactive Dots -->
+                <div class="p-6 sm:p-8 flex flex-col items-center text-center justify-between flex-1">
+                    <div class="w-full text-left">
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-champagneMuted block">
+                            Premium Grade
+                        </span>
+                        <h2 id="heroSpotlightTitle" class="font-serif font-normal text-xl sm:text-2xl text-cream mt-0.5">
+                            Sterling Silver Ring
+                        </h2>
+                    </div>
+
+                    <!-- Velvet Box Spotlight Visual -->
+                    <div class="my-5 relative w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden bg-cream/95 p-2 shadow-[0_18px_40px_rgba(156,68,38,0.3)] cursor-pointer group" onclick="openHeroSpotlightProduct()">
+                        <img 
+                            id="heroSpotlightImg"
+                            src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=85" 
+                            alt="Sterling Silver Solitaire Ring in Velvet Box" 
+                            class="w-full h-full object-cover rounded-xl transition-opacity duration-300 zoom-editorial"
+                        >
+                    </div>
+
+                    <!-- 3 Clickable Carousel Dots -->
+                    <div class="flex items-center justify-center gap-2 pt-1">
+                        <button onclick="switchHeroSpotlight(0)" aria-label="Spotlight 1" class="hero-dot w-5 h-1.5 rounded-full bg-cream transition-all"></button>
+                        <button onclick="switchHeroSpotlight(1)" aria-label="Spotlight 2" class="hero-dot w-1.5 h-1.5 rounded-full bg-champagneMuted/40 hover:bg-champagne transition-all"></button>
+                        <button onclick="switchHeroSpotlight(2)" aria-label="Spotlight 3" class="hero-dot w-1.5 h-1.5 rounded-full bg-champagneMuted/40 hover:bg-champagne transition-all"></button>
+                    </div>
+                </div>
+
+                <!-- Terracotta Diamond Crown Badge Divider -->
+                <div class="relative flex items-center justify-center border-t border-hairlineDark">
+                    <div class="w-8 h-8 rotate-45 bg-terracottaRich border border-champagne/60 flex items-center justify-center -mt-4 shadow-md">
+                        <i class="fa-solid fa-crown -rotate-45 text-cream text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Bottom Block: 'Handpicked Designer Jewellery' + Circular Arrow + Sculptural Pedestal Display -->
+                <div class="p-6 sm:p-8 pt-4 flex flex-col justify-between flex-1">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="font-serif font-normal text-xl sm:text-2xl text-cream leading-snug">
+                            Handpicked<br>
+                            Designer Jewellery
+                        </h3>
+                        <a 
+                            href="#collections" 
+                            aria-label="View Handpicked Collection"
+                            class="w-9 h-9 rounded-full border border-hairlineDark hover:border-champagne bg-espresso text-cream hover:text-champagne flex items-center justify-center text-xs shrink-0 transition-colors"
+                        >
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-espressoCard border border-hairlineDark group cursor-pointer" onclick="openProductModal(2)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=700&q=85" 
+                            alt="Sculptural Pedestal Silver Ring Display" 
+                            class="w-full h-full object-cover zoom-editorial"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/65 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-2.5 left-3 text-[10px] uppercase tracking-widest text-champagne font-medium">
+                            BIS 925 Hallmarked
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. 'NEW JEWELLERY COLLECTIONS' SECTION (4-Col Desktop | Mobile Side-Scroll)
+         ===================================================================== -->
+    <section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        
+        <!-- Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <h2 class="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] text-cream tracking-tight">
+                    New <span class="italic text-champagne">jewellery</span> collections
+                </h2>
+                <p id="collectionFilterStatus" class="text-xs text-champagneMuted mt-1">
+                    Handcrafted in 925 Sterling Silver &amp; 18K Gold Vermeil
+                </p>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4">
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
+                    <button onclick="filterStudioCollection('All')" class="col-filter-btn px-3 py-1.5 rounded-full bg-terracottaRich text-cream font-semibold transition-colors">All</button>
+                    <button onclick="filterStudioCollection('Ring')" class="col-filter-btn px-3 py-1.5 rounded-full bg-espresso border border-hairlineDark text-champagneMuted hover:text-cream transition-colors">Ring</button>
+                    <button onclick="filterStudioCollection('Earrings')" class="col-filter-btn px-3 py-1.5 rounded-full bg-espresso border border-hairlineDark text-champagneMuted hover:text-cream transition-colors">Earrings</button>
+                    <button onclick="filterStudioCollection('Bracelets')" class="col-filter-btn px-3 py-1.5 rounded-full bg-espresso border border-hairlineDark text-champagneMuted hover:text-cream transition-colors">Bracelets</button>
+                    <button onclick="filterStudioCollection('Necklace')" class="col-filter-btn px-3 py-1.5 rounded-full bg-espresso border border-hairlineDark text-champagneMuted hover:text-cream transition-colors">Necklace</button>
+                </div>
+
+                <!-- 'VIEW COLLECTION ↗' Link + Mobile Arrows -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="filterStudioCollection('All')" class="hidden md:inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagneMuted hover:text-cream transition-colors">
+                        <span>View Collection</span>
+                        <span class="w-7 h-7 rounded-full border border-hairlineDark flex items-center justify-center text-[10px]">↗</span>
+                    </button>
+
+                    <div class="flex lg:hidden items-center gap-1.5">
+                        <button onclick="scrollStudioGrid(-1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full border border-hairlineDark bg-espresso text-cream flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollStudioGrid(1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full border border-hairlineDark bg-espresso text-cream flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Responsive Product Grid: 4 Columns on Desktop (`lg:grid-cols-4`), Horizontal Side-Scroll on Mobile (`overflow-x-auto snap-x`) -->
+        <div id="collectionsProductGrid" class="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-5 pb-3 no-scrollbar lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+    </section>
+
+    <!-- =====================================================================
+         4. 'FIND BEST STERLING PIECES FOR LOVED ONE'S' & 'GLAMOUR THAT STEALS THE SHOW'
+         ===================================================================== -->
+    <section id="inspiration" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-18 space-y-14 sm:space-y-20 border-t border-hairlineDark">
+        
+        <!-- TOP ROW: 3-Column Editorial Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Left 4 Columns: 'Find best Sterling pieces for loved one's' + Marble Pill 'Shop Now' -->
+            <div class="lg:col-span-4 rounded-3xl bg-espresso/65 border border-hairlineDark p-7 sm:p-9 flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.26em] text-champagneMuted block mb-2.5">
+                        THOUGHTFUL GIFTING
+                    </span>
+                    <h2 class="font-serif font-normal text-3xl sm:text-4xl text-cream leading-[1.12]">
+                        Find best <span class="italic text-champagne">Sterling</span><br>
+                        pieces for loved one’s
+                    </h2>
+                    <p class="text-xs text-champagneMuted leading-relaxed mt-3">
+                        Presented in our signature suede keepsake box with an official 925 BIS hallmark authenticity certificate.
+                    </p>
+                </div>
+
+                <div class="pt-6 flex items-center gap-2.5">
+                    <a 
+                        href="#collections" 
+                        class="btn-marble px-6 py-2.5 rounded-full text-obsidian font-semibold text-xs tracking-wide transition-transform active:scale-95"
+                    >
+                        Shop Now
+                    </a>
+                    <a 
+                        href="#collections" 
+                        aria-label="Explore Gifts"
+                        class="w-9 h-9 rounded-full border border-hairlineDark hover:border-champagne bg-obsidian text-cream flex items-center justify-center text-[10px] transition-colors"
+                    >
+                        ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Center 4 Columns: Warm Terracotta Portrait -->
+            <div class="lg:col-span-4 rounded-3xl overflow-hidden bg-terracotta relative min-h-[300px] group">
+                <img 
+                    src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=800&q=85" 
+                    alt="Editorial silver and vermeil jewelry portrait" 
+                    class="w-full h-full object-cover zoom-editorial"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-terracotta/80 via-transparent to-terracotta/25"></div>
+                <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-cream">
+                    <span class="uppercase tracking-[0.2em] text-[10px] font-semibold">Heirloom Silver Edit</span>
+                    <span class="text-champagne">✦</span>
+                </div>
+            </div>
+
+            <!-- Right 4 Columns: Terracotta 'Golden Silver Drops' Card with 'ADD TO CART +' Trigger -->
+            <div class="lg:col-span-4 rounded-3xl bg-terracotta p-6 sm:p-7 flex flex-col justify-between text-cream shadow-lg">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-cream/90">
+                        Golden Silver Drops
+                    </span>
+                    <span class="text-xs font-bold text-champagne">₹4,850</span>
+                </div>
+
+                <div class="my-4 rounded-2xl overflow-hidden aspect-[4/3] bg-cream p-3 cursor-pointer group" onclick="openProductModal(2)">
+                    <img 
+                        src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85" 
+                        alt="Golden Silver Drops 18K Vermeil Earrings" 
+                        class="w-full h-full object-cover rounded-xl zoom-editorial"
+                    >
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <button 
+                        onclick="quickAddDefaultItem(2)" 
+                        class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cream hover:text-champagne transition-colors"
+                    >
+                        <span>Add To Cart</span>
+                        <span class="w-6 h-6 rounded-full bg-obsidian/35 flex items-center justify-center text-xs">+</span>
+                    </button>
+                    <span class="text-[10px] text-cream/80">18K Gold Vermeil</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LOWER STAGGERED SCULPTURAL EDITORIAL LAYOUT -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Left 4 Columns: 'Premium Grade — Sterling Bracelets' + 'Exquisite Jewellery for extraordinary You' -->
+            <div class="lg:col-span-4 space-y-8">
+                <div class="p-5 rounded-2xl bg-espresso/60 border border-hairlineDark">
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-champagneMuted block">Premium Grade</span>
+                    <h3 class="font-serif text-xl text-cream mt-0.5">Sterling Bracelets</h3>
+                    <button onclick="filterStudioCollection('Bracelets'); document.getElementById('collections').scrollIntoView({behavior:'smooth'});" class="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne hover:underline">
+                        See Jewellery →
+                    </button>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h3 class="font-serif font-normal text-2xl sm:text-3xl text-cream leading-snug">
+                        Exquisite <span class="italic text-champagne">Jewellery</span> for<br>
+                        extraordinary You
+                    </h3>
+                    <p class="text-xs text-champagneMuted leading-relaxed">
+                        Hand-linked 925 sterling silver chains and sculptural cuffs finished with anti-tarnish rhodium &amp; warm 18K gold plating.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Center 4 Columns: Sculptural Stone-and-Chain Centerpiece -->
+            <div class="lg:col-span-4">
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/4.5] bg-espressoCard border border-hairlineDark shadow-2xl group cursor-pointer" onclick="openProductModal(4)">
+                    <img 
+                        src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85" 
+                        alt="Sculptural stone and 925 silver chain bracelet" 
+                        class="w-full h-full object-cover zoom-editorial"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+                    <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/75 backdrop-blur-xs border border-hairlineDark text-[10px] text-champagne">
+                        Hand-made Sterling Chain
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 4 Columns: 'Glamour that steals the show' Headline + 'Explore Handmade Bracelets' -->
+            <div class="lg:col-span-4 space-y-8 lg:text-right">
+                <div>
+                    <span class="text-champagne text-sm block mb-2">✦</span>
+                    <h2 class="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] text-cream leading-[1.1]">
+                        Glamour that<br>
+                        <span class="italic text-champagne">steals</span> the show
+                    </h2>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-espresso/60 border border-hairlineDark text-left">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-serif text-lg text-cream">Explore Handmade Bracelets</h4>
+                        <button onclick="openProductModal(4)" aria-label="Inspect Cuff" class="w-8 h-8 rounded-full border border-hairlineDark hover:border-champagne text-cream flex items-center justify-center text-[10px]">
+                            ↗
+                        </button>
+                    </div>
+                    <p class="text-xs text-champagneMuted mt-2 leading-relaxed">
+                        Fluid articulation engineered to drape effortlessly over your wrist for day-to-evening versatility.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================================
+         5. TERRACOTTA FEATURE BANNER ('Dare to dazzle differently')
+         ===================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="rounded-3xl bg-terracotta text-cream p-6 sm:p-10 lg:p-12 shadow-2xl border border-terracottaRich/60">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Left 4 Columns: 'HANDCRAFTED CHARMS' Tag & 'New Arrivals' Corner Showcase -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-8">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-obsidian/25 text-[10px] font-semibold uppercase tracking-[0.24em] text-cream">
+                            HANDCRAFTED CHARMS
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h3 class="font-serif font-normal text-3xl text-cream">
+                            New Arrivals
+                        </h3>
+                        <p class="text-xs text-cream/85 leading-relaxed">
+                            We’re crafting personalized 925 silver &amp; vermeil charms since 1998 in our Jaipur &amp; Mumbai ateliers.
+                        </p>
+
+                        <div class="flex items-center gap-3 pt-2">
+                            <img 
+                                src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=200&q=80" 
+                                alt="Ruby garnet silver charm earrings" 
+                                class="w-14 h-14 rounded-xl object-cover border border-cream/30"
+                            >
+                            <a 
+                                href="#collections" 
+                                class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cream hover:text-champagne transition-colors"
+                            >
+                                <span>Discover Now</span>
+                                <span class="w-7 h-7 rounded-full border border-cream/40 flex items-center justify-center text-[10px]">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center 4 Columns: Centered Editorial Portrait -->
+                <div class="lg:col-span-4">
+                    <div class="rounded-2xl overflow-hidden aspect-[4/4.6] bg-cream shadow-xl">
+                        <img 
+                            src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=85" 
+                            alt="Silver Charm Studio Fine Jewelry Portrait" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+
+                <!-- Right 4 Columns: 'Dare to dazzle differently' + 'Hand Made Earrings Creative Design' Inset Card -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h2 class="font-serif font-normal text-3xl sm:text-4xl text-cream leading-[1.1]">
+                            Dare to dazzle<br>
+                            <span class="italic">differently</span>
+                            <span class="inline-flex items-center -space-x-2 align-middle ml-2">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Artisan 1" class="w-7 h-7 rounded-full object-cover border border-terracotta">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Artisan 2" class="w-7 h-7 rounded-full object-cover border border-terracotta">
+                            </span>
+                        </h2>
+                        <p class="text-xs text-cream/85 leading-relaxed mt-3">
+                            Express your individuality with sculptural silhouettes, natural freshwater pearls, and mirror-polished 925 silver.
+                        </p>
+                    </div>
+
+                    <!-- 'Hand Made Earrings Creative Design' Inset Card -->
+                    <div class="rounded-2xl bg-terracottaRich/70 border border-cream/20 p-4 flex items-center gap-4 cursor-pointer hover:border-cream/50 transition-colors" onclick="openProductModal(6)">
+                        <div class="flex-1">
+                            <span class="text-[11px] font-semibold text-cream block leading-snug">
+                                Hand Made Earrings<br>Creative Design
+                            </span>
+                            <span class="text-[10px] text-champagne mt-1 inline-block">Explore →</span>
+                        </div>
+                        <img 
+                            src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=300&q=80" 
+                            alt="Handmade silver hoop earrings" 
+                            class="w-20 h-16 rounded-xl object-cover shrink-0"
+                        >
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. 'INFINITE SPARKLE+' FINALE SECTION & LUXURY FOOTER (NO BOTTOM-RIGHT LOGO)
+         ===================================================================== -->
+    <section id="about-studio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-16 sm:pb-24">
+        
+        <!-- Centered 'Infinite Sparkle+' Heading -->
+        <div class="text-center mb-10 sm:mb-14">
+            <h2 class="font-serif font-normal text-4xl sm:text-5xl text-cream tracking-tight">
+                Infinite <span class="italic text-champagne">Sparkle</span><sup class="text-champagne text-xl">+</sup>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Left 4 Columns: 'Silver Charm+ Most Loved Jewellery' White Pedestal Ring Showcase -->
+            <div class="lg:col-span-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="font-serif text-base text-champagne block">Silver Charm+</span>
+                        <h3 class="font-serif text-xl text-cream">Most Loved Jewellery</h3>
+                    </div>
+                    <a href="#collections" class="px-3.5 py-1.5 rounded-full border border-hairlineDark hover:border-champagne text-[10px] uppercase tracking-widest text-cream transition-colors">
+                        Explore ↗
+                    </a>
+                </div>
+
+                <div class="rounded-3xl overflow-hidden bg-cream p-4 aspect-square max-w-[300px] shadow-xl cursor-pointer group" onclick="openProductModal(1)">
+                    <img 
+                        src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=650&q=85" 
+                        alt="Most Loved 925 Silver Ring on Pedestal" 
+                        class="w-full h-full object-cover rounded-2xl zoom-editorial"
+                    >
+                </div>
+            </div>
+
+            <!-- Center 4 Columns: Terracotta Portrait with 'We're best in crafting the best jewellery' + Marble 'Shop Now' -->
+            <div class="lg:col-span-4 text-center flex flex-col items-center">
+                <div class="relative rounded-3xl overflow-hidden bg-terracotta aspect-[4/4.6] w-full max-w-sm shadow-2xl">
+                    <img 
+                        src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=85" 
+                        alt="Fine silver necklace editorial portrait" 
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <h3 class="font-serif font-normal text-2xl sm:text-3xl text-cream leading-snug">
+                            We’re best in crafting<br>
+                            the best jewellery
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex items-center justify-center gap-2.5">
+                    <a 
+                        href="#collections" 
+                        class="btn-marble px-7 py-3 rounded-full text-obsidian font-semibold text-xs tracking-wide"
+                    >
+                        Shop Now
+                    </a>
+                    <a 
+                        href="#collections" 
+                        aria-label="Shop All Jewellery"
+                        class="w-10 h-10 rounded-full border border-hairlineDark hover:border-champagne bg-espresso text-cream flex items-center justify-center text-xs transition-colors"
+                    >
+                        ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right 4 Columns: 'Silver Charm Necklace' Preview & Studio Promise -->
+            <div class="lg:col-span-4 flex flex-col justify-between space-y-6 lg:pl-4">
+                <div class="p-5 rounded-3xl bg-espresso/75 border border-hairlineDark space-y-4 cursor-pointer group" onclick="openProductModal(5)">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-champagneMuted">Signature Layering</span>
+                        <span class="text-xs font-bold text-champagne">₹3,890</span>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden aspect-[16/10] bg-cream p-2">
+                        <img 
+                            src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85" 
+                            alt="Silver Charm Necklace" 
+                            class="w-full h-full object-cover rounded-xl zoom-editorial"
+                        >
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-serif text-xl text-cream">Silver Charm Necklace</h4>
+                        <span class="text-xs text-champagne">Inspect →</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 text-xs text-champagneMuted">
+                    <div class="w-9 h-9 rounded-full bg-terracottaRich/30 border border-terracottaRich flex items-center justify-center text-champagne shrink-0">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <p class="leading-relaxed">
+                        Every creation carries the <strong class="text-cream">BIS 925 Sterling Silver</strong> hallmark and a 1-year anti-tarnish re-plating assurance.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLEAN DARK-ESPRESSO FOOTER (Explicitly NO floating bottom-right corner logo) -->
+    <footer class="bg-[#120B09] border-t border-hairlineDark text-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <div class="space-y-3">
+                <span class="font-serif font-semibold text-2xl text-cream block">
+                    Silver Charm<sup class="text-champagne">+</sup>
+                </span>
+                <p class="text-xs text-champagneMuted leading-relaxed">
+                    Sculptural 925 sterling silver &amp; 18K gold vermeil jewelry handcrafted for everyday radiance and milestone gifting.
+                </p>
+                <p class="text-[11px] text-champagne">
+                    Use Code <strong class="bg-espresso px-2 py-0.5 rounded border border-hairlineDark">CHARM10</strong> for 10% Privilege Savings
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-champagne mb-3.5">Collections</h4>
+                <ul class="space-y-2 text-xs text-champagneMuted">
+                    <li><a href="#collections" onclick="filterStudioCollection('Ring')" class="hover:text-cream transition-colors">925 Sterling Rings</a></li>
+                    <li><a href="#collections" onclick="filterStudioCollection('Earrings')" class="hover:text-cream transition-colors">Hoops &amp; Vermeil Drops</a></li>
+                    <li><a href="#collections" onclick="filterStudioCollection('Bracelets')" class="hover:text-cream transition-colors">Sculptural Cuffs &amp; Chains</a></li>
+                    <li><a href="#collections" onclick="filterStudioCollection('Necklace')" class="hover:text-cream transition-colors">Charm Pendants &amp; Necklaces</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-champagne mb-3.5">Studio Boutiques</h4>
+                <ul class="space-y-2 text-xs text-champagneMuted">
+                    <li><strong class="text-cream">Mumbai:</strong> Bandra Pali Hill Studio</li>
+                    <li><strong class="text-cream">Jaipur:</strong> C-Scheme Artisan Atelier</li>
+                    <li><strong class="text-cream">Ahmedabad:</strong> Bodakdev Sindhu Bhavan Rd</li>
+                    <li><strong class="text-cream">Bengaluru:</strong> Indiranagar 100ft Rd</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-champagne mb-3.5">Client Concierge</h4>
+                <ul class="space-y-2 text-xs text-champagneMuted">
+                    <li>BIS 925 Hallmark Certified</li>
+                    <li>Free Insured Pan-India Express Shipping</li>
+                    <li>14-Day Easy Size Exchange</li>
+                    <li>Concierge: +91 98250 92500</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="border-t border-hairlineDark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between text-[11px] text-champagneMuted gap-2">
+                <span>© 2026 Silver Charm Studio India. All rights reserved.</span>
+                <span>UPI • RuPay • Visa • Mastercard • Insured Cash on Delivery</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         7. INTERACTIVE QUICK-VIEW MODAL (Finish Selector, Ring Sizes, BIS 925 Badge)
+         ===================================================================== -->
+    <div id="productQuickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+        <div class="bg-espresso border border-hairlineDark rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeProductModal()" aria-label="Close Modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-obsidian border border-hairlineDark hover:border-champagne text-cream flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+            <div id="quickViewModalBody" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         STUDIO LOCATOR MODAL ('Find a Studio')
+         ===================================================================== -->
+    <div id="studioLocatorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+        <div class="bg-espresso border border-hairlineDark rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+            <button onclick="closeStudioLocatorModal()" aria-label="Close Studio Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-obsidian border border-hairlineDark text-cream flex items-center justify-center text-xs">
+                ✕
+            </button>
+            <span class="text-[10px] uppercase tracking-[0.24em] text-champagne font-semibold block">EXPERIENCE IN PERSON</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-cream mt-1">Silver Charm+ Flagship Studios</h3>
+            <p class="text-xs text-champagneMuted mt-1">Visit our studios for complimentary ultrasonic silver polishing and custom charm engraving.</p>
+
+            <div class="mt-4 space-y-2.5 text-xs">
+                <div class="p-3 rounded-2xl bg-obsidian/75 border border-hairlineDark">
+                    <strong class="text-champagne block">Jaipur Flagship Atelier</strong>
+                    <span class="text-champagneMuted">Plot 14, Sardar Patel Marg, C-Scheme, Jaipur</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-obsidian/75 border border-hairlineDark">
+                    <strong class="text-champagne block">Mumbai Bandra Salon</strong>
+                    <span class="text-champagneMuted">16th Road, Pali Hill, Bandra West, Mumbai</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-obsidian/75 border border-hairlineDark">
+                    <strong class="text-champagne block">Ahmedabad Studio</strong>
+                    <span class="text-champagneMuted">Sindhu Bhavan Road, Bodakdev, Ahmedabad</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LOOKBOOK PREVIEW MODAL (Triggered by Hero Play Button)
+         ===================================================================== -->
+    <div id="lookbookModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+        <div class="bg-espresso border border-hairlineDark rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative">
+            <button onclick="closeLookbookModal()" aria-label="Close Lookbook" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-obsidian/80 text-cream flex items-center justify-center text-xs">
+                ✕
+            </button>
+            <div class="aspect-[16/10] bg-terracotta relative">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85" alt="925 Sterling Silver Craftsmanship" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso via-transparent to-transparent"></div>
+            </div>
+            <div class="p-6 space-y-3">
+                <span class="text-[10px] uppercase tracking-[0.24em] text-champagne font-semibold">ATELIER JOURNAL</span>
+                <h3 class="font-serif text-2xl text-cream">The Art of 925 Sterling Silver &amp; Vermeil</h3>
+                <p class="text-xs text-champagneMuted leading-relaxed">
+                    Every Silver Charm Studio silhouette is cast in recycled 92.5% pure sterling silver, hand-burnished by third-generation Jaipur silversmiths, and finished with 2.5-micron 18K gold vermeil or hypoallergenic rhodium.
+                </p>
+                <button onclick="closeLookbookModal(); document.getElementById('collections').scrollIntoView({behavior:'smooth'});" class="btn-marble px-6 py-2.5 rounded-full text-obsidian font-semibold text-xs">
+                    Explore 2026 Collection
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER SHOPPING BAG DRAWER (With Promo Code 'CHARM10' & WhatsApp)
+         ===================================================================== -->
+    <div id="bagDrawerBackdrop" onclick="toggleBagDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs"></div>
+    <aside id="bagDrawerPanel" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-espresso border-l border-hairlineDark transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-5 bg-obsidian border-b border-hairlineDark flex items-center justify-between">
+            <div>
+                <h3 class="font-serif text-2xl text-cream">Your Velvet Bag</h3>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-champagne">BIS 925 Hallmarked • Free Insured Shipping</span>
+            </div>
+            <button onclick="toggleBagDrawer(false)" aria-label="Close Bag" class="w-8 h-8 rounded-full border border-hairlineDark hover:border-champagne text-cream flex items-center justify-center text-xs">
+                ✕
+            </button>
+        </div>
+
+        <!-- Bag Items Container -->
+        <div id="bagItemsList" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Bag Summary, Promo Code 'CHARM10' & WhatsApp Checkout -->
+        <div id="bagDrawerFooter" class="p-5 bg-obsidian border-t border-hairlineDark space-y-4">
+            <!-- Promo Code Form -->
+            <div>
+                <form onsubmit="applyCharmPromo(event)" class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="charmPromoInput" 
+                        placeholder="Promo code (Try CHARM10)" 
+                        class="flex-1 bg-espresso border border-hairlineDark focus:border-champagne rounded-full px-4 py-2 text-xs text-cream uppercase tracking-wider focus:outline-none"
+                    >
+                    <button type="submit" class="px-4 py-2 rounded-full bg-terracottaRich hover:bg-terracotta text-cream text-[11px] font-semibold uppercase tracking-wider transition-colors">
+                        Apply
+                    </button>
+                </form>
+                <p id="charmPromoMsg" class="text-[11px] mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Totals -->
+            <div class="space-y-1.5 text-xs border-t border-hairlineDark pt-3">
+                <div class="flex justify-between text-champagneMuted">
+                    <span>Subtotal</span>
+                    <span id="bagSubtotalVal" class="font-semibold text-cream">₹0</span>
+                </div>
+                <div id="bagDiscountLine" class="hidden justify-between text-champagne font-semibold">
+                    <span>Privilege Discount (CHARM10 — 10%)</span>
+                    <span id="bagDiscountVal">-₹0</span>
+                </div>
+                <div class="flex justify-between text-champagneMuted">
+                    <span>Insured Keepsake Delivery</span>
+                    <span class="text-cream font-semibold">FREE</span>
+                </div>
+                <div class="flex justify-between font-serif text-2xl text-cream pt-2 border-t border-hairlineDark">
+                    <span>Total Payable</span>
+                    <span id="bagGrandTotalVal" class="text-champagne">₹0</span>
+                </div>
+            </div>
+
+            <!-- Checkout Actions -->
+            <div class="space-y-2 pt-1">
+                <button onclick="orderViaWhatsApp()" class="w-full py-3 rounded-full bg-[#22A05B] hover:bg-[#1C8A4E] text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Order via WhatsApp</span>
+                </button>
+                <button onclick="completeExpressCheckout()" class="btn-marble w-full py-3 rounded-full text-obsidian font-bold text-xs uppercase tracking-wider transition-transform active:scale-95">
+                    Proceed to Secure Checkout
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SUBTLE LUXURY TOAST -->
+    <div id="studioToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-obsidian text-cream border border-champagne/60 px-5 py-2.5 rounded-full shadow-2xl text-xs">
+        <span class="w-2 h-2 rounded-full bg-terracottaRich"></span>
+        <span id="studioToastMsg">Added to bag</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT STOREFRONT ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. HERO RIGHT-COLUMN SPOTLIGHT CAROUSEL DATA (3 Clickable Dots)
+        const heroSpotlights = [
+            {
+                productId: 1,
+                title: 'Sterling Silver Ring',
+                image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=85'
+            },
+            {
+                productId: 2,
+                title: 'Molten Gold Vermeil Hoops',
+                image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=85'
+            },
+            {
+                productId: 4,
+                title: 'Orbit Crystal Cuff',
+                image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=85'
+            }
+        ];
+
+        let currentSpotlightIndex = 0;
+
+        function switchHeroSpotlight(idx) {
+            currentSpotlightIndex = idx;
+            const item = heroSpotlights[idx];
+            document.getElementById('heroSpotlightTitle').textContent = item.title;
+
+            const img = document.getElementById('heroSpotlightImg');
+            img.style.opacity = '0.3';
+            setTimeout(() => {
+                img.src = item.image;
+                img.style.opacity = '1';
+            }, 150);
+
+            document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+                if (i === idx) {
+                    dot.className = 'hero-dot w-5 h-1.5 rounded-full bg-cream transition-all';
+                } else {
+                    dot.className = 'hero-dot w-1.5 h-1.5 rounded-full bg-champagneMuted/40 hover:bg-champagne transition-all';
+                }
+            });
+        }
+
+        function openHeroSpotlightProduct() {
+            const item = heroSpotlights[currentSpotlightIndex];
+            openProductModal(item.productId);
+        }
+
+        // 2. CURATED 8-ITEM 925 STERLING SILVER & VERMEIL CATALOG
+        const studioCatalog = [
+            {
+                id: 1,
+                category: 'Ring',
+                name: 'Crystal Pear Halo Ring',
+                price: 3490,
+                isRing: true,
+                description: 'Hand-set AAA cubic zirconia pear halo mounted on mirror-polished 925 sterling silver with anti-tarnish rhodium finish.',
+                image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 2,
+                category: 'Earrings',
+                name: 'Molten Hoops in Vermeil',
+                price: 4850,
+                isRing: false,
+                description: 'Sculpted organic hoops forged in 925 sterling silver and dipped in thick 2.5-micron 18K warm gold vermeil with detachable charm drops.',
+                image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 3,
+                category: 'Earrings',
+                name: 'Classic Bold Huggies',
+                price: 2990,
+                isRing: false,
+                description: 'Featherlight hollow-tube 925 sterling silver huggies with a secure click-top hinge for effortless all-day wear.',
+                image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 4,
+                category: 'Bracelets',
+                name: 'Orbit Crystal Cuff',
+                price: 5200,
+                isRing: false,
+                description: 'Open architectural bypass bangle handcrafted in solid 925 sterling silver with bezel-set solitaire tips.',
+                image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 5,
+                category: 'Necklace',
+                name: 'Horseshoe Medallion Pendant',
+                price: 3890,
+                isRing: false,
+                description: 'Engraved talisman coin pendant suspended on an adjustable 16–18 inch diamond-cut 925 silver curb chain.',
+                image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 6,
+                category: 'Ring',
+                name: 'Celestial Signet Band',
+                price: 4150,
+                isRing: true,
+                description: 'Star-set solitaire crystal nestled inside a sleek, comfort-fit 925 sterling silver dome signet ring.',
+                image: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 7,
+                category: 'Necklace',
+                name: 'Layered Serpent Chain Set',
+                price: 6400,
+                isRing: false,
+                description: 'Dual liquid-silver herringbone and charm link chains crafted to drape fluidly along the collarbone.',
+                image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 8,
+                category: 'Bracelets',
+                name: 'Aurelia Charm Link Bracelet',
+                price: 3190,
+                isRing: false,
+                description: 'Interlocking oval paperclip links in BIS 925 hallmarked silver with a swivel lobster clasp ready for custom charms.',
+                image: 'https://images.unsplash.com/photo-1589128777073-263566ae5e4d?auto=format&fit=crop&w=700&q=85'
+            }
+        ];
+
+        // 3. STATE MANAGEMENT
+        let velvetBag = [];
+        let activeCategory = 'All';
+        let promoUnlocked = false;
+
+        function formatINR(num) {
+            return '₹' + num.toLocaleString('en-IN');
+        }
+
+        function getCreamFallback(title) {
+            return `https://placehold.co/500x500/F6F1EA/19110E?text=${encodeURIComponent(title)}`;
+        }
+
+        // 4. RENDER CREAM STUDIO PRODUCT CARDS (#F6F1EA) — 4-Col Desktop / Side-Scroll Mobile
+        function renderCollectionsGrid(customItems = null) {
+            const grid = document.getElementById('collectionsProductGrid');
+            const status = document.getElementById('collectionFilterStatus');
+
+            const list = customItems !== null
+                ? customItems
+                : (activeCategory === 'All' ? studioCatalog : studioCatalog.filter(p => p.category === activeCategory));
+
+            if (customItems === null) {
+                status.textContent = activeCategory === 'All'
+                    ? `Showing all ${list.length} BIS 925 hallmarked pieces`
+                    : `Showing ${list.length} creations in ${activeCategory}`;
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs text-champagneMuted">No silver pieces matched your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(item => `
+                <article 
+                    onclick="openProductModal(${item.id})"
+                    class="w-[215px] sm:w-[240px] lg:w-auto shrink-0 snap-start rounded-2xl bg-cream text-obsidian p-4 flex flex-col justify-between cursor-pointer shadow-lg hover:-translate-y-1 transition-all duration-200 group"
+                >
+                    <div>
+                        <!-- Top Category Pill Badge -->
+                        <div class="flex justify-center mb-3">
+                            <span class="px-3 py-0.5 rounded-full border border-obsidian/15 bg-pure/70 text-[10px] font-semibold tracking-wider text-obsidian/80">
+                                ${item.category}
+                            </span>
+                        </div>
+
+                        <!-- Studio Product Photograph -->
+                        <div class="aspect-square rounded-xl overflow-hidden bg-pure mb-3.5">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.name}" 
+                                loading="lazy"
+                                onerror="this.src='${getCreamFallback(item.name)}'"
+                                class="w-full h-full object-cover zoom-editorial"
+                            >
+                        </div>
+
+                        <!-- Item Title -->
+                        <h3 class="font-serif font-semibold text-lg text-obsidian leading-snug line-clamp-1 group-hover:text-terracotta transition-colors">
+                            ${item.name}
+                        </h3>
+                    </div>
+
+                    <!-- INR Price + Circular '+' Quick-Add Button -->
+                    <div class="pt-3 mt-2 border-t border-obsidian/10 flex items-center justify-between">
+                        <span class="font-bold text-xs sm:text-sm text-obsidian">
+                            ${formatINR(item.price)}
+                        </span>
+
+                        <button 
+                            onclick="event.stopPropagation(); quickAddDefaultItem(${item.id})"
+                            aria-label="Quick add ${item.name}"
+                            class="w-8 h-8 rounded-full border border-obsidian/20 bg-pure hover:bg-obsidian text-obsidian hover:text-cream flex items-center justify-center text-xs transition-colors shadow-2xs"
+                        >
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterStudioCollection(category) {
+            activeCategory = category;
+            document.querySelectorAll('.col-filter-btn').forEach(btn => {
+                if (btn.textContent.trim() === category) {
+                    btn.className = 'col-filter-btn px-3 py-1.5 rounded-full bg-terracottaRich text-cream font-semibold transition-colors';
+                } else {
+                    btn.className = 'col-filter-btn px-3 py-1.5 rounded-full bg-espresso border border-hairlineDark text-champagneMuted hover:text-cream transition-colors';
+                }
+            });
+            renderCollectionsGrid();
+        }
+
+        function scrollStudioGrid(dir) {
+            const grid = document.getElementById('collectionsProductGrid');
+            if (!grid) return;
+            grid.scrollBy({ left: dir * grid.clientWidth * 0.8, behavior: 'smooth' });
+        }
+
+        // 5. LIVE SEARCH BAR LOGIC
+        function toggleSearchOverlay() {
+            const bar = document.getElementById('searchBarDropdown');
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('studioSearchInput').focus();
+            }
+        }
+
+        function handleStudioSearch(query) {
+            const q = query.trim().toLowerCase();
+            const status = document.getElementById('collectionFilterStatus');
+            if (!q) {
+                renderCollectionsGrid();
+                return;
+            }
+            const matches = studioCatalog.filter(p =>
+                p.name.toLowerCase().includes(q) ||
+                p.category.toLowerCase().includes(q) ||
+                p.description.toLowerCase().includes(q)
+            );
+            status.textContent = `Search results for "${query}" (${matches.length})`;
+            renderCollectionsGrid(matches);
+            document.getElementById('collections').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearStudioSearch() {
+            document.getElementById('studioSearchInput').value = '';
+            document.getElementById('searchBarDropdown').classList.add('hidden');
+            renderCollectionsGrid();
+        }
+
+        // 6. INTERACTIVE QUICK-VIEW MODAL (Finish Selector, Ring Sizes, BIS 925 Hallmark Badge)
+        const silverFinishes = [
+            { label: '925 Sterling Silver', swatch: 'bg-[#E5E7EB]' },
+            { label: 'Rhodium Plated', swatch: 'bg-[#CBD5E1]' },
+            { label: '18K Gold Vermeil', swatch: 'bg-[#E3C79B]' }
+        ];
+        const indianRingSizes = ['6', '8', '10', '12', '14', '16', '18'];
+
+        function openProductModal(productId) {
+            const product = studioCatalog.find(p => p.id === productId);
+            if (!product) return;
+
+            let chosenFinish = product.name.includes('Vermeil') ? '18K Gold Vermeil' : '925 Sterling Silver';
+            let chosenSize = '12';
+
+            const modal = document.getElementById('productQuickViewModal');
+            const body = document.getElementById('quickViewModalBody');
+
+            function drawModal() {
+                body.innerHTML = `
+                    <div class="bg-cream p-6 flex flex-col justify-between">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-pure">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}" 
+                                onerror="this.src='${getCreamFallback(product.name)}'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-obsidian/10 flex items-center justify-between text-[11px] text-obsidian/80 font-medium">
+                            <span><i class="fa-solid fa-certificate text-terracotta mr-1"></i> BIS 925 Hallmarked</span>
+                            <span>Hypoallergenic • Nickel-Free</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex flex-col justify-between space-y-5 text-cream">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.24em] text-champagne font-semibold">${product.category}</span>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-cream mt-1 leading-snug">${product.name}</h2>
+
+                            <div class="mt-2.5 pb-3 border-b border-hairlineDark flex items-baseline justify-between">
+                                <span class="text-xl font-bold text-champagne">${formatINR(product.price)}</span>
+                                <span class="text-[11px] text-champagneMuted">Incl. GST &amp; Suede Box</span>
+                            </div>
+
+                            <p class="text-xs text-champagneMuted leading-relaxed mt-3">
+                                ${product.description}
+                            </p>
+
+                            <!-- Finish Selector -->
+                            <div class="mt-4">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-cream block mb-2">
+                                    Select Finish: <span class="text-champagne font-normal">${chosenFinish}</span>
+                                </span>
+                                <div class="flex flex-wrap gap-2">
+                                    ${silverFinishes.map(fin => `
+                                        <button 
+                                            onclick="selectModalFinish('${fin.label}')"
+                                            class="px-3 py-1.5 rounded-full text-[11px] border flex items-center gap-1.5 transition-all ${
+                                                chosenFinish === fin.label 
+                                                ? 'border-champagne bg-terracottaRich text-cream font-semibold' 
+                                                : 'border-hairlineDark bg-obsidian text-champagneMuted hover:text-cream'
+                                            }"
+                                        >
+                                            <span class="w-2.5 h-2.5 rounded-full ${fin.swatch}"></span>
+                                            <span>${fin.label}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Indian Ring Sizes (If Ring) -->
+                            ${product.isRing ? `
+                                <div class="mt-4">
+                                    <div class="flex justify-between text-[11px] mb-1.5">
+                                        <span class="font-semibold uppercase tracking-wider text-cream">Indian Ring Size</span>
+                                        <span class="text-champagne">Size ${chosenSize}</span>
+                                    </div>
+                                    <div class="grid grid-cols-7 gap-1.5">
+                                        ${indianRingSizes.map(sz => `
+                                            <button 
+                                                onclick="selectModalRingSize('${sz}')"
+                                                class="py-1.5 rounded-lg text-xs border transition-all ${
+                                                    chosenSize === sz 
+                                                    ? 'bg-cream text-obsidian font-bold border-cream' 
+                                                    : 'bg-obsidian border-hairlineDark text-champagneMuted hover:text-cream'
+                                                }"
+                                            >${sz}</button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <button 
+                            onclick="addItemToVelvetBag(${product.id}, '${chosenFinish}', '${product.isRing ? 'Size ' + chosenSize : 'Standard'}'); closeProductModal();"
+                            class="btn-marble w-full py-3.5 rounded-full text-obsidian font-bold text-xs uppercase tracking-wider transition-transform active:scale-95"
+                        >
+                            Add to Bag — ${formatINR(product.price)}
+                        </button>
+                    </div>
+                `;
+            }
+
+            window.selectModalFinish = function(fin) {
+                chosenFinish = fin;
+                drawModal();
+            };
+
+            window.selectModalRingSize = function(sz) {
+                chosenSize = sz;
+                drawModal();
+            };
+
+            drawModal();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productQuickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. SLIDE-OVER SHOPPING BAG DRAWER & PROMO CODE ('CHARM10')
+        function quickAddDefaultItem(productId) {
+            const product = studioCatalog.find(p => p.id === productId);
+            if (!product) return;
+            const defaultFinish = product.name.includes('Vermeil') ? '18K Gold Vermeil' : '925 Sterling Silver';
+            const defaultSize = product.isRing ? 'Size 12' : 'Standard';
+            addItemToVelvetBag(productId, defaultFinish, defaultSize);
+        }
+
+        function addItemToVelvetBag(productId, finish, sizeLabel) {
+            const product = studioCatalog.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIdx = velvetBag.findIndex(item => item.id === productId && item.finish === finish && item.sizeLabel === sizeLabel);
+            if (existingIdx > -1) {
+                velvetBag[existingIdx].qty += 1;
+            } else {
+                velvetBag.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    finish: finish,
+                    sizeLabel: sizeLabel,
+                    qty: 1
+                });
+            }
+
+            syncBagDrawer();
+            showStudioToast(`${product.name} added to your Velvet Bag`);
+        }
+
+        function changeBagItemQty(index, delta) {
+            velvetBag[index].qty += delta;
+            if (velvetBag[index].qty <= 0) {
+                velvetBag.splice(index, 1);
+            }
+            syncBagDrawer();
+        }
+
+        function removeBagItem(index) {
+            velvetBag.splice(index, 1);
+            syncBagDrawer();
+        }
+
+        function applyCharmPromo(e) {
+            e.preventDefault();
+            const code = document.getElementById('charmPromoInput').value.trim().toUpperCase();
+            const msg = document.getElementById('charmPromoMsg');
+            msg.classList.remove('hidden', 'text-champagne', 'text-red-400');
+
+            if (code === 'CHARM10') {
+                promoUnlocked = true;
+                msg.textContent = '✓ CHARM10 applied! 10% Studio Privilege discount unlocked.';
+                msg.classList.add('text-champagne');
+                syncBagDrawer();
+            } else {
+                promoUnlocked = false;
+                msg.textContent = 'Invalid code. Try CHARM10 for 10% off.';
+                msg.classList.add('text-red-400');
+                syncBagDrawer();
+            }
+        }
+
+        function syncBagDrawer() {
+            const badge = document.getElementById('headerBagBadge');
+            const list = document.getElementById('bagItemsList');
+            const footer = document.getElementById('bagDrawerFooter');
+
+            const totalQty = velvetBag.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = velvetBag.reduce((sum, i) => sum + i.price * i.qty, 0);
+            badge.textContent = totalQty;
+
+            if (velvetBag.length === 0) {
+                footer.classList.add('hidden');
+                list.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16 px-4">
+                        <i class="fa-solid fa-bag-shopping text-2xl text-champagne mb-3"></i>
+                        <h4 class="font-serif text-2xl text-cream">Your Velvet Bag is Empty</h4>
+                        <p class="text-xs text-champagneMuted mt-1 max-w-xs">
+                            Explore handcrafted 925 sterling silver rings, vermeil hoops, and sculptural cuffs.
+                        </p>
+                        <button onclick="toggleBagDrawer(false)" class="btn-marble mt-5 px-6 py-2.5 rounded-full text-obsidian font-bold text-xs uppercase tracking-wider">
+                            Explore Collections
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            const discountVal = promoUnlocked ? Math.round(subtotal * 0.10) : 0;
+            const grandTotal = Math.max(0, subtotal - discountVal);
+
+            document.getElementById('bagSubtotalVal').textContent = formatINR(subtotal);
+            const discountLine = document.getElementById('bagDiscountLine');
+            if (promoUnlocked) {
+                discountLine.classList.remove('hidden');
+                discountLine.classList.add('flex');
+                document.getElementById('bagDiscountVal').textContent = '-' + formatINR(discountVal);
+            } else {
+                discountLine.classList.add('hidden');
+                discountLine.classList.remove('flex');
+            }
+            document.getElementById('bagGrandTotalVal').textContent = formatINR(grandTotal);
+
+            list.innerHTML = velvetBag.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-obsidian/80 border border-hairlineDark flex items-center gap-3.5">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-cream shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h5 class="font-serif text-base text-cream truncate">${item.name}</h5>
+                            <button onclick="removeBagItem(${idx})" aria-label="Remove item" class="text-champagneMuted hover:text-cream text-xs">
+                                ✕
+                            </button>
+                        </div>
+                        <span class="text-[11px] text-champagneMuted block">${item.finish} • ${item.sizeLabel}</span>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs font-bold text-champagne">${formatINR(item.price * item.qty)}</span>
+                            <div class="flex items-center bg-espresso border border-hairlineDark rounded-full overflow-hidden text-xs">
+                                <button onclick="changeBagItemQty(${idx}, -1)" class="px-2.5 py-0.5 hover:bg-obsidian">-</button>
+                                <span class="px-2 py-0.5 font-semibold">${item.qty}</span>
+                                <button onclick="changeBagItemQty(${idx}, 1)" class="px-2.5 py-0.5 hover:bg-obsidian">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleBagDrawer(open) {
+            const panel = document.getElementById('bagDrawerPanel');
+            const backdrop = document.getElementById('bagDrawerBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                panel.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                panel.classList.add('translate-x-full');
+            }
+        }
+
+        // 8. WHATSAPP ORDER & EXPRESS CHECKOUT
+        function orderViaWhatsApp() {
+            if (velvetBag.length === 0) return;
+            const subtotal = velvetBag.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const discountVal = promoUnlocked ? Math.round(subtotal * 0.10) : 0;
+            const grandTotal = Math.max(0, subtotal - discountVal);
+
+            let msg = `✨ *SILVER CHARM STUDIO — ORDER INQUIRY* ✨\n\n`;
+            velvetBag.forEach((item, i) => {
+                msg += `${i + 1}. *${item.name}* (${item.finish} • ${item.sizeLabel}) × ${item.qty} — ${formatINR(item.price * item.qty)}\n`;
+            });
+            if (promoUnlocked) {
+                msg += `\n*Promo Code (CHARM10):* -${formatINR(discountVal)}`;
+            }
+            msg += `\n*Total Payable:* ${formatINR(grandTotal)}\n*Hallmark:* BIS 925 Sterling Silver\n\nKindly share UPI payment link or confirm COD dispatch.`;
+
+            window.open(`https://wa.me/919825092500?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function completeExpressCheckout() {
+            if (velvetBag.length === 0) return;
+            velvetBag = [];
+            promoUnlocked = false;
+            syncBagDrawer();
+            toggleBagDrawer(false);
+            showStudioToast('Order confirmed! Your BIS 925 silver pieces are being packed.');
+        }
+
+        // Modals & Helpers
+        function openStudioLocatorModal() {
+            const m = document.getElementById('studioLocatorModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeStudioLocatorModal() {
+            const m = document.getElementById('studioLocatorModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function openLookbookModal() {
+            const m = document.getElementById('lookbookModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeLookbookModal() {
+            const m = document.getElementById('lookbookModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobileMenuPanel').classList.toggle('hidden');
+        }
+
+        let toastTimer;
+        function showStudioToast(text) {
+            const toast = document.getElementById('studioToast');
+            document.getElementById('studioToastMsg').textContent = text;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeStudioLocatorModal();
+                closeLookbookModal();
+                toggleBagDrawer(false);
+            }
+        });
+
+        // Initialize Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCollectionsGrid();
+            syncBagDrawer();
+        });
+    </script>
+</body>
+</html>

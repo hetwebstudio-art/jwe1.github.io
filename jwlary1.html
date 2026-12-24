@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLITAIRE DIAMONDS — IGI-Certified Solitaires & 18K BIS Hallmarked Fine Jewelry</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Editorial Luxury Serif) & Plus Jakarta Sans (Clean Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        pure: '#FFFFFF',
+                        alabaster: '#F6F5F3',
+                        pearl: '#FAF9F7',
+                        ink: '#1A1A1A',
+                        muted: '#6E6A63',
+                        champagne: '#B5945B',
+                        champagneSoft: '#F8F4EC',
+                        hairline: '#E8E4DC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean invisible scrollbars for mobile horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle editorial image zoom */
+        .editorial-zoom {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .editorial-zoom {
+            transform: scale(1.045);
+        }
+    </style>
+</head>
+<body class="bg-pure text-ink font-sans antialiased selection:bg-champagne selection:text-pure overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. TOP THIN ANNOUNCEMENT BAR & MINIMALIST EDITORIAL HEADER
+         ===================================================================== -->
+    <div class="bg-ink text-pure text-[10px] sm:text-[11px] py-2 px-4 text-center tracking-[0.14em] uppercase font-medium">
+        <span>Complimentary Insured Express Shipping &amp; IGI Certification on Every Solitaire</span>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-pure/95 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-3 items-center h-16 sm:h-[74px]">
+                
+                <!-- Left: Navigation Links (Desktop) & Hamburger (Mobile) -->
+                <div class="flex items-center">
+                    <button 
+                        onclick="toggleMobileMenu()" 
+                        aria-label="Open Navigation Menu"
+                        class="lg:hidden w-9 h-9 rounded-full hover:bg-alabaster flex items-center justify-center text-ink text-sm transition-colors"
+                    >
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[11px] font-medium tracking-wider uppercase text-ink/80">
+                        <a href="#new-collection" class="hover:text-champagne transition-colors">New Arrivals</a>
+                        <a href="#featured-pieces" onclick="filterFeaturedCategory('Rings')" class="hover:text-champagne transition-colors">Rings</a>
+                        <a href="#featured-pieces" onclick="filterFeaturedCategory('Necklaces')" class="hover:text-champagne transition-colors">Necklaces</a>
+                        <a href="#featured-pieces" onclick="filterFeaturedCategory('Earrings')" class="hover:text-champagne transition-colors">Earrings</a>
+                        <a href="#shop-category" class="hover:text-champagne transition-colors">Bracelets</a>
+                        <button onclick="openBespokeModal()" class="text-champagne font-semibold hover:underline">Bespoke</button>
+                    </nav>
+                </div>
+
+                <!-- Center: Centered Editorial Serif Brand Wordmark -->
+                <div class="text-center">
+                    <a href="#" class="inline-block group">
+                        <span class="font-serif font-semibold text-lg sm:text-2xl lg:text-[26px] tracking-[0.18em] text-ink uppercase block leading-none">
+                            SOLITAIRE
+                        </span>
+                        <span class="text-[8px] sm:text-[9px] tracking-[0.38em] text-champagne font-semibold uppercase block mt-1">
+                            DIAMONDS
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Right: Search Toggle, Wishlist Counter & Shopping Bag Icon -->
+                <div class="flex items-center justify-end gap-1.5 sm:gap-3">
+                    <button 
+                        onclick="toggleSearchDrawer()" 
+                        aria-label="Search Solitaires"
+                        class="w-9 h-9 rounded-full hover:bg-alabaster flex items-center justify-center text-ink text-xs sm:text-sm transition-colors"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                    <button 
+                        onclick="openWishlistModal()" 
+                        aria-label="Wishlist"
+                        class="relative w-9 h-9 rounded-full hover:bg-alabaster flex items-center justify-center text-ink text-xs sm:text-sm transition-colors"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                        <span id="wishlistBadge" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-champagne text-pure text-[9px] font-bold flex items-center justify-center leading-none">
+                            0
+                        </span>
+                    </button>
+
+                    <button 
+                        onclick="toggleBagDrawer(true)" 
+                        aria-label="Shopping Bag"
+                        class="relative flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full hover:bg-alabaster text-ink text-xs sm:text-sm transition-colors"
+                    >
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="bagCountBadge" class="px-1.5 py-0.5 rounded-full bg-ink text-pure text-[10px] font-semibold leading-none">
+                            0
+                        </span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Collapsible Live Search Bar -->
+            <div id="headerSearchBar" class="hidden pb-3.5">
+                <div class="max-w-xl mx-auto relative">
+                    <i class="fa-solid fa-magnifying-glass text-xs text-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="catalogSearchInput"
+                        oninput="handleCatalogSearch(this.value)"
+                        placeholder="Search solitaire rings, tennis bracelets, 18K rose gold..." 
+                        class="w-full bg-alabaster border border-hairline focus:border-champagne rounded-full pl-10 pr-10 py-2.5 text-xs text-ink placeholder-muted focus:outline-none"
+                    >
+                    <button onclick="clearCatalogSearch()" aria-label="Clear Search" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink text-xs">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Navigation -->
+            <div id="mobileMenuDrawer" class="hidden lg:hidden pb-4 pt-2 border-t border-hairline text-xs uppercase tracking-widest space-y-2.5">
+                <a href="#new-collection" onclick="toggleMobileMenu()" class="block py-1 text-ink hover:text-champagne">New Arrivals</a>
+                <a href="#featured-pieces" onclick="filterFeaturedCategory('Rings'); toggleMobileMenu();" class="block py-1 text-ink hover:text-champagne">Rings</a>
+                <a href="#featured-pieces" onclick="filterFeaturedCategory('Necklaces'); toggleMobileMenu();" class="block py-1 text-ink hover:text-champagne">Necklaces</a>
+                <a href="#featured-pieces" onclick="filterFeaturedCategory('Earrings'); toggleMobileMenu();" class="block py-1 text-ink hover:text-champagne">Earrings</a>
+                <a href="#shop-category" onclick="toggleMobileMenu()" class="block py-1 text-ink hover:text-champagne">Bracelets &amp; Bridal</a>
+                <button onclick="toggleMobileMenu(); openBespokeModal();" class="block py-1 text-champagne font-semibold uppercase tracking-widest">Bespoke Atelier</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. ASYMMETRIC EDITORIAL HERO SECTION (Matching Reference Layout)
+         ===================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-10 sm:pb-16">
+        <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-end">
+            
+            <!-- Left Overlapping Editorial Headline Block (Sits cleanly over left edge on Desktop) -->
+            <div class="order-2 lg:order-1 lg:w-[44%] lg:absolute lg:left-0 lg:z-10 mt-6 lg:mt-0 lg:pr-6">
+                <div class="bg-pure/95 lg:bg-pure/90 lg:backdrop-blur-xs lg:py-8 lg:pr-8 rounded-r-2xl">
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-champagne font-semibold block mb-2.5">
+                        IGI CERTIFIED • 18K BIS HALLMARKED
+                    </span>
+
+                    <h1 class="font-serif font-normal text-4xl sm:text-5xl lg:text-[62px] text-ink leading-[1.06] tracking-tight">
+                        The Best Jewelry<br>
+                        For <span class="italic text-champagne">You</span>
+                    </h1>
+
+                    <p class="text-xs sm:text-sm text-muted max-w-sm leading-relaxed mt-3.5">
+                        Discover ethically sourced, conflict-free natural solitaires handcrafted in 18K solid gold for timeless everyday brilliance and milestone celebrations.
+                    </p>
+
+                    <div class="mt-6 flex items-center gap-6">
+                        <a 
+                            href="#new-collection" 
+                            class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wider uppercase text-ink border-b border-ink pb-1 over:text-champagne hover:border-champagne transition-colors"
+                        >
+                            <span>Explore Collection</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right-Aligned Large Luxury Lifestyle Portrait (62% Width on Desktop) -->
+            <div class="order-1 lg:order-2 w-full lg:w-[62%] relative">
+                <div class="relative rounded-2xl overflow-hidden bg-alabaster aspect-[4/3] sm:aspect-[16/11] shadow-sm group">
+                    <img 
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAnC3wmDYqTcj1f7YYbP9rT8wVyMj6sdACYD03xeaTVg&s=10" 
+                        alt="Fine 18K gold layered solitaire necklace and rings editorial portrait" 
+                        onerror="this.src='https://placehold.co/1100x760/F6F5F3/1A1A1A?text=SOLITAIRE+DIAMONDS'"
+                        class="w-full h-full object-cover editorial-zoom"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/15 via-transparent to-transparent"></div>
+
+                    <!-- Circular Quick-Look Explore Badge on Right Edge -->
+                    <button 
+                        onclick="openProductModal(1)" 
+                        aria-label="Inspect Signature Solitaire"
+                        class="absolute bottom-5 right-5 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-pure/95 hover:bg-champagne text-ink hover:text-pure shadow-lg flex items-center justify-center transition-all duration-300 group/btn"
+                    >
+                        <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. CENTERED EDITORIAL BRAND MANIFESTO & MASTER GEMOLOGIST QUOTE
+         ===================================================================== -->
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 text-center">
+        <p class="font-serif italic text-xl sm:text-2xl lg:text-[27px] text-ink/90 leading-relaxed">
+            “Crafting timeless IGI-certified solitaires and 18K BIS hallmarked heirlooms for modern celebrations — each diamond hand-selected for extraordinary fire and VVS clarity.”
+        </p>
+
+        <div class="mt-5 flex flex-col items-center justify-center">
+            <img 
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" 
+                alt="Aarav & Meera Zaveri — Chief GIA Gemologist" 
+                onerror="this.src='https://placehold.co/100x100/B5945B/FFFFFF?text=MZ'"
+                class="w-11 h-11 rounded-full object-cover border border-champagne p-0.5"
+            >
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink mt-2">
+                Meera Zaveri
+            </span>
+            <span class="text-[10px] text-muted tracking-wider">
+                Chief GIA Gemologist • Mumbai &amp; Surat Atelier
+            </span>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. 'SHOP BY CATEGORY' 6-CARD HORIZONTAL STRIP
+         ===================================================================== -->
+    <section id="shop-category" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex items-center justify-between mb-6 sm:mb-8">
+            <div class="w-12 hidden sm:block"></div>
+            <h2 class="font-serif font-medium text-2xl sm:text-3xl text-ink tracking-wide text-center flex-1">
+                Shop By Category
+            </h2>
+            <!-- Mobile Scroll Controls -->
+            <div class="flex lg:hidden items-center gap-1.5">
+                <button onclick="scrollHorizontalRow('categoryStrip', -1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full border border-hairline hover:border-ink flex items-center justify-center text-ink text-xs">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="scrollHorizontalRow('categoryStrip', 1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full border border-hairline hover:border-ink flex items-center justify-center text-ink text-xs">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 6 Square Photo Cards on Desktop (`lg:grid-cols-6`), Smooth Horizontal Side-Scroll on Mobile -->
+        <div id="categoryStrip" class="flex overflow-x-auto snap-x snap-mandatory gap-3.5 sm:gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0">
+            
+            <!-- Category 1: Rings -->
+            <a href="#featured-pieces" onclick="filterFeaturedCategory('Rings')" class="w-[145px] sm:w-[170px] lg:w-auto shrink-0 snap-start group block">
+                <div class="aspect-square rounded-xl overflow-hidden bg-alabaster mb-2.5">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=500&q=80" alt="Solitaire Rings" class="w-full h-full object-cover editorial-zoom">
+                </div>
+                <div class="flex items-center justify-between px-0.5">
+                    <span class="text-xs font-medium text-ink group-hover:text-champagne transition-colors">Rings</span>
+                    <span class="text-[11px] text-muted group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+            </a>
+
+            <!-- Category 2: Necklaces -->
+            <a href="#featured-pieces" onclick="filterFeaturedCategory('Necklaces')" class="w-[145px] sm:w-[170px] lg:w-auto shrink-0 snap-start group block">
+                <div class="aspect-square rounded-xl overflow-hidden bg-alabaster mb-2.5">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=500&q=80" alt="Diamond Necklaces" class="w-full h-full object-cover editorial-zoom">
+                </div>
+                <div class="flex items-center justify-between px-0.5">
+                    <span class="text-xs font-medium text-ink group-hover:text-champagne transition-colors">Necklaces</span>
+                    <span class="text-[11px] text-muted group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+            </a>
+
+            <!-- Category 3: Earrings -->
+            <a href="#featured-pieces" onclick="filterFeaturedCategory('Earrings')" class="w-[145px] sm:w-[170px] lg:w-auto shrink-0 snap-start group block">
+                <div class="aspect-square rounded-xl overflow-hidden bg-alabaster mb-2.5">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=80" alt="Solitaire Earrings" class="w-full h-full object-cover editorial-zoom">
+                </div>
+                <div class="flex items-center justify-between px-0.5">
+                    <span class="text-xs font-medium text-ink group-hover:text-champagne transition-colors">Earrings</span>
+                    <span class="text-[11px] text-muted group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+            </a>
+
+            <!-- Category 4: Bracelets -->
+            <a href="#featured-pieces" onclick="filterFeaturedCategory('All')" class="w-[145px] sm:w-[170px] lg:w-auto shrink-0 snap-start group block">
+                <div class="aspect-square rounded-xl overflow-hidden bg-alabaster mb-2.5">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80" alt="Diamond Tennis Bracelets" class="w-full h-full object-cover editorial-zoom">
+                </div>
+                <div class="flex items-center justify-between px-0.5">
+                    <span class="text-xs font-medium text-ink group-hover:text-champagne transition-colors">Bracelets</span>
+                    <span class="text-[11px] text-muted group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+            </a>
+
+            <!-- Category 5: Solitaire Sets -->
+            <a href="#featured-pieces" onclick="filterFeaturedCategory('Solitaires')" class="w-[145px] sm:w-[170px] lg:w-auto shrink-0 snap-start group block">
+                <div class="aspect-square rounded-xl overflow-hidden bg-alabaster mb-2.5">
+                    <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=500&q=80" alt="Solitaire Sets" class="w-full h-full object-cover editorial-zoom">
+                </div>
+                <div class="flex items-center justify-between px-0.5">
+                    <span class="text-xs font-medium text-ink group-hover:text-champagne transition-colors">Solitaire Sets</span>
+                    <span class="text-[11px] text-muted group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+            </a>
+
+            <!-- Category 6: Bridal -->
+            <a href="#featured-pieces" onclick="filterFeaturedCategory('All')" class="w-[145px] sm:w-[170px] lg:w-auto shrink-0 snap-start group block">
+                <div class="aspect-square rounded-xl overflow-hidden bg-alabaster mb-2.5">
+                    <img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?auto=format&fit=crop&w=500&q=80" alt="Bridal Diamond Couture" class="w-full h-full object-cover editorial-zoom">
+                </div>
+                <div class="flex items-center justify-between px-0.5">
+                    <span class="text-xs font-medium text-ink group-hover:text-champagne transition-colors">Bridal</span>
+                    <span class="text-[11px] text-muted group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. 'NEW COLLECTION' ASYMMETRIC FEATURE GRID (Left Tall Portrait + Right 2x2 Studio Cards)
+         ===================================================================== -->
+    <section id="new-collection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div class="text-center mb-8 sm:mb-10">
+            <h2 class="font-serif font-medium text-2xl sm:text-3xl text-ink tracking-wide">
+                New Collection
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Left 5 Columns: Tall Editorial Portrait Overlay Card -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-2xl overflow-hidden bg-alabaster h-full min-h-[420px] sm:min-h-[500px] group">
+                    <img 
+                        src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85" 
+                        alt="The Perfect Jewelry For Every Event" 
+                        onerror="this.src='https://placehold.co/700x900/F6F5F3/1A1A1A?text=THE+PERFECT+JEWELRY'"
+                        class="w-full h-full object-cover editorial-zoom"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/65 via-ink/15 to-transparent"></div>
+
+                    <div class="absolute bottom-7 left-7 right-7 text-center text-pure">
+                        <h3 class="font-serif font-normal text-2xl sm:text-3xl leading-snug">
+                            The Perfect Jewelry<br>
+                            <span class="italic">For Every Event</span>
+                        </h3>
+                        <a 
+                            href="#featured-pieces" 
+                            class="inline-block mt-3 text-[11px] uppercase tracking-[0.2em] font-semibold border-b border-pure/80 pb-1 hover:text-champagne hover:border-champagne transition-colors"
+                        >
+                            Shop The Edit
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 7 Columns: 2x2 Grid of Crisp Studio-Background Product Cards -->
+            <div id="newCollectionGrid" class="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-5">
+                <!-- Populated dynamically via JS (4 items) -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. FULL-WIDTH HORIZONTAL LUXURY LIFESTYLE BANNER
+         ===================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <div class="relative rounded-2xl overflow-hidden bg-alabaster aspect-[16/8] sm:aspect-[21/8] min-h-[220px] group">
+            <img 
+                src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1600&q=85" 
+                alt="Crafted in 18K Gold and Natural Solitaires close-up" 
+                onerror="this.src='https://placehold.co/1400x520/F6F5F3/1A1A1A?text=18K+GOLD+%26+NATURAL+SOLITAIRES'"
+                class="w-full h-full object-cover editorial-zoom"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/20 to-transparent"></div>
+
+            <div class="absolute inset-0 flex items-center px-6 sm:px-12 lg:px-16">
+                <div class="max-w-md text-pure">
+                    <span class="text-[10px] uppercase tracking-[0.26em] text-pure/85 block mb-2">
+                        BESPOKE CRAFTSMANSHIP
+                    </span>
+                    <h3 class="font-serif font-normal text-2xl sm:text-4xl leading-tight">
+                        Crafted in 18K Gold &amp; Natural Solitaires
+                    </h3>
+                    <button 
+                        onclick="openBespokeModal()"
+                        class="mt-4 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-semibold border-b border-pure pb-1 hover:text-champagne hover:border-champagne transition-colors"
+                    >
+                        <span>Book Private Appointment</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. 'FEATURED PIECES' 4-COLUMN DESKTOP / HORIZONTAL SIDE-SCROLL MOBILE GRID
+         ===================================================================== -->
+    <section id="featured-pieces" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-18">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <h2 class="font-serif font-medium text-2xl sm:text-3xl text-ink tracking-wide">
+                    Featured Pieces
+                </h2>
+                <p id="featuredFilterNote" class="text-xs text-muted mt-1">
+                    Showing all IGI-certified fine diamond creations
+                </p>
+            </div>
+
+            <!-- Interactive Category Filter Tabs + Mobile Scroll Arrows -->
+            <div class="flex items-center justify-between sm:justify-end gap-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="featuredFilterTabs">
+                    <button onclick="filterFeaturedCategory('All')" class="feat-tab px-3.5 py-1.5 rounded-full bg-ink text-pure text-[11px] font-medium transition-colors">All</button>
+                    <button onclick="filterFeaturedCategory('Solitaires')" class="feat-tab px-3.5 py-1.5 rounded-full bg-alabaster text-muted hover:text-ink text-[11px] font-medium transition-colors">Solitaires</button>
+                    <button onclick="filterFeaturedCategory('Rings')" class="feat-tab px-3.5 py-1.5 rounded-full bg-alabaster text-muted hover:text-ink text-[11px] font-medium transition-colors">Rings</button>
+                    <button onclick="filterFeaturedCategory('Earrings')" class="feat-tab px-3.5 py-1.5 rounded-full bg-alabaster text-muted hover:text-ink text-[11px] font-medium transition-colors">Earrings</button>
+                    <button onclick="filterFeaturedCategory('Necklaces')" class="feat-tab px-3.5 py-1.5 rounded-full bg-alabaster text-muted hover:text-ink text-[11px] font-medium transition-colors">Necklaces</button>
+                </div>
+
+                <div class="flex lg:hidden items-center gap-1 shrink-0">
+                    <button onclick="scrollHorizontalRow('featuredGrid', -1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-ink text-xs">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="scrollHorizontalRow('featuredGrid', 1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-ink text-xs">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4-Column Grid on Desktop (`lg:grid-cols-4`), Smooth Horizontal Side-Scroll on Mobile -->
+        <div id="featuredGrid" class="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-5 pb-3 no-scrollbar lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+    </section>
+
+    <!-- =====================================================================
+         8. EDITORIAL 'FOLLOW US / @SOLITAIREDIAMONDS' 5-PHOTO STRIP
+         ===================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-t border-hairline">
+        <div class="text-center mb-8">
+            <h2 class="font-serif font-medium text-2xl sm:text-3xl text-ink tracking-wide">
+                Follow Us
+            </h2>
+            <a href="#featured-pieces" class="text-xs text-champagne font-medium tracking-wider hover:underline mt-1 inline-block">
+                @solitairediamonds
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            <div class="aspect-square rounded-xl overflow-hidden bg-alabaster relative group cursor-pointer" onclick="openProductModal(1)">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Solitaire engagement ring on silk" class="w-full h-full object-cover editorial-zoom">
+                <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/25 transition-colors flex items-center justify-center">
+                    <i class="fa-brands fa-instagram text-pure opacity-0 group-hover:opacity-100 text-xl transition-opacity"></i>
+                </div>
+            </div>
+
+            <div class="aspect-square rounded-xl overflow-hidden bg-alabaster relative group cursor-pointer" onclick="openProductModal(2)">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="18K gold diamond pendant" class="w-full h-full object-cover editorial-zoom">
+                <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/25 transition-colors flex items-center justify-center">
+                    <i class="fa-brands fa-instagram text-pure opacity-0 group-hover:opacity-100 text-xl transition-opacity"></i>
+                </div>
+            </div>
+
+            <div class="aspect-square rounded-xl overflow-hidden bg-alabaster relative group cursor-pointer" onclick="openProductModal(3)">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Diamond drop earrings" class="w-full h-full object-cover editorial-zoom">
+                <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/25 transition-colors flex items-center justify-center">
+                    <i class="fa-brands fa-instagram text-pure opacity-0 group-hover:opacity-100 text-xl transition-opacity"></i>
+                </div>
+            </div>
+
+            <div class="aspect-square rounded-xl overflow-hidden bg-alabaster relative group cursor-pointer" onclick="openProductModal(4)">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" alt="Diamond tennis bracelet" class="w-full h-full object-cover editorial-zoom">
+                <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/25 transition-colors flex items-center justify-center">
+                    <i class="fa-brands fa-instagram text-pure opacity-0 group-hover:opacity-100 text-xl transition-opacity"></i>
+                </div>
+            </div>
+
+            <div class="col-span-2 sm:col-span-1 aspect-[2/1] sm:aspect-square rounded-xl overflow-hidden bg-alabaster relative group cursor-pointer" onclick="openProductModal(5)">
+                <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" alt="Bespoke bridal solitaire ring" class="w-full h-full object-cover editorial-zoom">
+                <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/25 transition-colors flex items-center justify-center">
+                    <i class="fa-brands fa-instagram text-pure opacity-0 group-hover:opacity-100 text-xl transition-opacity"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. CLEAN, MINIMALIST 4-COLUMN ARCHITECTURAL FOOTER (NO BOTTOM-RIGHT LOGO)
+         ===================================================================== -->
+    <footer class="bg-pearl border-t border-hairline text-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            
+            <!-- Column 1: Newsletter & Heritage Seal -->
+            <div class="space-y-4">
+                <div>
+                    <span class="font-serif font-semibold text-xl tracking-[0.18em] text-ink uppercase block">
+                        SOLITAIRE DIAMONDS
+                    </span>
+                    <span class="text-[10px] tracking-[0.24em] text-champagne font-semibold uppercase block mt-1">
+                        18K BIS HALLMARKED • IGI CERTIFIED
+                    </span>
+                </div>
+                <p class="text-xs text-muted leading-relaxed">
+                    Join our private collector list for early access to limited-edition loose solitaires, bridal couture previews, and private trunk shows.
+                </p>
+                <form onsubmit="handleNewsletterSubmit(event)" class="flex items-center border-b border-ink pb-1.5">
+                    <input 
+                        type="email" 
+                        required 
+                        placeholder="Enter your email address" 
+                        class="flex-1 bg-transparent text-xs text-ink placeholder-muted focus:outline-none"
+                    >
+                    <button type="submit" class="text-[11px] font-semibold uppercase tracking-widest text-ink hover:text-champagne transition-colors pl-2">
+                        Subscribe →
+                    </button>
+                </form>
+            </div>
+
+            <!-- Column 2: Collections -->
+            <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-ink mb-4">Collections</h4>
+                <ul class="space-y-2.5 text-xs text-muted">
+                    <li><a href="#new-collection" class="hover:text-ink transition-colors">New Arrivals</a></li>
+                    <li><a href="#featured-pieces" onclick="filterFeaturedCategory('Solitaires')" class="hover:text-ink transition-colors">IGI Certified Solitaires</a></li>
+                    <li><a href="#featured-pieces" onclick="filterFeaturedCategory('Rings')" class="hover:text-ink transition-colors">Engagement &amp; Eternity Rings</a></li>
+                    <li><a href="#featured-pieces" onclick="filterFeaturedCategory('Necklaces')" class="hover:text-ink transition-colors">18K Diamond Necklaces</a></li>
+                    <li><a href="#featured-pieces" onclick="filterFeaturedCategory('Earrings')" class="hover:text-ink transition-colors">Solitaire Studs &amp; Drops</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Maison & Assurance -->
+            <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-ink mb-4">Maison Assurance</h4>
+                <ul class="space-y-2.5 text-xs text-muted">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-certificate text-champagne text-[11px]"></i> 100% IGI &amp; GIA Certified Diamonds</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-stamp text-champagne text-[11px]"></i> BIS 750 (18K) Hallmarked Gold</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-rotate text-champagne text-[11px]"></i> Lifetime 100% Gold &amp; Solitaire Exchange</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-champagne text-[11px]"></i> Insured Brinks / Sequel Doorstep Delivery</li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Flagship Boutiques & Concierge -->
+            <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-ink mb-4">Flagship Salons</h4>
+                <ul class="space-y-2.5 text-xs text-muted">
+                    <li><strong class="text-ink font-medium">Mumbai:</strong> Kala Ghoda &amp; Bandra Linking Rd</li>
+                    <li><strong class="text-ink font-medium">New Delhi:</strong> Mehrauli &amp; Defence Colony</li>
+                    <li><strong class="text-ink font-medium">Ahmedabad:</strong> CG Road, Navrangpura</li>
+                    <li><strong class="text-ink font-medium">Surat:</strong> Dumas Road Diamond Atelier</li>
+                    <li class="pt-1 text-ink font-medium">Concierge: +91 98200 75018</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-muted gap-2">
+                <span>© 2026 Solitaire Diamonds India Pvt. Ltd. All rights reserved.</span>
+                <span>Use Code <strong class="text-ink">SOLITAIRE10</strong> for ₹10,000 Privilege Savings on Orders Above ₹85,000</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         QUICK-VIEW & CUSTOMIZATION MODAL (Indian Ring Sizes 6–18 + 18K Metal Switcher)
+         ===================================================================== -->
+    <div id="productQuickModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-xs">
+        <div class="bg-pure border border-hairline rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeProductModal()" aria-label="Close Product Details" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-alabaster hover:bg-ink text-ink hover:text-pure flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+            <div id="productModalBody" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         BESPOKE SOLITAIRE APPOINTMENT MODAL
+         ===================================================================== -->
+    <div id="bespokeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-xs">
+        <div class="bg-pure border border-hairline rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeBespokeModal()" aria-label="Close Bespoke Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-alabaster hover:bg-ink text-ink hover:text-pure flex items-center justify-center text-xs">
+                ✕
+            </button>
+
+            <span class="text-[10px] uppercase tracking-[0.24em] text-champagne font-semibold block">
+                BESPOKE COUTURE ATELIER
+            </span>
+            <h3 class="font-serif font-medium text-2xl sm:text-3xl text-ink mt-1">
+                Commission Your Solitaire
+            </h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">
+                Consult directly with our GIA-certified gemologist to hand-pick your loose solitaire carat, cut, and custom 18K setting.
+            </p>
+
+            <form onsubmit="submitBespokeRequest(event)" class="mt-5 space-y-3.5 text-xs">
+                <input type="text" required placeholder="Your Full Name" class="w-full bg-alabaster border border-hairline focus:border-champagne rounded-xl px-3.5 py-2.5 text-ink focus:outline-none">
+                <input type="tel" required placeholder="WhatsApp / Mobile Number (+91)" class="w-full bg-alabaster border border-hairline focus:border-champagne rounded-xl px-3.5 py-2.5 text-ink focus:outline-none">
+                <select class="w-full bg-alabaster border border-hairline focus:border-champagne rounded-xl px-3.5 py-2.5 text-ink focus:outline-none">
+                    <option>Solitaire Engagement Ring (0.50 ct – 3.00 ct)</option>
+                    <option>Bridal Diamond Necklace &amp; Earring Suite</option>
+                    <option>18K Diamond Tennis Bracelet</option>
+                    <option>Loose IGI / GIA Certified Solitaire</option>
+                </select>
+                <button type="submit" class="w-full py-3 rounded-full bg-ink hover:bg-champagne text-pure font-semibold uppercase tracking-widest text-[11px] transition-colors">
+                    Schedule Private Consultation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         WISHLIST MODAL
+         ===================================================================== -->
+    <div id="wishlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-xs">
+        <div class="bg-pure border border-hairline rounded-2xl max-w-md w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="closeWishlistModal()" aria-label="Close Wishlist" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-alabaster hover:bg-ink text-ink hover:text-pure flex items-center justify-center text-xs">
+                ✕
+            </button>
+            <h3 class="font-serif font-medium text-2xl text-ink mb-4">Your Saved Pieces</h3>
+            <div id="wishlistItemsList" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER SHOPPING BAG DRAWER (With Promo Code SOLITAIRE10 & WhatsApp Concierge)
+         ===================================================================== -->
+    <div id="bagBackdrop" onclick="toggleBagDrawer(false)" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-xs"></div>
+    <aside id="bagDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-pure border-l border-hairline transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-hairline flex items-center justify-between">
+            <div>
+                <h3 class="font-serif font-medium text-2xl text-ink">Your Jewelry Bag</h3>
+                <span class="text-[10px] uppercase tracking-widest text-champagne font-semibold">IGI Certified • Insured Dispatch</span>
+            </div>
+            <button onclick="toggleBagDrawer(false)" aria-label="Close Bag" class="w-8 h-8 rounded-full bg-alabaster hover:bg-ink text-ink hover:text-pure flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Bag Items Container -->
+        <div id="bagItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Bag Footer: Promo Code SOLITAIRE10, Subtotal & WhatsApp Concierge Checkout -->
+        <div id="bagFooter" class="p-5 bg-pearl border-t border-hairline space-y-4">
+            <!-- Promo Code Input -->
+            <div>
+                <form onsubmit="applySolitairePromo(event)" class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="solitairePromoInput" 
+                        placeholder="Privilege Code (Try SOLITAIRE10)" 
+                        class="flex-1 bg-pure border border-hairline focus:border-champagne rounded-full px-4 py-2 text-xs uppercase tracking-wider focus:outline-none"
+                    >
+                    <button type="submit" class="px-4 py-2 rounded-full bg-ink hover:bg-champagne text-pure text-[11px] font-semibold uppercase tracking-wider transition-colors">
+                        Apply
+                    </button>
+                </form>
+                <p id="promoFeedbackMsg" class="text-[11px] mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Totals -->
+            <div class="space-y-1.5 text-xs border-t border-hairline pt-3">
+                <div class="flex justify-between text-muted">
+                    <span>Subtotal (Incl. 3% Gold/Diamond GST)</span>
+                    <span id="bagSubtotalText" class="font-semibold text-ink">₹0</span>
+                </div>
+                <div id="bagDiscountRow" class="hidden justify-between text-champagne font-semibold">
+                    <span>Privilege Savings (SOLITAIRE10)</span>
+                    <span id="bagDiscountText">-₹10,000</span>
+                </div>
+                <div class="flex justify-between text-muted">
+                    <span>Insured Brinks Armored Delivery</span>
+                    <span class="text-ink font-semibold">COMPLIMENTARY</span>
+                </div>
+                <div class="flex justify-between font-serif font-semibold text-2xl text-ink pt-2 border-t border-hairline">
+                    <span>Total Payable</span>
+                    <span id="bagGrandTotalText">₹0</span>
+                </div>
+            </div>
+
+            <!-- Checkout Actions -->
+            <div class="space-y-2 pt-1">
+                <button onclick="orderViaWhatsAppConcierge()" class="w-full py-3 rounded-full bg-[#1F7A4C] hover:bg-[#18633D] text-pure font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Order via WhatsApp Concierge</span>
+                </button>
+                <button onclick="completeBoutiqueCheckout()" class="w-full py-3 rounded-full bg-ink hover:bg-champagne text-pure font-semibold text-xs tracking-wider uppercase transition-colors">
+                    Proceed to Insured Checkout
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SUBTLE EDITORIAL TOAST NOTIFICATION -->
+    <div id="editorialToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-ink text-pure border border-champagne/60 px-5 py-2.5 rounded-full shadow-xl text-xs tracking-wide">
+        <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+        <span id="editorialToastMsg">Added to your bag</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT FINE JEWELRY STOREFRONT ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. CURATED FINE JEWELRY CATALOG (8 Studio-Photographed Creations)
+        const jewelryCatalog = [
+            // 4 ITEMS FOR 'NEW COLLECTION' 2x2 STUDIO GRID
+            {
+                id: 1,
+                inNewCollection: true,
+                category: 'Solitaires',
+                name: 'Aurelia Oval Solitaire Pendant',
+                spec: '0.75 ct • 18K Yellow Gold • VVS1-EF',
+                igiCode: 'IGI-58920411',
+                price: 94500,
+                isRing: false,
+                description: 'An elongated oval-cut natural solitaire suspended from a whisper-thin 18K solid gold cable chain, calibrated for maximum light return.',
+                image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 2,
+                inNewCollection: true,
+                category: 'Rings',
+                name: 'Celeste Cathedral Solitaire Ring',
+                spec: '1.02 ct • 18K Rose Gold • VVS2-E',
+                igiCode: 'IGI-58920488',
+                price: 168000,
+                isRing: true,
+                description: 'A timeless four-prong cathedral setting crafted in 18K rose gold, elevating a 1.02-carat round brilliant IGI-certified solitaire.',
+                image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 3,
+                inNewCollection: true,
+                category: 'Earrings',
+                name: 'Lumiere Halo Drop Earrings',
+                spec: '0.90 ct tw • 18K White Gold • VVS1-F',
+                igiCode: 'IGI-58920512',
+                price: 112000,
+                isRing: false,
+                description: 'Matched pear-cut solitaires framed by a micro-pavé diamond halo in rhodium-finished 18K white gold with secure screw-backs.',
+                image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 4,
+                inNewCollection: true,
+                category: 'Rings',
+                name: 'Seraphina Pavé Eternity Band',
+                spec: '0.65 ct tw • 18K Yellow Gold • VVS1-EF',
+                igiCode: 'IGI-58920599',
+                price: 78500,
+                isRing: true,
+                description: 'Twenty-four round brilliant diamonds French-pavé set in warm 18K yellow gold for effortless stacking or standalone elegance.',
+                image: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=700&q=85'
+            },
+
+            // 4 ADDITIONAL ITEMS FOR 'FEATURED PIECES' 4-COLUMN / SIDE-SCROLL GRID
+            {
+                id: 5,
+                inNewCollection: false,
+                category: 'Solitaires',
+                name: 'Elysian Emerald-Cut Ring',
+                spec: '1.20 ct • 18K White Gold • VVS1-D',
+                igiCode: 'IGI-58920634',
+                price: 215000,
+                isRing: true,
+                description: 'Architectural hall-of-mirrors step-cut emerald solitaire flanked by tapered baguette side diamonds in 18K white gold.',
+                image: 'https://images.unsplash.com/photo-1589128777073-263566ae5e4d?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 6,
+                inNewCollection: false,
+                category: 'Necklaces',
+                name: 'Riviera Graduated Diamond Choker',
+                spec: '3.40 ct tw • 18K Yellow Gold • VVS2-EF',
+                igiCode: 'IGI-58920701',
+                price: 345000,
+                isRing: false,
+                description: 'Seventy-eight articulated round brilliant solitaires graduating seamlessly around the collarbone in flexible 18K gold baskets.',
+                image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 7,
+                inNewCollection: false,
+                category: 'Earrings',
+                name: 'Vespera Martini Solitaire Studs',
+                spec: '1.00 ct tw • 18K Rose Gold • VVS1-E',
+                igiCode: 'IGI-58920745',
+                price: 129000,
+                isRing: false,
+                description: 'Low-profile three-prong martini setting allowing 0.50 ct each ear to sit flush against the earlobe without drooping.',
+                image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 8,
+                inNewCollection: false,
+                category: 'Necklaces',
+                name: 'Imperial Classic Tennis Bracelet',
+                spec: '2.50 ct tw • 18K Yellow Gold • VVS1-EF',
+                igiCode: 'IGI-58920810',
+                price: 248000,
+                isRing: false,
+                description: 'A fluid line of fifty-two matched natural round diamonds set in four-prong 18K gold with a concealed double-safety box clasp.',
+                image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85'
+            }
+        ];
+
+        // 2. STATE MANAGEMENT
+        let shoppingBag = [];
+        let wishlistIds = new Set();
+        let activeFeaturedCategory = 'All';
+        let promoApplied = false;
+
+        function formatINR(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        function getAlabasterFallback(title) {
+            return `https://placehold.co/600x600/F6F5F3/1A1A1A?text=${encodeURIComponent(title)}`;
+        }
+
+        // 3. STUDIO CARD TEMPLATE (Matches Reference Soft Alabaster #F6F5F3 Tile + Circular '+' Button)
+        function createStudioProductCard(item, isCarouselItem = false) {
+            const isWished = wishlistIds.has(item.id);
+            const widthClasses = isCarouselItem 
+                ? 'w-[215px] sm:w-[245px] lg:w-auto shrink-0 snap-start' 
+                : 'w-full';
+
+            return `
+            <article 
+                onclick="openProductModal(${item.id})"
+                class="${widthClasses} group cursor-pointer flex flex-col justify-between"
+            >
+                <div>
+                    <!-- Soft Alabaster (#F6F5F3) Studio Image Tile -->
+                    <div class="relative aspect-square rounded-2xl bg-alabaster overflow-hidden mb-3">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.name}" 
+                            loading="lazy"
+                            onerror="this.src='${getAlabasterFallback(item.name)}'"
+                            class="w-full h-full object-cover editorial-zoom"
+                        >
+                        <!-- Subtle Top-Right Wishlist Heart -->
+                        <button 
+                            onclick="event.stopPropagation(); toggleWishlist(${item.id})"
+                            aria-label="Save to Wishlist"
+                            class="absolute top-3 right-3 w-8 h-8 rounded-full bg-pure/85 hover:bg-pure text-ink flex items-center justify-center text-xs shadow-2xs transition-all"
+                        >
+                            <i class="${isWished ? 'fa-solid fa-heart text-champagne' : 'fa-regular fa-heart'}"></i>
+                        </button>
+                    </div>
+
+                    <!-- Product Metadata & Circular '+' Quick-Add Button -->
+                    <div class="flex items-start justify-between gap-2 px-0.5">
+                        <div class="min-w-0">
+                            <h3 class="font-serif font-medium text-base sm:text-[17px] text-ink leading-snug truncate group-hover:text-champagne transition-colors">
+                                ${item.name}
+                            </h3>
+                            <span class="text-[11px] text-muted block truncate mt-0.5">
+                                ${item.spec}
+                            </span>
+                            <span class="text-xs font-semibold text-ink block mt-1">
+                                ${formatINR(item.price)}
+                            </span>
+                        </div>
+
+                        <button 
+                            onclick="event.stopPropagation(); quickAddDefaultPiece(${item.id})"
+                            aria-label="Quick add ${item.name}"
+                            class="w-8 h-8 rounded-full border border-hairline bg-pure hover:bg-ink text-ink hover:text-pure flex items-center justify-center text-xs shrink-0 mt-0.5 transition-colors shadow-2xs"
+                        >
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            `;
+        }
+
+        // Render 'New Collection' Right 2x2 Grid (First 4 items)
+        function renderNewCollectionGrid() {
+            const container = document.getElementById('newCollectionGrid');
+            const items = jewelryCatalog.filter(p => p.inNewCollection);
+            container.innerHTML = items.map(item => createStudioProductCard(item, false)).join('');
+        }
+
+        // Render 'Featured Pieces' 4-Col Desktop / Mobile Side-Scroll Grid
+        function renderFeaturedGrid() {
+            const container = document.getElementById('featuredGrid');
+            const note = document.getElementById('featuredFilterNote');
+
+            const filtered = activeFeaturedCategory === 'All'
+                ? jewelryCatalog
+                : jewelryCatalog.filter(p => p.category === activeFeaturedCategory);
+
+            note.textContent = activeFeaturedCategory === 'All'
+                ? `Showing all ${filtered.length} IGI-certified fine diamond creations`
+                : `Showing ${filtered.length} creations in ${activeFeaturedCategory}`;
+
+            container.innerHTML = filtered.map(item => createStudioProductCard(item, true)).join('');
+        }
+
+        function filterFeaturedCategory(category) {
+            activeFeaturedCategory = category;
+            document.querySelectorAll('.feat-tab').forEach(btn => {
+                if (btn.textContent.trim() === category) {
+                    btn.className = 'feat-tab px-3.5 py-1.5 rounded-full bg-ink text-pure text-[11px] font-medium transition-colors';
+                } else {
+                    btn.className = 'feat-tab px-3.5 py-1.5 rounded-full bg-alabaster text-muted hover:text-ink text-[11px] font-medium transition-colors';
+                }
+            });
+            renderFeaturedGrid();
+        }
+
+        function scrollHorizontalRow(id, dir) {
+            const row = document.getElementById(id);
+            if (!row) return;
+            row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: 'smooth' });
+        }
+
+        // 4. LIVE SEARCH TOGGLE & FILTER
+        function toggleSearchDrawer() {
+            const bar = document.getElementById('headerSearchBar');
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('catalogSearchInput').focus();
+            }
+        }
+
+        function handleCatalogSearch(query) {
+            const q = query.trim().toLowerCase();
+            const container = document.getElementById('featuredGrid');
+            const note = document.getElementById('featuredFilterNote');
+
+            if (!q) {
+                renderFeaturedGrid();
+                return;
+            }
+
+            const matches = jewelryCatalog.filter(p =>
+                p.name.toLowerCase().includes(q) ||
+                p.spec.toLowerCase().includes(q) ||
+                p.category.toLowerCase().includes(q)
+            );
+
+            note.textContent = `Search results for "${query}" (${matches.length})`;
+            if (matches.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-muted">No fine diamond pieces matched "${query}".</div>`;
+            } else {
+                container.innerHTML = matches.map(item => createStudioProductCard(item, true)).join('');
+            }
+            document.getElementById('featured-pieces').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearCatalogSearch() {
+            document.getElementById('catalogSearchInput').value = '';
+            document.getElementById('headerSearchBar').classList.add('hidden');
+            renderFeaturedGrid();
+        }
+
+        // 5. QUICK-VIEW MODAL (Indian Ring Size 6–18 Selector + 18K Yellow/Rose/White Gold Switcher)
+        const indianRingSizes = ['6', '8', '10', '12', '14', '16', '18'];
+        const goldTones = [
+            { name: '18K Yellow Gold', dot: 'bg-[#D4AF37]' },
+            { name: '18K Rose Gold', dot: 'bg-[#E0A99A]' },
+            { name: '18K White Gold', dot: 'bg-[#E2E4E6]' }
+        ];
+
+        function openProductModal(productId) {
+            const product = jewelryCatalog.find(p => p.id === productId);
+            if (!product) return;
+
+            let selectedMetal = product.spec.includes('Rose') ? '18K Rose Gold' : product.spec.includes('White') ? '18K White Gold' : '18K Yellow Gold';
+            let selectedRingSize = '12';
+
+            const modal = document.getElementById('productQuickModal');
+            const body = document.getElementById('productModalBody');
+
+            function drawQuickModal() {
+                body.innerHTML = `
+                    <div class="bg-alabaster p-6 flex flex-col justify-between">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-pure">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}" 
+                                onerror="this.src='${getAlabasterFallback(product.name)}'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-[11px] text-muted">
+                            <span><i class="fa-solid fa-certificate text-champagne mr-1"></i> ${product.igiCode}</span>
+                            <span>BIS 750 Hallmarked</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-champagne font-semibold">${product.category}</span>
+                            <h2 class="font-serif font-medium text-2xl sm:text-3xl text-ink mt-1 leading-snug">${product.name}</h2>
+                            <p class="text-xs text-muted mt-1">${product.spec}</p>
+
+                            <div class="mt-3 pb-3 border-b border-hairline flex items-baseline justify-between">
+                                <span class="text-xl font-semibold text-ink">${formatINR(product.price)}</span>
+                                <span class="text-[11px] text-muted">Incl. GST &amp; IGI Dossier</span>
+                            </div>
+
+                            <p class="text-xs text-muted leading-relaxed mt-3">
+                                ${product.description}
+                            </p>
+
+                            <!-- 18K Gold Tone Switcher -->
+                            <div class="mt-4">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-ink block mb-2">
+                                    Gold Purity &amp; Tone: <span class="text-champagne font-normal">${selectedMetal}</span>
+                                </span>
+                                <div class="flex flex-wrap gap-2">
+                                    ${goldTones.map(tone => `
+                                        <button 
+                                            onclick="chooseModalMetal('${tone.name}')"
+                                            class="px-3 py-1.5 rounded-full text-[11px] border flex items-center gap-1.5 transition-all ${
+                                                selectedMetal === tone.name 
+                                                ? 'border-ink bg-ink text-pure font-medium' 
+                                                : 'border-hairline bg-pure text-ink hover:border-champagne'
+                                            }"
+                                        >
+                                            <span class="w-2.5 h-2.5 rounded-full ${tone.dot} border border-black/15"></span>
+                                            <span>${tone.name.replace('18K ', '')}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Indian Ring Size Selector (6 - 18) if Ring -->
+                            ${product.isRing ? `
+                                <div class="mt-4">
+                                    <div class="flex justify-between text-[11px] mb-1.5">
+                                        <span class="font-semibold uppercase tracking-wider text-ink">Indian Ring Size</span>
+                                        <span class="text-muted">Size ${selectedRingSize}</span>
+                                    </div>
+                                    <div class="grid grid-cols-7 gap-1.5">
+                                        ${indianRingSizes.map(sz => `
+                                            <button 
+                                                onclick="chooseModalRingSize('${sz}')"
+                                                class="py-1.5 rounded-lg text-xs border transition-all ${
+                                                    selectedRingSize === sz 
+                                                    ? 'bg-ink text-pure border-ink font-semibold' 
+                                                    : 'bg-pure border-hairline text-ink hover:border-champagne'
+                                                }"
+                                            >${sz}</button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <button 
+                            onclick="addPieceToBag(${product.id}, '${selectedMetal}', '${product.isRing ? 'Size ' + selectedRingSize : 'Standard'}'); closeProductModal();"
+                            class="w-full py-3.5 rounded-full bg-ink hover:bg-champagne text-pure font-semibold uppercase tracking-widest text-[11px] transition-colors"
+                        >
+                            Add to Jewelry Bag — ${formatINR(product.price)}
+                        </button>
+                    </div>
+                `;
+            }
+
+            window.chooseModalMetal = function(metal) {
+                selectedMetal = metal;
+                drawQuickModal();
+            };
+
+            window.chooseModalRingSize = function(sz) {
+                selectedRingSize = sz;
+                drawQuickModal();
+            };
+
+            drawQuickModal();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productQuickModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 6. WISHLIST LOGIC
+        function toggleWishlist(productId) {
+            const product = jewelryCatalog.find(p => p.id === productId);
+            if (!product) return;
+
+            if (wishlistIds.has(productId)) {
+                wishlistIds.delete(productId);
+                showEditorialToast(`Removed ${product.name} from saved pieces`);
+            } else {
+                wishlistIds.add(productId);
+                showEditorialToast(`Saved ${product.name} to your wishlist`);
+            }
+
+            document.getElementById('wishlistBadge').textContent = wishlistIds.size;
+            renderNewCollectionGrid();
+            renderFeaturedGrid();
+        }
+
+        function openWishlistModal() {
+            const modal = document.getElementById('wishlistModal');
+            const list = document.getElementById('wishlistItemsList');
+
+            if (wishlistIds.size === 0) {
+                list.innerHTML = `<p class="text-xs text-muted py-8 text-center">You haven’t saved any solitaire creations yet.</p>`;
+            } else {
+                const items = Array.from(wishlistIds).map(id => jewelryCatalog.find(p => p.id === id)).filter(Boolean);
+                list.innerHTML = items.map(item => `
+                    <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-alabaster">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover shrink-0">
+                            <div class="min-w-0">
+                                <h4 class="font-serif font-medium text-sm text-ink truncate">${item.name}</h4>
+                                <span class="text-xs font-semibold text-champagne">${formatINR(item.price)}</span>
+                            </div>
+                        </div>
+                        <button onclick="closeWishlistModal(); openProductModal(${item.id});" class="px-3 py-1.5 rounded-full bg-ink text-pure text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                            Select
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWishlistModal() {
+            const modal = document.getElementById('wishlistModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. SHOPPING BAG DRAWER & PROMO CODE ('SOLITAIRE10')
+        function quickAddDefaultPiece(productId) {
+            const product = jewelryCatalog.find(p => p.id === productId);
+            if (!product) return;
+            const defaultMetal = product.spec.includes('Rose') ? '18K Rose Gold' : product.spec.includes('White') ? '18K White Gold' : '18K Yellow Gold';
+            const defaultSize = product.isRing ? 'Size 12' : 'Standard';
+            addPieceToBag(productId, defaultMetal, defaultSize);
+        }
+
+        function addPieceToBag(productId, metal, sizeLabel) {
+            const product = jewelryCatalog.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIndex = shoppingBag.findIndex(item => item.id === productId && item.metal === metal && item.sizeLabel === sizeLabel);
+            if (existingIndex > -1) {
+                shoppingBag[existingIndex].qty += 1;
+            } else {
+                shoppingBag.push({
+                    id: product.id,
+                    name: product.name,
+                    igiCode: product.igiCode,
+                    price: product.price,
+                    image: product.image,
+                    metal: metal,
+                    sizeLabel: sizeLabel,
+                    qty: 1
+                });
+            }
+
+            renderBagDrawer();
+            showEditorialToast(`${product.name} added to your Jewelry Bag`);
+        }
+
+        function updateBagItemQty(index, delta) {
+            shoppingBag[index].qty += delta;
+            if (shoppingBag[index].qty <= 0) {
+                shoppingBag.splice(index, 1);
+            }
+            renderBagDrawer();
+        }
+
+        function removeBagItem(index) {
+            shoppingBag.splice(index, 1);
+            renderBagDrawer();
+        }
+
+        function applySolitairePromo(e) {
+            e.preventDefault();
+            const code = document.getElementById('solitairePromoInput').value.trim().toUpperCase();
+            const msg = document.getElementById('promoFeedbackMsg');
+            msg.classList.remove('hidden', 'text-champagne', 'text-red-600');
+
+            if (code === 'SOLITAIRE10') {
+                promoApplied = true;
+                msg.textContent = '✓ Privilege code SOLITAIRE10 applied (₹10,000 savings unlocked).';
+                msg.classList.add('text-champagne');
+                renderBagDrawer();
+            } else {
+                promoApplied = false;
+                msg.textContent = 'Invalid code. Enter SOLITAIRE10 for ₹10,000 privilege savings.';
+                msg.classList.add('text-red-600');
+                renderBagDrawer();
+            }
+        }
+
+        function renderBagDrawer() {
+            const badge = document.getElementById('bagCountBadge');
+            const container = document.getElementById('bagItemsContainer');
+            const footer = document.getElementById('bagFooter');
+
+            const totalQty = shoppingBag.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = shoppingBag.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            badge.textContent = totalQty;
+
+            if (shoppingBag.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16 px-4">
+                        <i class="fa-solid fa-bag-shopping text-2xl text-champagne mb-3"></i>
+                        <h4 class="font-serif font-medium text-2xl text-ink">Your Bag is Empty</h4>
+                        <p class="text-xs text-muted mt-1 max-w-xs">
+                            Explore IGI-certified natural solitaires and 18K BIS hallmarked fine jewelry.
+                        </p>
+                        <button onclick="toggleBagDrawer(false)" class="mt-5 px-6 py-2.5 rounded-full bg-ink text-pure text-[11px] font-semibold uppercase tracking-widest">
+                            Continue Exploring
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            const discountVal = (promoApplied && subtotal >= 85000) ? 10000 : (promoApplied ? Math.round(subtotal * 0.05) : 0);
+            const grandTotal = Math.max(0, subtotal - discountVal);
+
+            document.getElementById('bagSubtotalText').textContent = formatINR(subtotal);
+            const discountRow = document.getElementById('bagDiscountRow');
+            if (promoApplied) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                document.getElementById('bagDiscountText').textContent = '-' + formatINR(discountVal);
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+            document.getElementById('bagGrandTotalText').textContent = formatINR(grandTotal);
+
+            container.innerHTML = shoppingBag.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-alabaster flex items-center gap-3.5">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-pure shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h5 class="font-serif font-medium text-base text-ink truncate">${item.name}</h5>
+                            <button onclick="removeBagItem(${idx})" aria-label="Remove item" class="text-muted hover:text-ink text-xs">
+                                ✕
+                            </button>
+                        </div>
+                        <span class="text-[11px] text-muted block">${item.metal} • ${item.sizeLabel}</span>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs font-semibold text-ink">${formatINR(item.price * item.qty)}</span>
+                            <div class="flex items-center bg-pure border border-hairline rounded-full overflow-hidden text-xs">
+                                <button onclick="updateBagItemQty(${idx}, -1)" class="px-2.5 py-0.5 hover:bg-alabaster">-</button>
+                                <span class="px-2 py-0.5 font-medium">${item.qty}</span>
+                                <button onclick="updateBagItemQty(${idx}, 1)" class="px-2.5 py-0.5 hover:bg-alabaster">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleBagDrawer(open) {
+            const drawer = document.getElementById('bagDrawer');
+            const backdrop = document.getElementById('bagBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // 8. WHATSAPP CONCIERGE & BOUTIQUE CHECKOUT
+        function orderViaWhatsAppConcierge() {
+            if (shoppingBag.length === 0) return;
+            const subtotal = shoppingBag.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const discountVal = (promoApplied && subtotal >= 85000) ? 10000 : (promoApplied ? Math.round(subtotal * 0.05) : 0);
+            const grandTotal = Math.max(0, subtotal - discountVal);
+
+            let msg = `💎 *SOLITAIRE DIAMONDS — PRIVATE CONCIERGE ORDER* 💎\n\n`;
+            shoppingBag.forEach((item, idx) => {
+                msg += `${idx + 1}. *${item.name}* [${item.igiCode}]\n   ${item.metal} • ${item.sizeLabel} × ${item.qty} — ${formatINR(item.price * item.qty)}\n`;
+            });
+            if (promoApplied) {
+                msg += `\n*Privilege Code (SOLITAIRE10):* -${formatINR(discountVal)}`;
+            }
+            msg += `\n*Total Payable:* ${formatINR(grandTotal)}\n*Delivery:* Complimentary Insured Armored Courier\n\nKindly share IGI certificate copy & payment link.`;
+
+            window.open(`https://wa.me/919820075018?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function completeBoutiqueCheckout() {
+            if (shoppingBag.length === 0) return;
+            shoppingBag = [];
+            promoApplied = false;
+            renderBagDrawer();
+            toggleBagDrawer(false);
+            showEditorialToast('Order reserved! Our Concierge will confirm insured dispatch shortly.');
+        }
+
+        // Modals & Helpers
+        function openBespokeModal() {
+            const m = document.getElementById('bespokeModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeBespokeModal() {
+            const m = document.getElementById('bespokeModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function submitBespokeRequest(e) {
+            e.preventDefault();
+            e.target.reset();
+            closeBespokeModal();
+            showEditorialToast('Private gemologist appointment requested.');
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showEditorialToast('Welcome to the Solitaire Diamonds Private Collector List.');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenuDrawer').classList.toggle('hidden');
+        }
+
+        let toastTimer;
+        function showEditorialToast(msg) {
+            const toast = document.getElementById('editorialToast');
+            document.getElementById('editorialToastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeBespokeModal();
+                closeWishlistModal();
+                toggleBagDrawer(false);
+            }
+        });
+
+        // Initialize Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNewCollectionGrid();
+            renderFeaturedGrid();
+            renderBagDrawer();
+        });
+    </script>
+</body>
+</html>
