@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CakeShop — Baked with Love | Fresh Artisan Cakes &amp; Custom Creations</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        rosePrimary: '#E56B91',
+                        roseHover: '#D4557D',
+                        blushStart: '#FBEAF0',
+                        blushEnd: '#F6DCE5',
+                        blushBanner: '#F9DCE5',
+                        charcoal: '#231F20',
+                        slateMuted: '#6B6568',
+                        starGold: '#F5A623',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hide scrollbars cleanly while keeping smooth touch swipe */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Soft Blush Hero Gradient matching reference */
+        .bg-hero-blush {
+            background: linear-gradient(125deg, #FCECF1 0%, #FBEAF0 48%, #F4D5DF 100%);
+        }
+
+        /* Soft Blush Custom Cake Banner Gradient */
+        .bg-banner-blush {
+            background: linear-gradient(90deg, #FCEEF2 0%, #F9DCE5 55%, #F5CCD9 100%);
+        }
+
+        /* Subtle card & circular hover lift */
+        .cake-zoom {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .cake-zoom {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="bg-white text-charcoal font-sans antialiased selection:bg-rosePrimary selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. TOP ROSE-PINK ANNOUNCEMENT BAR (#E56B91)
+         ===================================================================== -->
+    <div class="bg-rosePrimary text-white text-[11px] sm:text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Left Location & Delivery Promise -->
+            <div class="flex items-center gap-1.5 mx-auto sm:mx-0">
+                <i class="fa-solid fa-location-dot text-[11px]"></i>
+                <span>Delivering happiness to your doorsteps!</span>
+            </div>
+
+            <!-- Right Contact Details & Social Icons -->
+            <div class="hidden sm:flex items-center gap-5">
+                <a href="tel:+919825012345" class="flex items-center gap-1.5 hover:opacity-85 transition-opacity">
+                    <i class="fa-solid fa-phone text-[10px]"></i>
+                    <span>+91 98250 12345</span>
+                </a>
+                <a href="mailto:info@cakeshop.in" class="flex items-center gap-1.5 hover:opacity-85 transition-opacity">
+                    <i class="fa-solid fa-envelope text-[10px]"></i>
+                    <span>info@cakeshop.in</span>
+                </a>
+                <div class="flex items-center gap-3 pl-2 border-l border-white/30 text-[11px]">
+                    <a href="#footer" aria-label="Facebook" class="hover:opacity-80"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#footer" aria-label="Instagram" class="hover:opacity-80"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#footer" aria-label="WhatsApp" class="hover:opacity-80"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. STICKY MAIN HEADER & NAVIGATION
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pink-100 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[76px] gap-4">
+                
+                <!-- Left: Custom Tiered-Cake SVG Emblem + 'CakeShop — Baked with Love —' -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <!-- Tiered Cake Outline SVG Logo -->
+                    <div class="w-10 h-10 flex items-center justify-center">
+                        <svg class="w-9 h-9" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Candle & Flame -->
+                            <path d="M22 4C22 4 24 6.5 24 8C24 9.1 23.1 10 22 10C20.9 10 20 9.1 20 8C20 6.5 22 4 22 4Z" fill="#E56B91"/>
+                            <rect x="21" y="10.5" width="2" height="4.5" rx="1" fill="#231F20"/>
+                            <!-- Top Tier -->
+                            <rect x="13" y="15" width="18" height="8" rx="2.5" stroke="#E56B91" stroke-width="2" fill="#FBEAF0"/>
+                            <path d="M13 18.5C15 20.2 17 20.2 19 18.5C21 20.2 23 20.2 25 18.5C27 20.2 29 20.2 31 18.5" stroke="#E56B91" stroke-width="1.6" stroke-linecap="round"/>
+                            <!-- Bottom Tier -->
+                            <rect x="8" y="23" width="28" height="11" rx="3" stroke="#E56B91" stroke-width="2" fill="#FFFFFF"/>
+                            <path d="M8 27.5C10.8 29.8 13.6 29.8 16.4 27.5C19.2 29.8 22 29.8 24.8 27.5C27.6 29.8 30.4 29.8 33.2 27.5C34.5 28.5 35.2 28.5 36 27.5" stroke="#E56B91" stroke-width="1.8" stroke-linecap="round"/>
+                            <!-- Cake Stand Base -->
+                            <path d="M5 35H39" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M18 35L16 39H28L26 35" stroke="#231F20" stroke-width="1.8" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <div class="font-serif font-bold text-2xl sm:text-[26px] tracking-tight">
+                            <span class="text-charcoal">Cake</span><span class="text-rosePrimary">Shop</span>
+                        </div>
+                        <span class="text-[9px] sm:text-[10px] text-slateMuted font-medium tracking-wider block mt-0.5">
+                            — Baked with Love —
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Center: Navigation Links with Dropdowns -->
+                <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-charcoal">
+                    <a href="#" class="text-rosePrimary font-semibold">Home</a>
+                    <a href="#best-sellers" onclick="filterByCategory('All')" class="hover:text-rosePrimary transition-colors">Shop</a>
+
+                    <!-- Cakes Dropdown -->
+                    <div class="relative group py-3">
+                        <button class="flex items-center gap-1 hover:text-rosePrimary transition-colors">
+                            <span>Cakes</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-slateMuted group-hover:text-rosePrimary"></i>
+                        </button>
+                        <div class="absolute left-0 top-full w-48 bg-white border border-pink-100 rounded-xl shadow-lg py-2 hidden group-hover:block z-50">
+                            <a href="#best-sellers" onclick="filterByCategory('Birthday Cakes')" class="block px-4 py-2 text-xs hover:bg-blushStart hover:text-rosePrimary transition-colors">Birthday Cakes</a>
+                            <a href="#best-sellers" onclick="filterByCategory('Wedding Cakes')" class="block px-4 py-2 text-xs hover:bg-blushStart hover:text-rosePrimary transition-colors">Wedding Cakes</a>
+                            <a href="#best-sellers" onclick="filterByCategory('Anniversary Cakes')" class="block px-4 py-2 text-xs hover:bg-blushStart hover:text-rosePrimary transition-colors">Anniversary Cakes</a>
+                            <a href="#best-sellers" onclick="filterByCategory('Photo Cakes')" class="block px-4 py-2 text-xs hover:bg-blushStart hover:text-rosePrimary transition-colors">Photo Cakes</a>
+                            <a href="#best-sellers" onclick="filterByCategory('Cupcakes')" class="block px-4 py-2 text-xs hover:bg-blushStart hover:text-rosePrimary transition-colors">Cupcakes</a>
+                        </div>
+                    </div>
+
+                    <!-- Occasions Dropdown -->
+                    <div class="relative group py-3">
+                        <button class="flex items-center gap-1 hover:text-rosePrimary transition-colors">
+                            <span>Occasions</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-slateMuted group-hover:text-rosePrimary"></i>
+                        </button>
+                        <div class="absolute left-0 top-full w-48 bg-white border border-pink-100 rounded-xl shadow-lg py-2 hidden group-hover:block z-50">
+                            <button onclick="openCustomCakeModal('Birthday Celebration')" class="w-full text-left px-4 py-2 text-xs hover:bg-blushStart hover:text-rosePrimary transition-colors">Kids &amp; Milestone Birthdays</button>
+                            <button onclick="openCustomCakeModal('Grand Wedding Tier')" class="w-full text-left px-4 py-2 text-xs hover:bg-blushStart hover:text-rosePrimary transition-colors">Engagement &amp; Wedding</button>
+                            <button onclick="openCustomCakeModal('Romantic Anniversary')" class="w-full text-left px-4 py-2 text-xs hover:bg-blushStart hover:text-rosePrimary transition-colors">Romantic Anniversary</button>
+                            <button onclick="openCustomCakeModal('Baby Shower & Festive')" class="w-full text-left px-4 py-2 text-xs hover:bg-blushStart hover:text-rosePrimary transition-colors">Baby Shower &amp; Festive</button>
+                        </div>
+                    </div>
+
+                    <a href="#trust-strip" class="hover:text-rosePrimary transition-colors">About Us</a>
+                    <a href="#footer" class="hover:text-rosePrimary transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right: Search, Account/Track Order, Wishlist Heart & Shopping Cart Badge -->
+                <div class="flex items-center gap-2 sm:gap-3.5">
+                    <button 
+                        onclick="toggleSearchBar()" 
+                        aria-label="Search Cakes"
+                        class="w-9 h-9 rounded-full hover:bg-blushStart flex items-center justify-center text-charcoal hover:text-rosePrimary transition-colors"
+                    >
+                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    </button>
+
+                    <button 
+                        onclick="openTrackOrderModal()" 
+                        aria-label="Account and Track Order"
+                        class="hidden sm:flex w-9 h-9 rounded-full hover:bg-blushStart items-center justify-center text-charcoal hover:text-rosePrimary transition-colors"
+                        title="Track Order"
+                    >
+                        <i class="fa-regular fa-user text-sm"></i>
+                    </button>
+
+                    <button 
+                        onclick="openWishlistModal()" 
+                        aria-label="Saved Wishlist"
+                        class="relative w-9 h-9 rounded-full hover:bg-blushStart flex items-center justify-center text-charcoal hover:text-rosePrimary transition-colors"
+                        title="Wishlist"
+                    >
+                        <i class="fa-regular fa-heart text-sm"></i>
+                        <span id="headerWishlistCount" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-rosePrimary text-white text-[9px] font-bold items-center justify-center">
+                            0
+                        </span>
+                    </button>
+
+                    <button 
+                        onclick="toggleCartDrawer(true)" 
+                        aria-label="Shopping Cart"
+                        class="relative w-9 h-9 rounded-full hover:bg-blushStart flex items-center justify-center text-charcoal hover:text-rosePrimary transition-colors"
+                    >
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        <span id="headerCartCount" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rosePrimary text-white text-[10px] font-bold flex items-center justify-center leading-none shadow-2xs">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button 
+                        onclick="toggleMobileMenu()" 
+                        aria-label="Open Mobile Menu"
+                        class="lg:hidden w-9 h-9 rounded-full hover:bg-blushStart flex items-center justify-center text-charcoal"
+                    >
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Collapsible Search Input Bar -->
+            <div id="searchBarPanel" class="hidden pb-3">
+                <div class="max-w-lg mx-auto relative">
+                    <i class="fa-solid fa-magnifying-glass text-xs text-slateMuted absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="cakeSearchInput"
+                        oninput="handleCakeSearch(this.value)"
+                        placeholder="Search Chocolate Delight, Red Velvet, Mango, Photo Cake..." 
+                        class="w-full bg-blushStart/60 border border-pink-200 focus:border-rosePrimary rounded-full pl-10 pr-9 py-2 text-xs text-charcoal placeholder-slateMuted focus:outline-none"
+                    >
+                    <button onclick="clearCakeSearch()" aria-label="Clear search" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slateMuted hover:text-charcoal text-xs">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobileMenuDrawer" class="hidden lg:hidden pb-4 pt-2 border-t border-pink-100 text-xs font-medium space-y-2.5">
+                <a href="#" onclick="toggleMobileMenu()" class="block py-1 text-rosePrimary font-semibold">Home</a>
+                <a href="#best-sellers" onclick="filterByCategory('All'); toggleMobileMenu();" class="block py-1 text-charcoal hover:text-rosePrimary">Shop All Cakes</a>
+                <a href="#shop-category" onclick="toggleMobileMenu()" class="block py-1 text-charcoal hover:text-rosePrimary">Shop by Category</a>
+                <button onclick="toggleMobileMenu(); openCustomCakeModal('Birthday Celebration');" class="block py-1 text-charcoal hover:text-rosePrimary">Custom Cake Builder</button>
+                <button onclick="toggleMobileMenu(); openTrackOrderModal();" class="block py-1 text-charcoal hover:text-rosePrimary">Track Order</button>
+                <a href="#footer" onclick="toggleMobileMenu()" class="block py-1 text-charcoal hover:text-rosePrimary">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. FULL-WIDTH INTERACTIVE HERO SLIDER (Soft Blush Pink Gradient)
+         ===================================================================== -->
+    <section class="relative bg-hero-blush overflow-hidden">
+        <!-- Left & Right Circular Translucent Carousel Arrows -->
+        <button 
+            onclick="changeHeroSlide(-1)" 
+            aria-label="Previous Slide"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/15 hover:bg-rosePrimary text-white flex items-center justify-center text-xs transition-colors backdrop-blur-2xs"
+        >
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button 
+            onclick="changeHeroSlide(1)" 
+            aria-label="Next Slide"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/15 hover:bg-rosePrimary text-white flex items-center justify-center text-xs transition-colors backdrop-blur-2xs"
+        >
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 py-10 sm:py-14 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+                
+                <!-- Left Column: Bold Serif Headline, Subtitle & Dual CTAs -->
+                <div class="lg:col-span-6 space-y-4 sm:space-y-5 text-center lg:text-left z-10">
+                    <h1 id="heroSlideTitle" class="font-serif font-bold text-4xl sm:text-5xl lg:text-[54px] text-charcoal leading-[1.12] tracking-tight">
+                        Delicious Cakes<br>
+                        for <span class="text-rosePrimary">Every Occasion</span>
+                    </h1>
+
+                    <p id="heroSlideSubtitle" class="text-xs sm:text-sm lg:text-[15px] text-slateMuted max-w-md mx-auto lg:mx-0 leading-relaxed">
+                        Handmade with love using the finest ingredients. Order online and get your favorite cakes delivered to your doorstep.
+                    </p>
+
+                    <!-- Dual Buttons: Solid Rose-Pink SHOP NOW + White Bordered CUSTOM CAKE -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a 
+                            href="#best-sellers" 
+                            class="px-6 sm:px-7 py-3 rounded-md bg-rosePrimary hover:bg-roseHover text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
+                        >
+                            SHOP NOW
+                        </a>
+
+                        <button 
+                            onclick="openCustomCakeModal('Birthday Celebration')" 
+                            class="px-5 sm:px-6 py-3 rounded-md bg-white hover:bg-blushStart text-charcoal border border-pink-200 font-bold text-xs uppercase tracking-wider shadow-2xs transition-all inline-flex items-center gap-2"
+                        >
+                            <i class="fa-solid fa-cake-candles text-rosePrimary"></i>
+                            <span>CUSTOM CAKE</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: High-Resolution Layered Pink Rose Cream Cake on Pedestal Stand -->
+                <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[440px] sm:max-w-[500px] aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border-4 border-white/70 bg-blushStart">
+                        <img 
+                            id="heroSlideImage"
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Layered pink rose cream celebration cake on pedestal stand" 
+                            onerror="this.src='https://placehold.co/800x600/FBEAF0/E56B91?text=CAKESHOP+SIGNATURE'"
+                            class="w-full h-full object-cover transition-opacity duration-300"
+                        >
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom-Center 4 Pagination Dots -->
+        <div class="pb-5 flex items-center justify-center gap-2">
+            <button onclick="setHeroSlide(0)" aria-label="Slide 1" class="hero-dot w-2.5 h-2.5 rounded-full bg-rosePrimary transition-all"></button>
+            <button onclick="setHeroSlide(1)" aria-label="Slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/80 hover:bg-rosePrimary transition-all"></button>
+            <button onclick="setHeroSlide(2)" aria-label="Slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/80 hover:bg-rosePrimary transition-all"></button>
+            <button onclick="setHeroSlide(3)" aria-label="Slide 4" class="hero-dot w-2 h-2 rounded-full bg-white/80 hover:bg-rosePrimary transition-all"></button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. 4-COLUMN TRUST FEATURE STRIP (Clean White Card Bar)
+         ===================================================================== -->
+    <section id="trust-strip" class="max-w-6xl mx-auto px-4 sm:px-6 -mt-2 relative z-20 pt-6 pb-4">
+        <div class="bg-white border border-pink-100 rounded-xl shadow-sm px-4 sm:px-8 py-5">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                
+                <!-- 1. Fast Delivery -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-blushStart flex items-center justify-center text-rosePrimary shrink-0">
+                        <i class="fa-solid fa-motorcycle text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xs sm:text-sm text-charcoal">Fast Delivery</h3>
+                        <p class="text-[11px] text-slateMuted mt-0.5">On time, every time</p>
+                    </div>
+                </div>
+
+                <!-- 2. Best Quality -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-blushStart flex items-center justify-center text-rosePrimary shrink-0">
+                        <i class="fa-solid fa-award text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xs sm:text-sm text-charcoal">Best Quality</h3>
+                        <p class="text-[11px] text-slateMuted mt-0.5">We use premium ingredients</p>
+                    </div>
+                </div>
+
+                <!-- 3. 100% Fresh -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-blushStart flex items-center justify-center text-rosePrimary shrink-0">
+                        <i class="fa-solid fa-cake-candles text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xs sm:text-sm text-charcoal">100% Fresh</h3>
+                        <p class="text-[11px] text-slateMuted mt-0.5">Baked fresh for you</p>
+                    </div>
+                </div>
+
+                <!-- 4. Secure Payments -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-blushStart flex items-center justify-center text-rosePrimary shrink-0">
+                        <i class="fa-solid fa-shield-halved text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xs sm:text-sm text-charcoal">Secure Payments</h3>
+                        <p class="text-[11px] text-slateMuted mt-0.5">100% secure checkout</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. 'SHOP BY CATEGORY' 5 CIRCULAR PHOTO CARDS
+         ===================================================================== -->
+    <section id="shop-category" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-charcoal text-center mb-8 sm:mb-10">
+            Shop by Category
+        </h2>
+
+        <!-- 5 Circular Cards: Horizontal Side-Scroll on Mobile, Centered 5-Col Row on Desktop -->
+        <div class="flex overflow-x-auto snap-x snap-mandatory gap-5 sm:gap-7 pb-3 no-scrollbar md:grid md:grid-cols-5 md:overflow-visible md:pb-0 justify-items-center">
+            
+            <!-- Category 1: Birthday Cakes -->
+            <button onclick="filterByCategory('Birthday Cakes')" class="w-[136px] sm:w-[155px] shrink-0 snap-start flex flex-col items-center group focus:outline-none">
+                <div class="w-[136px] h-[136px] sm:w-[155px] sm:h-[155px] rounded-full overflow-hidden border-4 border-white shadow-md group-hover:border-rosePrimary/40 transition-all bg-blushStart">
+                    <img 
+                        src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=500&q=80" 
+                        alt="Birthday Cakes" 
+                        class="w-full h-full object-cover cake-zoom"
+                    >
+                </div>
+                <span class="font-bold text-xs sm:text-sm text-charcoal group-hover:text-rosePrimary mt-3 transition-colors">
+                    Birthday Cakes
+                </span>
+            </button>
+
+            <!-- Category 2: Wedding Cakes -->
+            <button onclick="filterByCategory('Wedding Cakes')" class="w-[136px] sm:w-[155px] shrink-0 snap-start flex flex-col items-center group focus:outline-none">
+                <div class="w-[136px] h-[136px] sm:w-[155px] sm:h-[155px] rounded-full overflow-hidden border-4 border-white shadow-md group-hover:border-rosePrimary/40 transition-all bg-blushStart">
+                    <img 
+                        src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=500&q=80" 
+                        alt="Wedding Cakes" 
+                        class="w-full h-full object-cover cake-zoom"
+                    >
+                </div>
+                <span class="font-bold text-xs sm:text-sm text-charcoal group-hover:text-rosePrimary mt-3 transition-colors">
+                    Wedding Cakes
+                </span>
+            </button>
+
+            <!-- Category 3: Anniversary Cakes -->
+            <button onclick="filterByCategory('Anniversary Cakes')" class="w-[136px] sm:w-[155px] shrink-0 snap-start flex flex-col items-center group focus:outline-none">
+                <div class="w-[136px] h-[136px] sm:w-[155px] sm:h-[155px] rounded-full overflow-hidden border-4 border-white shadow-md group-hover:border-rosePrimary/40 transition-all bg-blushStart">
+                    <img 
+                        src="https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=500&q=80" 
+                        alt="Anniversary Cakes" 
+                        class="w-full h-full object-cover cake-zoom"
+                    >
+                </div>
+                <span class="font-bold text-xs sm:text-sm text-charcoal group-hover:text-rosePrimary mt-3 transition-colors">
+                    Anniversary Cakes
+                </span>
+            </button>
+
+            <!-- Category 4: Photo Cakes -->
+            <button onclick="filterByCategory('Photo Cakes')" class="w-[136px] sm:w-[155px] shrink-0 snap-start flex flex-col items-center group focus:outline-none">
+                <div class="w-[136px] h-[136px] sm:w-[155px] sm:h-[155px] rounded-full overflow-hidden border-4 border-white shadow-md group-hover:border-rosePrimary/40 transition-all bg-blushStart">
+                    <img 
+                        src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=500&q=80" 
+                        alt="Photo Cakes" 
+                        class="w-full h-full object-cover cake-zoom"
+                    >
+                </div>
+                <span class="font-bold text-xs sm:text-sm text-charcoal group-hover:text-rosePrimary mt-3 transition-colors">
+                    Photo Cakes
+                </span>
+            </button>
+
+            <!-- Category 5: Cupcakes -->
+            <button onclick="filterByCategory('Cupcakes')" class="w-[136px] sm:w-[155px] shrink-0 snap-start flex flex-col items-center group focus:outline-none">
+                <div class="w-[136px] h-[136px] sm:w-[155px] sm:h-[155px] rounded-full overflow-hidden border-4 border-white shadow-md group-hover:border-rosePrimary/40 transition-all bg-blushStart">
+                    <img 
+                        src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=500&q=80" 
+                        alt="Cupcakes" 
+                        class="w-full h-full object-cover cake-zoom"
+                    >
+                </div>
+                <span class="font-bold text-xs sm:text-sm text-charcoal group-hover:text-rosePrimary mt-3 transition-colors">
+                    Cupcakes
+                </span>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. 'BEST SELLERS' SECTION (4-Column Desktop Grid + Horizontal Side-Scroll on Mobile)
+         ===================================================================== -->
+    <section id="best-sellers" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        
+        <div class="flex flex-col items-center text-center mb-8">
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-charcoal">
+                Best Sellers
+            </h2>
+
+            <!-- Active Category Filter Pill & Reset Button -->
+            <div id="activeFilterBar" class="hidden items-center gap-2 mt-3">
+                <span id="activeCategoryLabel" class="px-3 py-1 rounded-full bg-blushStart text-rosePrimary font-semibold text-xs">
+                    Showing: All Cakes
+                </span>
+                <button onclick="filterByCategory('All')" class="text-xs font-semibold text-charcoal underline hover:text-rosePrimary">
+                    Show All Cakes
+                </button>
+            </div>
+
+            <!-- Mobile Swipe Controls -->
+            <div class="flex lg:hidden items-center gap-2 mt-4">
+                <button onclick="scrollBestSellers(-1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full border border-pink-200 bg-white hover:bg-rosePrimary hover:text-white text-charcoal flex items-center justify-center text-xs transition-colors">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="scrollBestSellers(1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full border border-pink-200 bg-white hover:bg-rosePrimary hover:text-white text-charcoal flex items-center justify-center text-xs transition-colors">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4-Column Desktop Grid (`lg:grid-cols-4`), Horizontal Side-Scroll on Mobile -->
+        <div id="bestSellersGrid" class="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-5 pb-3 no-scrollbar lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+    </section>
+
+    <!-- =====================================================================
+         7. 'CUSTOM CAKE FOR YOUR SPECIAL MOMENTS' FULL-WIDTH BLUSH BANNER (#F9DCE5)
+         ===================================================================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div class="bg-banner-blush rounded-2xl border border-pink-100 overflow-hidden shadow-xs">
+            <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6 px-6 sm:px-12 py-8 sm:py-10">
+                
+                <!-- Left 7 Columns: Serif Heading, Subtitle & White Pill Button -->
+                <div class="md:col-span-7 space-y-3.5 text-center md:text-left">
+                    <h2 class="font-serif font-bold text-3xl sm:text-4xl text-charcoal leading-tight">
+                        Custom Cake for<br>
+                        <span class="text-rosePrimary">Your Special Moments</span>
+                    </h2>
+
+                    <p class="text-xs sm:text-sm text-slateMuted max-w-md mx-auto md:mx-0">
+                        Tell us your ideas, we'll bake your dreams!
+                    </p>
+
+                    <div class="pt-2">
+                        <button 
+                            onclick="openCustomCakeModal('Custom Theme Cake')"
+                            class="px-6 py-3 rounded-md bg-white hover:bg-rosePrimary text-charcoal hover:text-white font-bold text-xs uppercase tracking-wider shadow-xs transition-all inline-flex items-center gap-2"
+                        >
+                            <span>ORDER CUSTOM CAKE</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right 5 Columns: Rich Chocolate Truffle Ferrero Cake Showcase -->
+                <div class="md:col-span-5 flex justify-center md:justify-end">
+                    <div class="w-64 sm:w-72 aspect-[4/3] rounded-2xl overflow-hidden shadow-md border-4 border-white bg-white">
+                        <img 
+                            src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=700&q=85" 
+                            alt="Rich Chocolate Truffle & Hazelnut Custom Cake" 
+                            onerror="this.src='https://placehold.co/600x450/FFFFFF/E56B91?text=CUSTOM+CHOCOLATE+CAKE'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. 4-COLUMN FOOTER & BOTTOM PAYMENT BAR
+         ===================================================================== -->
+    <footer id="footer" class="bg-white border-t border-pink-100 text-charcoal mt-4">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- Column 1: Brand Logo, Tagline & Circular Social Icons -->
+            <div class="space-y-4">
+                <a href="#" class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 flex items-center justify-center">
+                        <svg class="w-8 h-8" viewBox="0 0 44 44" fill="none">
+                            <path d="M22 4C22 4 24 6.5 24 8C24 9.1 23.1 10 22 10C20.9 10 20 9.1 20 8C20 6.5 22 4 22 4Z" fill="#E56B91"/>
+                            <rect x="21" y="10.5" width="2" height="4.5" rx="1" fill="#231F20"/>
+                            <rect x="13" y="15" width="18" height="8" rx="2.5" stroke="#E56B91" stroke-width="2" fill="#FBEAF0"/>
+                            <rect x="8" y="23" width="28" height="11" rx="3" stroke="#E56B91" stroke-width="2" fill="#FFFFFF"/>
+                            <path d="M5 35H39" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <div class="font-serif font-bold text-xl">
+                            <span class="text-charcoal">Cake</span><span class="text-rosePrimary">Shop</span>
+                        </div>
+                        <span class="text-[9px] text-slateMuted block mt-0.5">— Baked with Love —</span>
+                    </div>
+                </a>
+
+                <p class="text-xs text-slateMuted leading-relaxed">
+                    We bake more than cakes, we bake happiness! Thank you for choosing us.
+                </p>
+
+                <!-- Circular Social Icons (Facebook, Instagram, WhatsApp) -->
+                <div class="flex items-center gap-2.5 pt-1">
+                    <a href="#" aria-label="Facebook" class="w-8 h-8 rounded-full bg-[#1877F2] text-white flex items-center justify-center text-xs hover:opacity-90 transition-opacity">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center text-xs hover:opacity-90 transition-opacity">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/919825012345" target="_blank" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center text-xs hover:opacity-90 transition-opacity">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div>
+                <h4 class="font-bold text-sm text-charcoal mb-3.5">Quick Links</h4>
+                <ul class="space-y-2 text-xs text-slateMuted">
+                    <li><a href="#" class="hover:text-rosePrimary transition-colors">Home</a></li>
+                    <li><a href="#best-sellers" onclick="filterByCategory('All')" class="hover:text-rosePrimary transition-colors">Shop</a></li>
+                    <li><a href="#trust-strip" class="hover:text-rosePrimary transition-colors">About Us</a></li>
+                    <li><a href="#footer" class="hover:text-rosePrimary transition-colors">Contact Us</a></li>
+                    <li><button onclick="openTrackOrderModal()" class="hover:text-rosePrimary transition-colors">FAQs &amp; Delivery Info</button></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Customer Service -->
+            <div>
+                <h4 class="font-bold text-sm text-charcoal mb-3.5">Customer Service</h4>
+                <ul class="space-y-2 text-xs text-slateMuted">
+                    <li><button onclick="openTrackOrderModal()" class="hover:text-rosePrimary transition-colors">My Account</button></li>
+                    <li><button onclick="openTrackOrderModal()" class="hover:text-rosePrimary transition-colors">Track Order</button></li>
+                    <li><a href="#trust-strip" class="hover:text-rosePrimary transition-colors">Shipping Policy</a></li>
+                    <li><a href="#trust-strip" class="hover:text-rosePrimary transition-colors">Return &amp; Refund</a></li>
+                    <li><a href="#trust-strip" class="hover:text-rosePrimary transition-colors">Terms &amp; Conditions</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Newsletter -->
+            <div>
+                <h4 class="font-bold text-sm text-charcoal mb-3.5">Newsletter</h4>
+                <p class="text-xs text-slateMuted leading-relaxed mb-3">
+                    Subscribe to get updates on new cakes and offers.
+                </p>
+                <form onsubmit="handleNewsletterSubmit(event)" class="flex items-stretch">
+                    <input 
+                        type="email" 
+                        required 
+                        placeholder="Enter your email" 
+                        class="flex-1 min-w-0 bg-white border border-gray-200 focus:border-rosePrimary rounded-l-md px-3 py-2 text-xs text-charcoal placeholder-slateMuted focus:outline-none"
+                    >
+                    <button type="submit" class="px-3.5 py-2 rounded-r-md bg-rosePrimary hover:bg-roseHover text-white font-bold text-[11px] uppercase tracking-wider transition-colors shrink-0">
+                        SUBSCRIBE
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Bottom Copyright & Payment Badges Bar -->
+        <div class="border-t border-pink-100 bg-blushStart/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slateMuted gap-3">
+                <span>© 2026 CakeShop. All Rights Reserved.</span>
+
+                <!-- Payment Method Badges -->
+                <div class="flex items-center gap-2 font-bold text-[10px]">
+                    <span class="px-2.5 py-1 rounded bg-white border border-gray-200 text-[#1A1F71]">VISA</span>
+                    <span class="px-2.5 py-1 rounded bg-white border border-gray-200 text-[#EB001B]">Mastercard</span>
+                    <span class="px-2.5 py-1 rounded bg-white border border-gray-200 text-[#097939]">UPI / RuPay</span>
+                    <span class="px-2.5 py-1 rounded bg-white border border-gray-200 text-[#00BAF2]">Paytm</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         9A. QUICK-VIEW CAKE CUSTOMIZATION MODAL (Eggless/Egg, Weight, Message)
+         ===================================================================== -->
+    <div id="cakeQuickModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden relative max-h-[92vh] overflow-y-auto border border-pink-100">
+            <button onclick="closeCakeModal()" aria-label="Close Modal" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-blushStart hover:bg-rosePrimary text-charcoal hover:text-white flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+            <div id="cakeModalBody" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         9B. CUSTOM CAKE DESIGNER MODAL
+         ===================================================================== -->
+    <div id="customCakeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border border-pink-100">
+            <button onclick="closeCustomCakeModal()" aria-label="Close Custom Cake Modal" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-blushStart hover:bg-rosePrimary text-charcoal hover:text-white flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+
+            <div class="flex items-center gap-2 text-rosePrimary text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-cake-candles"></i>
+                <span>Bespoke Bakery Studio</span>
+            </div>
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-charcoal mt-1">
+                Design Your Custom Cake
+            </h3>
+            <p class="text-xs text-slateMuted mt-1">
+                100% freshly baked to order. Choose your occasion, flavor, and weight below.
+            </p>
+
+            <form onsubmit="submitCustomCakeToCart(event)" class="mt-4 space-y-3.5 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-bold text-charcoal block mb-1">Occasion</label>
+                        <input type="text" id="customOccasionInput" required value="Birthday Celebration" class="w-full bg-blushStart/40 border border-pink-200 focus:border-rosePrimary rounded-lg px-3 py-2 text-charcoal focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="font-bold text-charcoal block mb-1">Select Flavor</label>
+                        <select id="customFlavorSelect" class="w-full bg-blushStart/40 border border-pink-200 focus:border-rosePrimary rounded-lg px-3 py-2 text-charcoal focus:outline-none">
+                            <option value="Belgian Dark Chocolate Truffle">Belgian Dark Chocolate Truffle</option>
+                            <option value="Classic Red Velvet Cream Cheese">Classic Red Velvet Cream Cheese</option>
+                            <option value="Alphonso Mango Fresh Cream">Alphonso Mango Fresh Cream</option>
+                            <option value="Rose Pistachio Rasmalai">Rose Pistachio Rasmalai</option>
+                            <option value="Strawberry Vanilla Chantilly">Strawberry Vanilla Chantilly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-bold text-charcoal block mb-1">Weight &amp; Price</label>
+                        <select id="customWeightSelect" class="w-full bg-blushStart/40 border border-pink-200 focus:border-rosePrimary rounded-lg px-3 py-2 text-charcoal focus:outline-none">
+                            <option value="1 kg|1199">1 kg — ₹1,199</option>
+                            <option value="1.5 kg|1699">1.5 kg — ₹1,699</option>
+                            <option value="2 kg (2-Tier)|2299">2 kg (2-Tier) — ₹2,299</option>
+                            <option value="3 kg (Grand Tier)|3399">3 kg (Grand Tier) — ₹3,399</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-charcoal block mb-1">Delivery Date</label>
+                        <input type="date" id="customDeliveryDate" required class="w-full bg-blushStart/40 border border-pink-200 focus:border-rosePrimary rounded-lg px-3 py-2 text-charcoal focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="font-bold text-charcoal block mb-1">Message on Cake &amp; Theme Notes</label>
+                    <textarea id="customThemeNotes" rows="2" placeholder="e.g., Happy Birthday Aarav! Pastel pink floral theme, 100% Eggless..." class="w-full bg-blushStart/40 border border-pink-200 focus:border-rosePrimary rounded-lg px-3 py-2 text-charcoal focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                    <button type="submit" class="flex-1 py-3 rounded-md bg-rosePrimary hover:bg-roseHover text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                        Add Custom Cake to Cart
+                    </button>
+                    <button type="button" onclick="sendCustomCakeWhatsApp()" class="py-3 px-4 rounded-md bg-[#25D366] hover:bg-[#1fb858] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>WhatsApp Baker</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         WISHLIST & TRACK ORDER MODALS
+         ===================================================================== -->
+    <div id="wishlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-pink-100">
+            <button onclick="closeWishlistModal()" aria-label="Close Wishlist" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-blushStart text-charcoal flex items-center justify-center text-xs">✕</button>
+            <h3 class="font-serif font-bold text-2xl text-charcoal mb-3">Saved Favorite Cakes</h3>
+            <div id="wishlistBody" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <div id="trackOrderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-pink-100">
+            <button onclick="closeTrackOrderModal()" aria-label="Close Track Order" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-blushStart text-charcoal flex items-center justify-center text-xs">✕</button>
+            <h3 class="font-serif font-bold text-2xl text-charcoal">Track Your Fresh Bake</h3>
+            <p class="text-xs text-slateMuted mt-1">Enter your CakeShop Order ID to check live kitchen &amp; rider status.</p>
+            <form onsubmit="checkOrderStatus(event)" class="mt-4 space-y-3 text-xs">
+                <input type="text" required placeholder="e.g. CS-2026-8841" class="w-full bg-blushStart/40 border border-pink-200 rounded-lg px-3.5 py-2.5 text-charcoal focus:outline-none focus:border-rosePrimary">
+                <button type="submit" class="w-full py-3 rounded-md bg-rosePrimary hover:bg-roseHover text-white font-bold uppercase tracking-wider">
+                    Check Live Status
+                </button>
+            </form>
+            <div id="trackStatusResult" class="hidden mt-4 p-3 rounded-xl bg-blushStart text-xs text-charcoal"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         9C. SLIDE-OVER SHOPPING CART DRAWER (With Promo Code 'SWEET10' & WhatsApp)
+         ===================================================================== -->
+    <div id="cartBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-pink-100 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-4 sm:p-5 bg-blushStart border-b border-pink-100 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-rosePrimary"></i>
+                <h3 class="font-serif font-bold text-xl text-charcoal">Your Cake Bag</h3>
+            </div>
+            <button onclick="toggleCartDrawer(false)" aria-label="Close Cart" class="w-8 h-8 rounded-full bg-white hover:bg-rosePrimary text-charcoal hover:text-white flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Cart Summary, Promo Code 'SWEET10' & Checkout Actions -->
+        <div id="cartDrawerFooter" class="p-4 sm:p-5 bg-blushStart/40 border-t border-pink-100 space-y-3.5">
+            <!-- Promo Code Form -->
+            <div>
+                <form onsubmit="applySweetPromo(event)" class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="sweetPromoInput" 
+                        placeholder="Promo code (Try SWEET10)" 
+                        class="flex-1 bg-white border border-pink-200 focus:border-rosePrimary rounded-md px-3 py-2 text-xs uppercase font-medium focus:outline-none"
+                    >
+                    <button type="submit" class="px-4 py-2 rounded-md bg-charcoal hover:bg-rosePrimary text-white font-bold text-xs uppercase transition-colors">
+                        Apply
+                    </button>
+                </form>
+                <p id="sweetPromoMsg" class="text-[11px] mt-1 hidden"></p>
+            </div>
+
+            <!-- Subtotal Breakdown -->
+            <div class="space-y-1 text-xs border-t border-pink-100 pt-2.5">
+                <div class="flex justify-between text-slateMuted">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotalText" class="font-bold text-charcoal">₹0</span>
+                </div>
+                <div id="cartDiscountRow" class="hidden justify-between text-rosePrimary font-semibold">
+                    <span>Sweet Treat Discount (SWEET10 — 10%)</span>
+                    <span id="cartDiscountText">-₹0</span>
+                </div>
+                <div class="flex justify-between text-slateMuted">
+                    <span>Doorstep Chilled Delivery</span>
+                    <span class="text-green-600 font-bold">FREE</span>
+                </div>
+                <div class="flex justify-between font-serif font-bold text-xl text-charcoal pt-2 border-t border-pink-100">
+                    <span>Total Payable</span>
+                    <span id="cartTotalText" class="text-rosePrimary">₹0</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2 pt-1">
+                <button onclick="orderCartViaWhatsApp()" class="w-full py-3 rounded-md bg-[#25D366] hover:bg-[#1fb858] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-2xs transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Order on WhatsApp</span>
+                </button>
+                <button onclick="completeCakeOrder()" class="w-full py-3 rounded-md bg-rosePrimary hover:bg-roseHover text-white font-bold text-xs uppercase tracking-wider shadow-xs transition-colors">
+                    Proceed to Instant Checkout
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="cakeToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-charcoal text-white border border-rosePrimary px-4 py-3 rounded-xl shadow-xl text-xs font-medium">
+        <i class="fa-solid fa-circle-check text-rosePrimary"></i>
+        <span id="cakeToastMsg">Added to your Cake Bag</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT BAKERY STOREFRONT ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. HERO CAROUSEL SLIDES DATA (4 Dots matching reference)
+        const heroSlides = [
+            {
+                titleHTML: `Delicious Cakes<br>for <span class="text-rosePrimary">Every Occasion</span>`,
+                subtitle: `Handmade with love using the finest ingredients. Order online and get your favorite cakes delivered to your doorstep.`,
+                image: `https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85`
+            },
+            {
+                titleHTML: `Rich Belgian Truffle<br>&amp; <span class="text-rosePrimary">Velvet Classics</span>`,
+                subtitle: `100% freshly baked on order with pure couverture chocolate, farm-fresh cream, and zero preservatives.`,
+                image: `https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1000&q=85`
+            },
+            {
+                titleHTML: `Dreamy Floral Tiers<br>for <span class="text-rosePrimary">Weddings &amp; Love</span>`,
+                subtitle: `Bespoke multi-tier celebration cakes crafted by our master pastry chefs with custom flavors and themes.`,
+                image: `https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1000&q=85`
+            },
+            {
+                titleHTML: `Fresh Mango &amp; Berry<br><span class="text-rosePrimary">Artisan Creations</span>`,
+                subtitle: `Seasonal Alphonso mango glazes, crimson red velvet layers, and same-day chilled doorstep delivery.`,
+                image: `https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85`
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        function setHeroSlide(index) {
+            currentSlideIndex = index;
+            const slide = heroSlides[index];
+            document.getElementById('heroSlideTitle').innerHTML = slide.titleHTML;
+            document.getElementById('heroSlideSubtitle').textContent = slide.subtitle;
+
+            const img = document.getElementById('heroSlideImage');
+            img.style.opacity = '0.35';
+            setTimeout(() => {
+                img.src = slide.image;
+                img.style.opacity = '1';
+            }, 150);
+
+            document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+                if (i === index) {
+                    dot.className = 'hero-dot w-3 h-3 rounded-full bg-rosePrimary transition-all';
+                } else {
+                    dot.className = 'hero-dot w-2 h-2 rounded-full bg-white/80 hover:bg-rosePrimary transition-all';
+                }
+            });
+        }
+
+        function changeHeroSlide(dir) {
+            const next = (currentSlideIndex + dir + heroSlides.length) % heroSlides.length;
+            setHeroSlide(next);
+        }
+
+        // 2. CURATED 8-CAKE BAKERY CATALOG (First 4 are the exact Reference Best Sellers)
+        const cakesCatalog = [
+            {
+                id: 1,
+                category: 'Birthday Cakes',
+                name: 'Chocolate Delight',
+                reviews: 120,
+                price500g: 899,
+                description: 'Layers of moist dark Belgian chocolate sponge drenched in silky chocolate ganache and crowned with roasted hazelnut truffles.',
+                image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 2,
+                category: 'Anniversary Cakes',
+                name: 'Red Velvet Cake',
+                reviews: 99,
+                price500g: 949,
+                description: 'Signature crimson velvet sponge layered with whipped Madagascar vanilla cream cheese frosting and delicate berry pearls.',
+                image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 3,
+                category: 'Birthday Cakes',
+                name: 'Black Forest Cake',
+                reviews: 110,
+                price500g: 799,
+                description: 'Classic European dark cocoa layers infused with cherry compote, cloud-soft vanilla whipped cream, and dark chocolate curls.',
+                image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 4,
+                category: 'Birthday Cakes',
+                name: 'Mango Cake',
+                reviews: 85,
+                price500g: 749,
+                description: 'Light vanilla sponge layered with Ratnagiri Alphonso mango puree, fresh mango cubes, and golden white-chocolate drip.',
+                image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 5,
+                category: 'Wedding Cakes',
+                name: 'Rose Pistachio Wedding Tier',
+                reviews: 74,
+                price500g: 1499,
+                description: 'Two-tier floral celebration cake infused with Damascus rosewater, Iranian pistachios, and hand-piped buttercream roses.',
+                image: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 6,
+                category: 'Anniversary Cakes',
+                name: 'Blush Rose Berry Couture',
+                reviews: 92,
+                price500g: 1099,
+                description: 'Pastel pink Chantilly cream cake topped with fresh garden roses, baby’s breath, and strawberry compote filling.',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 7,
+                category: 'Photo Cakes',
+                name: 'Custom Photo Pinata Cake',
+                reviews: 68,
+                price500g: 1199,
+                description: 'Edible sugar-sheet photo print framed with pastel buttercream rosettes over your choice of chocolate or vanilla sponge.',
+                image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 8,
+                category: 'Cupcakes',
+                name: 'Belgian Choco Cupcakes (Box of 6)',
+                reviews: 134,
+                price500g: 549,
+                description: 'Assorted box of 6 freshly baked Belgian chocolate, salted caramel, and red velvet cupcakes with swirled cream frosting.',
+                image: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=700&q=85'
+            }
+        ];
+
+        // 3. STATE MANAGEMENT
+        let cart = [];
+        let wishlist = new Set();
+        let activeCategoryFilter = 'All';
+        let promoApplied = false;
+
+        function formatINR(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        function getPinkFallback(name) {
+            return `https://placehold.co/500x500/FBEAF0/E56B91?text=${encodeURIComponent(name)}`;
+        }
+
+        // 4. RENDER 'BEST SELLERS' CARDS (4-Col Desktop Grid + Horizontal Side-Scroll on Mobile)
+        function renderBestSellers(customList = null) {
+            const grid = document.getElementById('bestSellersGrid');
+            const filterBar = document.getElementById('activeFilterBar');
+            const filterLabel = document.getElementById('activeCategoryLabel');
+
+            const items = customList !== null
+                ? customList
+                : (activeCategoryFilter === 'All'
+                    ? cakesCatalog.slice(0, 4)
+                    : cakesCatalog.filter(c => c.category === activeCategoryFilter));
+
+            if (activeCategoryFilter !== 'All' || customList !== null) {
+                filterBar.classList.remove('hidden');
+                filterBar.classList.add('flex');
+                filterLabel.textContent = customList !== null
+                    ? `Search Results (${items.length})`
+                    : `Category: ${activeCategoryFilter} (${items.length})`;
+            } else {
+                filterBar.classList.add('hidden');
+                filterBar.classList.remove('flex');
+            }
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-slateMuted">No cakes found matching your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(cake => {
+                const isWished = wishlist.has(cake.id);
+                return `
+                <article 
+                    onclick="openCakeQuickModal(${cake.id})"
+                    class="w-[225px] sm:w-[245px] lg:w-auto shrink-0 snap-start bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-md p-3.5 flex flex-col justify-between cursor-pointer transition-all duration-200 group"
+                >
+                    <div>
+                        <!-- Square Rounded Cake Image + Top-Right Circular Wishlist Heart -->
+                        <div class="relative aspect-square rounded-lg overflow-hidden bg-blushStart/40 mb-3">
+                            <img 
+                                src="${cake.image}" 
+                                alt="${cake.name}" 
+                                loading="lazy"
+                                onerror="this.src='${getPinkFallback(cake.name)}'"
+                                class="w-full h-full object-cover cake-zoom"
+                            >
+                            <button 
+                                onclick="event.stopPropagation(); toggleCakeWishlist(${cake.id})"
+                                aria-label="Save ${cake.name} to wishlist"
+                                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-charcoal shadow-xs flex items-center justify-center text-xs transition-transform active:scale-90"
+                            >
+                                <i class="${isWished ? 'fa-solid fa-heart text-rosePrimary' : 'fa-regular fa-heart text-slateMuted'}"></i>
+                            </button>
+                        </div>
+
+                        <!-- Left-Aligned Title, 5 Gold Stars + Review Count & Bold INR Price -->
+                        <div class="text-left">
+                            <h3 class="font-bold text-sm sm:text-[15px] text-charcoal leading-snug line-clamp-1 group-hover:text-rosePrimary transition-colors">
+                                ${cake.name}
+                            </h3>
+
+                            <div class="flex items-center gap-1 mt-1 text-[11px]">
+                                <span class="text-starGold tracking-tighter">★★★★★</span>
+                                <span class="text-slateMuted">(${cake.reviews})</span>
+                            </div>
+
+                            <div class="font-bold text-sm sm:text-base text-charcoal mt-1.5">
+                                ${formatINR(cake.price500g)}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full-Width Rose-Pink 'ADD TO CART' Button with Shopping Bag Icon -->
+                    <button 
+                        onclick="event.stopPropagation(); quickAddDefaultCake(${cake.id})"
+                        class="mt-3.5 w-full py-2.5 rounded-md bg-rosePrimary hover:bg-roseHover text-white font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-xs"></i>
+                        <span>ADD TO CART</span>
+                    </button>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function filterByCategory(category) {
+            activeCategoryFilter = category;
+            renderBestSellers();
+            document.getElementById('best-sellers').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function scrollBestSellers(dir) {
+            const grid = document.getElementById('bestSellersGrid');
+            if (!grid) return;
+            grid.scrollBy({ left: dir * grid.clientWidth * 0.8, behavior: 'smooth' });
+        }
+
+        // 5. SEARCH BAR LOGIC
+        function toggleSearchBar() {
+            const panel = document.getElementById('searchBarPanel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                document.getElementById('cakeSearchInput').focus();
+            }
+        }
+
+        function handleCakeSearch(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                renderBestSellers();
+                return;
+            }
+            const matches = cakesCatalog.filter(c =>
+                c.name.toLowerCase().includes(q) ||
+                c.category.toLowerCase().includes(q) ||
+                c.description.toLowerCase().includes(q)
+            );
+            renderBestSellers(matches);
+            document.getElementById('best-sellers').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearCakeSearch() {
+            document.getElementById('cakeSearchInput').value = '';
+            document.getElementById('searchBarPanel').classList.add('hidden');
+            renderBestSellers();
+        }
+
+        // 6. QUICK-VIEW CAKE MODAL (Eggless / With Egg, Weight 500g/1kg/2kg, Custom Message)
+        function openCakeQuickModal(cakeId) {
+            const cake = cakesCatalog.find(c => c.id === cakeId);
+            if (!cake) return;
+
+            let selectedEgg = 'Eggless';
+            let selectedWeight = '500g';
+            const weightMultipliers = { '500g': 1, '1 kg': 1.85, '2 kg': 3.5 };
+
+            const modal = document.getElementById('cakeQuickModal');
+            const body = document.getElementById('cakeModalBody');
+
+            function drawCakeModal() {
+                const currentPrice = Math.round(cake.price500g * weightMultipliers[selectedWeight]);
+
+                body.innerHTML = `
+                    <div class="bg-blushStart/50 p-5 flex flex-col justify-between">
+                        <div class="aspect-square rounded-xl overflow-hidden bg-white shadow-2xs">
+                            <img 
+                                src="${cake.image}" 
+                                alt="${cake.name}" 
+                                onerror="this.src='${getPinkFallback(cake.name)}'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="mt-3 flex items-center justify-between text-[11px] text-slateMuted">
+                            <span><i class="fa-solid fa-leaf text-green-600 mr-1"></i> 100% Freshly Baked</span>
+                            <span>Same-Day Delivery</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-rosePrimary">${cake.category}</span>
+                            <h3 class="font-serif font-bold text-2xl text-charcoal mt-0.5">${cake.name}</h3>
+                            <div class="flex items-center gap-1.5 text-xs mt-1">
+                                <span class="text-starGold">★★★★★</span>
+                                <span class="text-slateMuted">(${cake.reviews} verified reviews)</span>
+                            </div>
+
+                            <div class="font-bold text-xl text-rosePrimary mt-2 pb-2.5 border-b border-pink-100">
+                                ${formatINR(currentPrice)}
+                            </div>
+
+                            <p class="text-xs text-slateMuted leading-relaxed mt-2.5">
+                                ${cake.description}
+                            </p>
+
+                            <!-- Eggless / With Egg Selector -->
+                            <div class="mt-3.5">
+                                <span class="text-[11px] font-bold text-charcoal block mb-1.5">Preference</span>
+                                <div class="grid grid-cols-2 gap-2 text-xs">
+                                    ${['Eggless', 'With Egg'].map(opt => `
+                                        <button 
+                                            type="button"
+                                            onclick="chooseCakeEgg('${opt}')"
+                                            class="py-2 rounded-lg border font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                                                selectedEgg === opt 
+                                                ? 'border-rosePrimary bg-blushStart text-rosePrimary' 
+                                                : 'border-gray-200 bg-white text-charcoal hover:border-rosePrimary'
+                                            }"
+                                        >
+                                            <span class="w-2 h-2 rounded-full ${opt === 'Eggless' ? 'bg-green-600' : 'bg-amber-600'}"></span>
+                                            <span>${opt}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Weight Selector -->
+                            <div class="mt-3">
+                                <span class="text-[11px] font-bold text-charcoal block mb-1.5">Select Weight</span>
+                                <div class="grid grid-cols-3 gap-2 text-xs">
+                                    ${['500g', '1 kg', '2 kg'].map(wt => `
+                                        <button 
+                                            type="button"
+                                            onclick="chooseCakeWeight('${wt}')"
+                                            class="py-2 rounded-lg border font-semibold transition-all ${
+                                                selectedWeight === wt 
+                                                ? 'border-rosePrimary bg-rosePrimary text-white' 
+                                                : 'border-gray-200 bg-white text-charcoal hover:border-rosePrimary'
+                                            }"
+                                        >${wt}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Custom Message on Cake -->
+                            <div class="mt-3">
+                                <label class="text-[11px] font-bold text-charcoal block mb-1">Message on Cake (Optional)</label>
+                                <input 
+                                    type="text" 
+                                    id="modalCakeMessageInput" 
+                                    placeholder="e.g., Happy Birthday Riya!" 
+                                    class="w-full bg-blushStart/30 border border-pink-200 focus:border-rosePrimary rounded-lg px-3 py-2 text-xs text-charcoal focus:outline-none"
+                                >
+                            </div>
+                        </div>
+
+                        <button 
+                            onclick="confirmModalAddToCart(${cake.id}, '${selectedEgg}', '${selectedWeight}', ${currentPrice})"
+                            class="w-full py-3 rounded-md bg-rosePrimary hover:bg-roseHover text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-xs"
+                        >
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>ADD TO CART — ${formatINR(currentPrice)}</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            window.chooseCakeEgg = function(opt) {
+                selectedEgg = opt;
+                drawCakeModal();
+            };
+
+            window.chooseCakeWeight = function(wt) {
+                selectedWeight = wt;
+                drawCakeModal();
+            };
+
+            window.confirmModalAddToCart = function(id, egg, weight, price) {
+                const note = document.getElementById('modalCakeMessageInput')?.value.trim() || '';
+                addCakeToCart({
+                    id: id,
+                    name: cake.name,
+                    price: price,
+                    image: cake.image,
+                    meta: `${egg} • ${weight}${note ? ' • "' + note + '"' : ''}`,
+                    qty: 1
+                });
+                closeCakeModal();
+            };
+
+            drawCakeModal();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCakeModal() {
+            const modal = document.getElementById('cakeQuickModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. CUSTOM CAKE DESIGNER MODAL
+        function openCustomCakeModal(defaultOccasion = 'Birthday Celebration') {
+            const modal = document.getElementById('customCakeModal');
+            document.getElementById('customOccasionInput').value = defaultOccasion;
+            const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+            document.getElementById('customDeliveryDate').value = tomorrow;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCustomCakeModal() {
+            const modal = document.getElementById('customCakeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitCustomCakeToCart(e) {
+            e.preventDefault();
+            const occasion = document.getElementById('customOccasionInput').value.trim();
+            const flavor = document.getElementById('customFlavorSelect').value;
+            const [weightLabel, priceStr] = document.getElementById('customWeightSelect').value.split('|');
+            const dateStr = document.getElementById('customDeliveryDate').value;
+            const notes = document.getElementById('customThemeNotes').value.trim();
+
+            addCakeToCart({
+                id: 'custom-' + Date.now(),
+                name: `Custom ${occasion} Cake`,
+                price: parseInt(priceStr, 10),
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80',
+                meta: `${flavor} • ${weightLabel} • Del: ${dateStr}${notes ? ' • ' + notes : ''}`,
+                qty: 1
+            });
+
+            closeCustomCakeModal();
+            toggleCartDrawer(true);
+        }
+
+        function sendCustomCakeWhatsApp() {
+            const occasion = document.getElementById('customOccasionInput').value.trim();
+            const flavor = document.getElementById('customFlavorSelect').value;
+            const [weightLabel, priceStr] = document.getElementById('customWeightSelect').value.split('|');
+            const dateStr = document.getElementById('customDeliveryDate').value;
+            const notes = document.getElementById('customThemeNotes').value.trim() || 'Standard floral finish';
+
+            const msg = `🎂 *CAKESHOP — CUSTOM CAKE REQUEST* 🎂\n\n` +
+                `*Occasion:* ${occasion}\n` +
+                `*Flavor:* ${flavor}\n` +
+                `*Weight:* ${weightLabel} (Est. ₹${priceStr})\n` +
+                `*Delivery Date:* ${dateStr}\n` +
+                `*Message & Theme Notes:* ${notes}\n\n` +
+                `Please confirm design availability!`;
+
+            window.open(`https://wa.me/919825012345?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // 8. WISHLIST & TRACK ORDER MODALS
+        function toggleCakeWishlist(cakeId) {
+            const cake = cakesCatalog.find(c => c.id === cakeId);
+            if (!cake) return;
+
+            if (wishlist.has(cakeId)) {
+                wishlist.delete(cakeId);
+                showCakeToast(`Removed ${cake.name} from favorites`);
+            } else {
+                wishlist.add(cakeId);
+                showCakeToast(`Saved ${cake.name} to favorites`);
+            }
+
+            const badge = document.getElementById('headerWishlistCount');
+            badge.textContent = wishlist.size;
+            if (wishlist.size > 0) {
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+
+            renderBestSellers();
+        }
+
+        function openWishlistModal() {
+            const modal = document.getElementById('wishlistModal');
+            const body = document.getElementById('wishlistBody');
+
+            if (wishlist.size === 0) {
+                body.innerHTML = `<p class="text-xs text-slateMuted py-6 text-center">No cakes saved yet. Tap the heart icon on any cake to save it!</p>`;
+            } else {
+                const list = Array.from(wishlist).map(id => cakesCatalog.find(c => c.id === id)).filter(Boolean);
+                body.innerHTML = list.map(c => `
+                    <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-blushStart/50">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${c.image}" alt="${c.name}" class="w-12 h-12 rounded-lg object-cover shrink-0">
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-xs text-charcoal truncate">${c.name}</h4>
+                                <span class="text-xs font-bold text-rosePrimary">${formatINR(c.price500g)}</span>
+                            </div>
+                        </div>
+                        <button onclick="closeWishlistModal(); openCakeQuickModal(${c.id});" class="px-3 py-1.5 rounded-md bg-rosePrimary text-white text-[10px] font-bold uppercase shrink-0">
+                            Select
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWishlistModal() {
+            const modal = document.getElementById('wishlistModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openTrackOrderModal() {
+            const modal = document.getElementById('trackOrderModal');
+            document.getElementById('trackStatusResult').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTrackOrderModal() {
+            const modal = document.getElementById('trackOrderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function checkOrderStatus(e) {
+            e.preventDefault();
+            const box = document.getElementById('trackStatusResult');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <strong class="text-rosePrimary block mb-1">✓ Order Verified — Freshly Frosted!</strong>
+                Your cake is currently being packed in our temperature-controlled box and will reach your doorstep within 45 minutes.
+            `;
+        }
+
+        // 9. SLIDE-OVER SHOPPING CART DRAWER & PROMO CODE ('SWEET10')
+        function quickAddDefaultCake(cakeId) {
+            const cake = cakesCatalog.find(c => c.id === cakeId);
+            if (!cake) return;
+            addCakeToCart({
+                id: cake.id,
+                name: cake.name,
+                price: cake.price500g,
+                image: cake.image,
+                meta: 'Eggless • 500g',
+                qty: 1
+            });
+        }
+
+        function addCakeToCart(itemObj) {
+            const existingIdx = cart.findIndex(c => c.id === itemObj.id && c.meta === itemObj.meta);
+            if (existingIdx > -1) {
+                cart[existingIdx].qty += 1;
+            } else {
+                cart.push(itemObj);
+            }
+            syncCartDrawer();
+            showCakeToast(`${itemObj.name} added to your Cake Bag!`);
+        }
+
+        function updateCartItemQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            syncCartDrawer();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            syncCartDrawer();
+        }
+
+        function applySweetPromo(e) {
+            e.preventDefault();
+            const code = document.getElementById('sweetPromoInput').value.trim().toUpperCase();
+            const msg = document.getElementById('sweetPromoMsg');
+            msg.classList.remove('hidden', 'text-rosePrimary', 'text-red-600');
+
+            if (code === 'SWEET10') {
+                promoApplied = true;
+                msg.textContent = '✓ SWEET10 applied! 10% sweet treat discount unlocked.';
+                msg.classList.add('text-rosePrimary');
+                syncCartDrawer();
+            } else {
+                promoApplied = false;
+                msg.textContent = 'Invalid code. Try SWEET10 for 10% off.';
+                msg.classList.add('text-red-600');
+                syncCartDrawer();
+            }
+        }
+
+        function syncCartDrawer() {
+            const badge = document.getElementById('headerCartCount');
+            const list = document.getElementById('cartItemsList');
+            const footer = document.getElementById('cartDrawerFooter');
+
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            badge.textContent = totalQty;
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                list.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-14 px-4">
+                        <div class="w-12 h-12 rounded-full bg-blushStart flex items-center justify-center text-rosePrimary mb-3">
+                            <i class="fa-solid fa-cake-candles text-lg"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-xl text-charcoal">Your Cake Bag is Empty</h4>
+                        <p class="text-xs text-slateMuted mt-1 max-w-xs">
+                            Explore freshly baked chocolate truffles, red velvet tiers, and custom celebration cakes!
+                        </p>
+                        <button onclick="toggleCartDrawer(false)" class="mt-5 px-5 py-2.5 rounded-md bg-rosePrimary text-white font-bold text-xs uppercase tracking-wider">
+                            Browse Cakes
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            const discountAmount = promoApplied ? Math.round(subtotal * 0.10) : 0;
+            const grandTotal = Math.max(0, subtotal - discountAmount);
+
+            document.getElementById('cartSubtotalText').textContent = formatINR(subtotal);
+            const discountRow = document.getElementById('cartDiscountRow');
+            if (promoApplied) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                document.getElementById('cartDiscountText').textContent = '-' + formatINR(discountAmount);
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+            document.getElementById('cartTotalText').textContent = formatINR(grandTotal);
+
+            list.innerHTML = cart.map((item, idx) => `
+                <div class="p-3 rounded-xl bg-blushStart/35 border border-pink-100 flex items-center gap-3">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover bg-white shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h5 class="font-bold text-xs text-charcoal truncate">${item.name}</h5>
+                            <button onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-slateMuted hover:text-rosePrimary text-xs">
+                                ✕
+                            </button>
+                        </div>
+                        <span class="text-[11px] text-slateMuted block truncate mt-0.5">${item.meta}</span>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-xs text-rosePrimary">${formatINR(item.price * item.qty)}</span>
+                            <div class="flex items-center bg-white border border-pink-200 rounded-md overflow-hidden text-xs">
+                                <button onclick="updateCartItemQty(${idx}, -1)" class="px-2 py-0.5 hover:bg-blushStart font-bold">-</button>
+                                <span class="px-2 py-0.5 font-semibold">${item.qty}</span>
+                                <button onclick="updateCartItemQty(${idx}, 1)" class="px-2 py-0.5 hover:bg-blushStart font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const backdrop = document.getElementById('cartBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // 10. WHATSAPP ORDER & INSTANT CHECKOUT
+        function orderCartViaWhatsApp() {
+            if (cart.length === 0) return;
+            const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const discountAmount = promoApplied ? Math.round(subtotal * 0.10) : 0;
+            const grandTotal = Math.max(0, subtotal - discountAmount);
+
+            let msg = `🎂 *CAKESHOP — FRESH BAKERY ORDER* 🎂\n\n`;
+            cart.forEach((item, idx) => {
+                msg += `${idx + 1}. *${item.name}* (${item.meta}) × ${item.qty} — ${formatINR(item.price * item.qty)}\n`;
+            });
+            if (promoApplied) {
+                msg += `\n*Promo Code (SWEET10):* -${formatINR(discountAmount)}`;
+            }
+            msg += `\n*Total Payable:* ${formatINR(grandTotal)}\n*Delivery:* Free Chilled Doorstep Delivery\n\nPlease confirm my order!`;
+
+            window.open(`https://wa.me/919825012345?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function completeCakeOrder() {
+            if (cart.length === 0) return;
+            cart = [];
+            promoApplied = false;
+            syncCartDrawer();
+            toggleCartDrawer(false);
+            showCakeToast('Order placed! Our pastry chefs are baking your cake fresh.');
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showCakeToast('Subscribed! Welcome to the CakeShop sweet treats club.');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenuDrawer').classList.toggle('hidden');
+        }
+
+        let toastTimer;
+        function showCakeToast(msg) {
+            const toast = document.getElementById('cakeToast');
+            document.getElementById('cakeToastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCakeModal();
+                closeCustomCakeModal();
+                closeWishlistModal();
+                closeTrackOrderModal();
+                toggleCartDrawer(false);
+            }
+        });
+
+        // Initialize Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBestSellers();
+            syncCartDrawer();
+        });
+    </script>
+</body>
+</html>
