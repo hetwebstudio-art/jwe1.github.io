@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KICKS DROP LAUNCH — Authenticated Deadstock & Luxury Sneaker Launchpad</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne, Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'Plus Jakarta Sans', 'sans-serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#FFFFFF',
+                        alabaster: '#F8F8FA',
+                        hairline: '#E6E6EA',
+                        ink: '#0E0E11',
+                        inkMuted: '#5A5A66',
+                        champagne: '#B8924A',
+                        champagneSoft: '#FBF8F1',
+                        crimson: '#D92D20',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean invisible scrollbars for mobile horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle Luxury Gallery Pedestal Shadow */
+        .gallery-pedestal {
+            box-shadow: 0 24px 60px -15px rgba(14, 14, 17, 0.08), 0 0 1px 1px rgba(230, 230, 234, 0.9);
+        }
+
+        .card-elevate {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-elevate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 36px -12px rgba(14, 14, 17, 0.09);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-champagne selection:text-white overflow-x-hidden">
+
+    <!-- 1. TOP LUXURY ANNOUNCEMENT & LIVE DROP TICKER -->
+    <div class="bg-canvas border-b border-hairline text-[11px] font-mono py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
+            <div class="flex items-center gap-2 text-ink/90">
+                <span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+                <span class="font-medium tracking-wide">AUTHENTICATED DEADSTOCK</span>
+                <span class="text-hairline hidden sm:inline">•</span>
+                <span class="hidden sm:inline text-inkMuted">INSURED PAN-INDIA EXPRESS DELIVERY</span>
+            </div>
+            <div class="flex items-center gap-2 text-ink">
+                <span class="text-inkMuted">NEXT LIVE DROP IN</span>
+                <span id="topBarCountdown" class="px-2 py-0.5 rounded bg-champagneSoft border border-champagne/40 text-champagne font-bold">
+                    01D : 06H : 42M : 18S
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. GLASSMORPHIC FLOATING NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-canvas/85 backdrop-blur-xl border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-[74px] gap-3">
+                
+                <!-- Left: Refined Monogram Emblem + 'KICKS DROP' Wordmark -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-ink text-canvas flex items-center justify-center border border-champagne/50 shadow-xs group-hover:border-champagne transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 4V20M5 12L14 4M9.5 8L18.5 20" stroke="#B8924A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-base sm:text-xl tracking-tight text-ink">
+                                KICKS DROP
+                            </span>
+                            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-champagneSoft border border-champagne/40 text-champagne">
+                                LAUNCH
+                            </span>
+                        </div>
+                        <span class="text-[9px] font-mono tracking-[0.22em] text-inkMuted uppercase block mt-1">
+                            PRIVATE SNEAKER ATELIER
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Center: Category Jump Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-xs font-jakarta font-semibold text-inkMuted">
+                    <a href="#sec-live" class="hover:text-ink transition-colors flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span> Live Drops
+                    </a>
+                    <a href="#sec-raffle" class="hover:text-ink transition-colors">
+                        Raffle Calendar
+                    </a>
+                    <a href="#sec-vault" class="hover:text-ink transition-colors">
+                        Grail Vault
+                    </a>
+                    <a href="#auth-bar" class="hover:text-champagne transition-colors">
+                        Authentication
+                    </a>
+                </nav>
+
+                <!-- Right: Search Trigger, Raffle Passes Counter & Slide-Over Bag Button -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <button 
+                        onclick="openSearchModal()" 
+                        aria-label="Search Archive"
+                        class="w-9 h-9 rounded-full bg-alabaster hover:bg-hairline/70 border border-hairline flex items-center justify-center text-ink text-xs transition-colors"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                    <button 
+                        onclick="openDrawer('passes')" 
+                        class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full bg-champagneSoft hover:bg-champagne/15 border border-champagne/40 text-ink text-xs font-mono font-semibold transition-colors"
+                    >
+                        <i class="fa-solid fa-ticket text-champagne"></i>
+                        <span>Passes</span>
+                        <span id="headerPassCount" class="px-1.5 py-0.2 rounded-full bg-champagne text-white text-[10px]">0</span>
+                    </button>
+
+                    <button 
+                        onclick="openDrawer('bag')" 
+                        class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-ink hover:bg-ink/90 text-canvas text-xs font-jakarta font-semibold transition-all shadow-xs"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-champagne"></i>
+                        <span class="hidden sm:inline">Bag</span>
+                        <span id="headerBagCount" class="px-1.5 py-0.5 rounded-full bg-champagne text-white font-mono text-[10px] font-bold leading-none">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Category Jump Bar -->
+            <div class="lg:hidden pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-[11px] font-mono whitespace-nowrap">
+                <a href="#sec-live" class="px-3 py-1 rounded-full bg-ink text-canvas font-semibold">● Live Drops</a>
+                <a href="#sec-raffle" class="px-3 py-1 rounded-full bg-alabaster border border-hairline text-ink">Raffle Calendar</a>
+                <a href="#sec-vault" class="px-3 py-1 rounded-full bg-alabaster border border-hairline text-ink">Grail Vault</a>
+                <button onclick="openDrawer('passes')" class="px-3 py-1 rounded-full bg-champagneSoft border border-champagne/40 text-champagne font-semibold">
+                    Passes (<span id="mobilePassCount">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. EDITORIAL SPLIT-GALLERY HERO SECTION (Pure White Background) -->
+    <section class="bg-canvas border-b border-hairline overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-18">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Exclusive Edition Pill, Display Headline, Live Countdown & Dual CTAs -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-champagneSoft border border-champagne/45 text-[11px] font-mono font-semibold text-ink">
+                        <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+                        <span>DROP 04 // MUMBAI & DELHI EXCLUSIVE</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-ink leading-[1.03] tracking-tight">
+                            RARE SILHOUETTES.<br>
+                            <span class="text-champagne">ZERO COMPROMISE.</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-inkMuted max-w-lg leading-relaxed">
+                            India’s private luxury sneaker launchpad. Every pair undergoes 12-point UV & ultrasonic authentication, sealed with an encrypted NFC provenance tag before insured doorstep dispatch.
+                        </p>
+                    </div>
+
+                    <!-- Live Minimalist Ticking Countdown Block (Days : Hrs : Mins : Secs) -->
+                    <div>
+                        <div class="flex items-center justify-between max-w-md mb-2 text-[10px] font-mono uppercase tracking-widest text-inkMuted">
+                            <span>FLAGSHIP ALLOCATION UNLOCKS IN</span>
+                            <span class="text-champagne font-semibold">IST VERIFIED</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2.5 max-w-md font-mono">
+                            <div class="bg-canvas border border-hairline rounded-xl py-3 px-2 text-center shadow-2xs">
+                                <span id="heroDays" class="text-2xl sm:text-3xl font-bold text-ink block leading-none">01</span>
+                                <span class="text-[9px] text-champagne font-semibold uppercase tracking-wider mt-1.5 block">DAYS</span>
+                            </div>
+                            <div class="bg-canvas border border-hairline rounded-xl py-3 px-2 text-center shadow-2xs">
+                                <span id="heroHrs" class="text-2xl sm:text-3xl font-bold text-ink block leading-none">06</span>
+                                <span class="text-[9px] text-champagne font-semibold uppercase tracking-wider mt-1.5 block">HRS</span>
+                            </div>
+                            <div class="bg-canvas border border-hairline rounded-xl py-3 px-2 text-center shadow-2xs">
+                                <span id="heroMins" class="text-2xl sm:text-3xl font-bold text-ink block leading-none">42</span>
+                                <span class="text-[9px] text-champagne font-semibold uppercase tracking-wider mt-1.5 block">MINS</span>
+                            </div>
+                            <div class="bg-canvas border border-champagne/60 rounded-xl py-3 px-2 text-center shadow-2xs bg-champagneSoft/40">
+                                <span id="heroSecs" class="text-2xl sm:text-3xl font-bold text-crimson block leading-none">18</span>
+                                <span class="text-[9px] text-ink font-semibold uppercase tracking-wider mt-1.5 block">SECS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dual Luxury CTAs -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <a 
+                            href="#sec-live" 
+                            class="px-6 py-3.5 rounded-full bg-ink hover:bg-ink/90 text-canvas font-jakarta font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-sm flex items-center gap-2"
+                        >
+                            <span>Explore Live Drops</span>
+                            <i class="fa-solid fa-arrow-right text-champagne text-xs"></i>
+                        </a>
+                        <button 
+                            id="vipRaffleHeroBtn"
+                            onclick="toggleVipHeroRaffle()" 
+                            class="px-6 py-3.5 rounded-full bg-canvas hover:bg-champagneSoft text-ink border border-champagne font-jakarta font-semibold text-xs sm:text-sm tracking-wide transition-all flex items-center gap-2"
+                        >
+                            <i class="fa-solid fa-crown text-champagne text-xs"></i>
+                            <span>Enter VIP Raffle</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Gallery-Pedestal Sneaker Showcase Card with Angle/Colorway Switcher -->
+                <div class="lg:col-span-6">
+                    <div class="gallery-pedestal rounded-3xl bg-canvas border border-hairline p-4 sm:p-6 relative">
+                        
+                        <!-- Top Pedestal Metadata Row -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-alabaster border border-hairline text-[10px] font-mono font-semibold text-ink">
+                                <i class="fa-solid fa-certificate text-champagne"></i>
+                                <span>12-Point NFC Verified • Deadstock</span>
+                            </span>
+                            <span id="heroBatchBadge" class="px-3 py-1 rounded-full bg-champagneSoft border border-champagne/40 font-mono text-[10px] font-bold text-champagne">
+                                042 / 250 PAIRS
+                            </span>
+                        </div>
+
+                        <!-- Pedestal Image Canvas -->
+                        <div class="relative rounded-2xl bg-alabaster border border-hairline/80 aspect-[4/3] overflow-hidden group">
+                            <img 
+                                id="heroPedestalImage"
+                                src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=1000&q=85" 
+                                alt="Atelier Air Force 01 Triple Alabaster"
+                                onerror="this.src='https://placehold.co/800x600/F8F8FA/0E0E11?text=ATELIER+EDITION+01'"
+                                class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                            >
+                            <!-- Subtle Bottom Title Overlay -->
+                            <div class="absolute bottom-3 left-3 right-3 bg-canvas/90 backdrop-blur-md border border-hairline rounded-xl px-4 py-2.5 flex items-center justify-between gap-2">
+                                <div>
+                                    <span id="heroEditionTag" class="text-[9px] font-mono uppercase tracking-widest text-champagne font-bold block">ATELIER ARCHIVE // 01</span>
+                                    <h2 id="heroModelTitle" class="font-jakarta font-bold text-xs sm:text-sm text-ink">Air Force 1 Low "Triple Alabaster Luxe"</h2>
+                                </div>
+                                <span id="heroModelPrice" class="font-mono font-bold text-xs sm:text-sm text-ink shrink-0">₹16,499</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Angle / Colorway Preview Switcher -->
+                        <div class="mt-4 pt-3.5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-inkMuted">SELECT EDITION VIEW:</span>
+                            <div class="flex items-center gap-2">
+                                <button 
+                                    onclick="switchHeroShowcase(0)" 
+                                    class="hero-view-pill px-3 py-1.5 rounded-lg bg-ink text-canvas font-mono text-[10px] font-semibold transition-all flex items-center gap-1.5"
+                                >
+                                    <span class="w-2 h-2 rounded-full bg-white border border-hairline"></span>
+                                    <span>01 ALABASTER</span>
+                                </button>
+                                <button 
+                                    onclick="switchHeroShowcase(1)" 
+                                    class="hero-view-pill px-3 py-1.5 rounded-lg bg-alabaster text-inkMuted hover:text-ink border border-hairline font-mono text-[10px] font-semibold transition-all flex items-center gap-1.5"
+                                >
+                                    <span class="w-2 h-2 rounded-full bg-[#B8924A]"></span>
+                                    <span>02 CHAMPAGNE</span>
+                                </button>
+                                <button 
+                                    onclick="switchHeroShowcase(2)" 
+                                    class="hero-view-pill px-3 py-1.5 rounded-lg bg-alabaster text-inkMuted hover:text-ink border border-hairline font-mono text-[10px] font-semibold transition-all flex items-center gap-1.5"
+                                >
+                                    <span class="w-2 h-2 rounded-full bg-[#D92D20]"></span>
+                                    <span>03 CRIMSON</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TRUST & AUTHENTICATION BAR (4-Column Horizontal Strip on Pure White) -->
+    <section id="auth-bar" class="bg-canvas border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+                
+                <div class="py-5 sm:px-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-champagneSoft border border-champagne/40 flex items-center justify-center text-champagne shrink-0">
+                        <i class="fa-solid fa-microscope text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-jakarta font-bold text-xs text-ink">12-Point Physical & UV Verification</h3>
+                        <p class="text-[11px] text-inkMuted mt-0.5">Stitch, insole & UV box-label audit</p>
+                    </div>
+                </div>
+
+                <div class="py-5 sm:px-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-champagneSoft border border-champagne/40 flex items-center justify-center text-champagne shrink-0">
+                        <i class="fa-solid fa-nfc-symbol text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-jakarta font-bold text-xs text-ink">Tamper-Proof NFC Tag</h3>
+                        <p class="text-[11px] text-inkMuted mt-0.5">Tap to verify digital provenance</p>
+                    </div>
+                </div>
+
+                <div class="py-5 sm:px-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-champagneSoft border border-champagne/40 flex items-center justify-center text-champagne shrink-0">
+                        <i class="fa-solid fa-jet-fighter-up text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-jakarta font-bold text-xs text-ink">Same-Day Dispatch (Metro Cities)</h3>
+                        <p class="text-[11px] text-inkMuted mt-0.5">Mumbai, Delhi NCR, Bengaluru & Hyd</p>
+                    </div>
+                </div>
+
+                <div class="py-5 sm:px-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-champagneSoft border border-champagne/40 flex items-center justify-center text-champagne shrink-0">
+                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-jakarta font-bold text-xs text-ink">100% Deadstock Guarantee</h3>
+                        <p class="text-[11px] text-inkMuted mt-0.5">Unworn, factory-laced & original box</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. THREE CURATED RELEASE SECTIONS (Desktop 4-Col Grid | Mobile Horizontal Side-Scroll) -->
+    <main class="space-y-0">
+
+        <!-- ===================================================================
+             SECTION 01: LIVE SHOCK DROPS — AVAILABLE NOW (Pure White Canvas)
+             =================================================================== -->
+        <section id="sec-live" class="bg-canvas py-12 sm:py-16 border-b border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex items-end justify-between gap-4 pb-4 mb-6 border-b border-hairline">
+                    <div>
+                        <div class="flex items-center gap-2 text-[11px] font-mono font-semibold text-crimson mb-1">
+                            <span class="w-2 h-2 rounded-full bg-crimson animate-ping"></span>
+                            <span>SECTION 01 // INSTANT ALLOCATION</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+                            Live Shock Drops — Available Now
+                        </h2>
+                    </div>
+
+                    <!-- Mobile Side-Scroll Arrow Controls -->
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollCarousel('grid-live', -1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full bg-alabaster border border-hairline hover:border-ink flex items-center justify-center text-ink text-xs">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollCarousel('grid-live', 1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full bg-alabaster border border-hairline hover:border-ink flex items-center justify-center text-ink text-xs">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Responsive Product Container -->
+                <div id="grid-live" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 02: UPCOMING RAFFLE RELEASES (Soft Alabaster Panel)
+             =================================================================== -->
+        <section id="sec-raffle" class="bg-alabaster py-12 sm:py-16 border-b border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex items-end justify-between gap-4 pb-4 mb-6 border-b border-hairline">
+                    <div>
+                        <div class="flex items-center gap-2 text-[11px] font-mono font-semibold text-champagne mb-1">
+                            <span>✦ SECTION 02 // VERIFIED EQL DRAW</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+                            Upcoming Raffle Releases
+                        </h2>
+                    </div>
+
+                    <!-- Mobile Side-Scroll Arrow Controls -->
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollCarousel('grid-raffle', -1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full bg-canvas border border-hairline hover:border-ink flex items-center justify-center text-ink text-xs">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollCarousel('grid-raffle', 1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full bg-canvas border border-hairline hover:border-ink flex items-center justify-center text-ink text-xs">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="grid-raffle" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 03: THE GRAIL VAULT — AUTHENTICATED ARCHIVE (Pure White Canvas)
+             =================================================================== -->
+        <section id="sec-vault" class="bg-canvas py-12 sm:py-16 border-b border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex items-end justify-between gap-4 pb-4 mb-6 border-b border-hairline">
+                    <div>
+                        <div class="flex items-center gap-2 text-[11px] font-mono font-semibold text-inkMuted mb-1">
+                            <span>◈ SECTION 03 // COLLECTOR PROVENANCE</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+                            The Grail Vault — Authenticated Archive
+                        </h2>
+                    </div>
+
+                    <!-- Mobile Side-Scroll Arrow Controls -->
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollCarousel('grid-vault', -1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full bg-alabaster border border-hairline hover:border-ink flex items-center justify-center text-ink text-xs">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollCarousel('grid-vault', 1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full bg-alabaster border border-hairline hover:border-ink flex items-center justify-center text-ink text-xs">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="grid-vault" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. MINIMALIST ARCHITECTURAL LUXURY FOOTER ON CRISP WHITE -->
+    <footer class="bg-canvas text-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            
+            <div class="space-y-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-ink text-canvas flex items-center justify-center font-display font-bold text-xs border border-champagne/50">K</div>
+                    <span class="font-display font-extrabold text-lg tracking-tight">KICKS DROP LAUNCH</span>
+                </div>
+                <p class="text-xs text-inkMuted leading-relaxed">
+                    India’s architectural sneaker launchpad and authenticated deadstock vault. Curating rare global releases with 12-point NFC provenance.
+                </p>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagneSoft border border-champagne/40 text-[10px] font-mono font-semibold text-champagne">
+                    <span>● CONCIERGE DESK ACTIVE</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-mono font-bold text-xs uppercase tracking-wider text-ink mb-3.5">Release Architecture</h4>
+                <ul class="space-y-2.5 text-xs text-inkMuted">
+                    <li><a href="#sec-live" class="hover:text-ink transition-colors">Live Shock Drops</a></li>
+                    <li><a href="#sec-raffle" class="hover:text-ink transition-colors">Upcoming Raffle Calendar</a></li>
+                    <li><a href="#sec-vault" class="hover:text-ink transition-colors">The Grail Vault Archive</a></li>
+                    <li><a href="#auth-bar" class="hover:text-champagne transition-colors">12-Point NFC Verification</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-mono font-bold text-xs uppercase tracking-wider text-ink mb-3.5">Private Viewing Lounges</h4>
+                <ul class="space-y-2.5 text-xs text-inkMuted">
+                    <li><strong class="text-ink">Mumbai:</strong> Kala Ghoda, Fort</li>
+                    <li><strong class="text-ink">New Delhi:</strong> Mehrauli Ambawatta</li>
+                    <li><strong class="text-ink">Bengaluru:</strong> Lavelle Road</li>
+                    <li><strong class="text-ink">Concierge:</strong> +91 98200 19094</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-mono font-bold text-xs uppercase tracking-wider text-ink mb-3.5">Private Drop Alerts</h4>
+                <p class="text-xs text-inkMuted mb-3">Receive encrypted SMS & email notifications 15 minutes prior to shock drops.</p>
+                <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-2">
+                    <input 
+                        type="email" 
+                        required 
+                        placeholder="collector@domain.com" 
+                        class="flex-1 bg-alabaster border border-hairline focus:border-champagne rounded-full px-4 py-2 text-xs text-ink placeholder-inkMuted/60 focus:outline-none"
+                    >
+                    <button type="submit" class="px-4 py-2 rounded-full bg-ink hover:bg-ink/90 text-canvas font-jakarta font-semibold text-xs transition-colors">
+                        Join
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-inkMuted gap-2">
+                <span>© 2026 KICKS DROP LAUNCH INDIA. 100% AUTHENTICATED DEADSTOCK.</span>
+                <span>UPI • RUPAY • VISA • MASTERCARD • INSURED AIR EXPRESS</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         SEARCH ARCHIVE OVERLAY MODAL
+         ===================================================================== -->
+    <div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 p-4 bg-ink/40 backdrop-blur-xs">
+        <div class="bg-canvas border border-hairline rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-hairline flex items-center gap-3">
+                <i class="fa-solid fa-magnifying-glass text-champagne text-sm"></i>
+                <input 
+                    type="text" 
+                    id="modalSearchInput"
+                    oninput="renderSearchModalResults(this.value)"
+                    placeholder="Search sneaker silhouette, serial code, or colorway..." 
+                    class="flex-1 text-sm text-ink placeholder-inkMuted/60 focus:outline-none bg-transparent"
+                >
+                <button onclick="closeSearchModal()" class="w-8 h-8 rounded-full bg-alabaster hover:bg-hairline text-ink text-xs font-mono">✕</button>
+            </div>
+            <div id="modalSearchResults" class="p-4 max-h-96 overflow-y-auto divide-y divide-hairline">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         6. INTERACTIVE QUICK-INSPECT & TELEMETRY MODAL
+         ===================================================================== -->
+    <div id="inspectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-xs">
+        <div class="bg-canvas border border-hairline rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeInspectModal()" aria-label="Close Modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-canvas/90 border border-hairline hover:border-ink text-ink flex items-center justify-center text-xs font-mono shadow-xs">
+                ✕
+            </button>
+            <div id="inspectModalBody" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         7. SLIDE-OVER LUXURY BAG & RAFFLE PASSES DRAWER (Pure White)
+         ===================================================================== -->
+    <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs"></div>
+    <aside id="luxuryDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-canvas border-l border-hairline transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-hairline flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-crown text-champagne text-sm"></i>
+                <h3 class="font-display font-bold text-lg text-ink">Atelier Bag & Passes</h3>
+            </div>
+            <button onclick="closeDrawer()" class="w-8 h-8 rounded-full bg-alabaster hover:bg-hairline text-ink text-xs font-mono">✕</button>
+        </div>
+
+        <!-- Unified Tab Switcher (Bag Items vs Active Raffle Passes) -->
+        <div class="px-5 pt-3 bg-alabaster border-b border-hairline flex gap-2">
+            <button 
+                id="tabBtnBag" 
+                onclick="switchDrawerTab('bag')" 
+                class="flex-1 py-2.5 text-xs font-jakarta font-bold border-b-2 border-ink text-ink transition-colors"
+            >
+                Shopping Bag (<span id="tabBagNum">0</span>)
+            </button>
+            <button 
+                id="tabBtnPasses" 
+                onclick="switchDrawerTab('passes')" 
+                class="flex-1 py-2.5 text-xs font-jakarta font-semibold border-b-2 border-transparent text-inkMuted hover:text-ink transition-colors"
+            >
+                Raffle Passes (<span id="tabPassesNum">0</span>)
+            </button>
+        </div>
+
+        <!-- Complimentary Insured Shipping Banner -->
+        <div class="px-5 py-2.5 bg-champagneSoft border-b border-champagne/30 flex items-center justify-between text-[11px] font-mono text-ink">
+            <span><i class="fa-solid fa-shield-check text-champagne mr-1.5"></i>Complimentary Insured Air Express</span>
+            <span class="text-champagne font-bold">INDIA</span>
+        </div>
+
+        <!-- Tab 1: Shopping Bag View -->
+        <div id="drawerTabBag" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <!-- Tab 2: Active Raffle Passes View -->
+        <div id="drawerTabPasses" class="hidden flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <!-- Drawer Checkout Footer (Shown on Bag Tab when items exist) -->
+        <div id="drawerCheckoutFooter" class="p-5 bg-alabaster border-t border-hairline space-y-3.5">
+            <div class="space-y-1.5 text-xs font-mono">
+                <div class="flex justify-between text-inkMuted">
+                    <span>Subtotal</span>
+                    <span id="drawerSubtotalText" class="text-ink font-semibold">₹0</span>
+                </div>
+                <div class="flex justify-between text-inkMuted">
+                    <span>12-Pt NFC Auth & Insured Courier</span>
+                    <span class="text-champagne font-semibold">COMPLIMENTARY</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-ink pt-2 border-t border-hairline">
+                    <span>Total Payable</span>
+                    <span id="drawerTotalText">₹0</span>
+                </div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+                <button onclick="processAtelierCheckout()" class="w-full py-3.5 rounded-full bg-ink hover:bg-ink/90 text-canvas font-jakarta font-semibold text-xs tracking-wide transition-all shadow-xs">
+                    Proceed to Checkout
+                </button>
+                <button onclick="orderViaWhatsAppConcierge()" class="w-full py-3 rounded-full bg-canvas hover:bg-champagneSoft text-ink border border-hairline hover:border-champagne font-jakarta font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-[#16A34A] text-sm"></i>
+                    <span>Order via WhatsApp Concierge</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MINIMALIST LUXURY TOAST -->
+    <div id="atelierToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-ink text-canvas border border-champagne/60 px-4 py-3 rounded-full shadow-xl text-xs font-mono">
+        <span class="w-2 h-2 rounded-full bg-champagne"></span>
+        <span id="atelierToastMsg">Confirmed</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT ATELIER ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. HERO GALLERY PEDESTAL ANGLE / COLORWAY SWITCHER DATA
+        const heroEditions = [
+            {
+                tag: 'ATELIER ARCHIVE // 01',
+                batch: '042 / 250 PAIRS',
+                title: 'Air Force 1 Low "Triple Alabaster Luxe"',
+                price: '₹16,499',
+                image: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=1000&q=85'
+            },
+            {
+                tag: 'ATELIER ARCHIVE // 02',
+                batch: '019 / 150 PAIRS',
+                title: 'Dunk Low Retro "Champagne Sand & Cream"',
+                price: '₹18,999',
+                image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=85'
+            },
+            {
+                tag: 'ATELIER ARCHIVE // 03',
+                batch: '008 / 100 PAIRS',
+                title: 'Air Jordan 1 High "Varsity Crimson Edition"',
+                price: '₹24,499',
+                image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=85'
+            }
+        ];
+
+        function switchHeroShowcase(index) {
+            const item = heroEditions[index];
+            if (!item) return;
+
+            document.getElementById('heroEditionTag').textContent = item.tag;
+            document.getElementById('heroBatchBadge').textContent = item.batch;
+            document.getElementById('heroModelTitle').textContent = item.title;
+            document.getElementById('heroModelPrice').textContent = item.price;
+
+            const imgEl = document.getElementById('heroPedestalImage');
+            imgEl.style.opacity = '0.35';
+            setTimeout(() => {
+                imgEl.src = item.image;
+                imgEl.style.opacity = '1';
+            }, 150);
+
+            document.querySelectorAll('.hero-view-pill').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = 'hero-view-pill px-3 py-1.5 rounded-lg bg-ink text-canvas font-mono text-[10px] font-semibold transition-all flex items-center gap-1.5';
+                } else {
+                    btn.className = 'hero-view-pill px-3 py-1.5 rounded-lg bg-alabaster text-inkMuted hover:text-ink border border-hairline font-mono text-[10px] font-semibold transition-all flex items-center gap-1.5';
+                }
+            });
+        }
+
+        // 2. 12 UNIQUE HIGH-RESOLUTION SNEAKER CATALOG (Fresh Unsplash URLs)
+        const releases = [
+            // SECTION 01: LIVE SHOCK DROPS — AVAILABLE NOW
+            {
+                id: 1,
+                section: 'live',
+                serial: 'KDL-041',
+                colorCode: 'CW9490-100',
+                name: 'Air Jordan 1 Low OG "Neutral Ivory"',
+                subtitle: 'Full-Grain Tumbled Calfskin',
+                materials: 'Italian tumbled leather upper, nylon tongue with woven heritage label, encapsulated Air-Sole heel unit.',
+                price: 15995,
+                pairsLeft: 4,
+                totalPairs: 60,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                image: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 2,
+                section: 'live',
+                serial: 'KDL-042',
+                serialBadge: '6 PAIRS LEFT',
+                colorCode: 'DD1391-103',
+                name: 'Nike Dunk Low "Pure Platinum"',
+                subtitle: 'Crisp Alabaster & Wolf Grey',
+                materials: 'Smooth matte calfskin overlays, perforated toe box, cushioned foam midsole with pivot-circle outsole.',
+                price: 12495,
+                pairsLeft: 6,
+                totalPairs: 80,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 3,
+                section: 'live',
+                serial: 'KDL-043',
+                colorCode: 'M990GL6-IND',
+                name: 'New Balance 990v6 "Castlerock"',
+                subtitle: 'Made in USA Pigskin Suede',
+                materials: 'Breathable open-cell mesh with premium pigskin suede overlays and FuelCell nitrogen-infused cushioning.',
+                price: 21999,
+                pairsLeft: 3,
+                totalPairs: 40,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 4,
+                section: 'live',
+                serial: 'KDL-044',
+                colorCode: 'IF8842-001',
+                name: 'Adidas Samba OG "Cloud Alabaster"',
+                subtitle: 'Supple Leather & Gum Sole',
+                materials: 'Full-grain leather upper with suede T-toe reinforcement, gold-foil lettering, and natural gum rubber cup sole.',
+                price: 11999,
+                pairsLeft: 7,
+                totalPairs: 90,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85'
+            },
+
+            // SECTION 02: UPCOMING RAFFLE RELEASES
+            {
+                id: 5,
+                section: 'raffle',
+                serial: 'RFL-108',
+                colorCode: 'DZ5485-612',
+                name: 'Air Jordan 1 High "Chicago Reimagined"',
+                subtitle: 'Cracked Vintage Leather Edition',
+                materials: 'Pre-aged cracked white leather quarters, varsity crimson overlays, muslin midsole, and collector era packaging.',
+                price: 18995,
+                releaseIST: '29 NOV 2026 • 11:00 AM IST',
+                countdownSec: 18420,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11', 'UK 12'],
+                image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 6,
+                section: 'raffle',
+                serial: 'RFL-109',
+                colorCode: 'FN7652-030',
+                name: 'Nike SB Dunk Low "Pastel Prism"',
+                subtitle: 'Padded Zoom Air Skate Spec',
+                materials: 'Brushed nubuck suede panels, fat stuffed mesh tongue, forefoot Poron foam, and heel Zoom Air unit.',
+                price: 13495,
+                releaseIST: '30 NOV 2026 • 02:00 PM IST',
+                countdownSec: 34210,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 7,
+                section: 'raffle',
+                serial: 'RFL-110',
+                colorCode: 'DH6927-111',
+                name: 'Air Jordan 4 Retro "Military Alabaster"',
+                subtitle: 'Heritage Netting & Suede Mudguard',
+                materials: 'Off-white smooth leather upper, neutral grey suede forefoot wrap, TPU support wings, and visible Air heel.',
+                price: 20495,
+                releaseIST: '02 DEC 2026 • 10:30 AM IST',
+                countdownSec: 52890,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11', 'UK 12'],
+                image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 8,
+                section: 'raffle',
+                serial: 'RFL-111',
+                colorCode: '1201A789-100',
+                name: 'ASICS GEL-Kayano 14 "Cream Gold"',
+                subtitle: 'Metallic Champagne Runner',
+                materials: '2000s-era layered breathable mesh, metallic champagne synthetic leather overlays, and dual GEL shock pods.',
+                price: 14999,
+                releaseIST: '04 DEC 2026 • 12:00 PM IST',
+                countdownSec: 71400,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=85'
+            },
+
+            // SECTION 03: THE GRAIL VAULT — AUTHENTICATED ARCHIVE
+            {
+                id: 9,
+                section: 'vault',
+                serial: 'VLT-001',
+                colorCode: 'DM7866-162',
+                name: 'Travis Scott x AJ1 Low "Reverse Mocha"',
+                subtitle: 'Cactus Jack Collector Archive',
+                materials: 'Mocha brown nubuck base, crisp ivory leather overlays, oversized reverse cream Swoosh, and waxed laces.',
+                price: 89500,
+                grade: 'DEADSTOCK • A+',
+                marketIndex: '+315% INDEX',
+                sizes: ['UK 8', 'UK 9', 'UK 10'],
+                image: 'https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 10,
+                section: 'vault',
+                serial: 'VLT-002',
+                colorCode: 'DJ0950-119',
+                name: 'Off-White™ x Dunk Low "Lot 01 White"',
+                subtitle: 'Abloh Archive Metallic Swoosh',
+                materials: 'Crisp white canvas and leather upper, metallic silver Swoosh, secondary overlace system, and zip-tie.',
+                price: 68999,
+                grade: 'DEADSTOCK • A+',
+                marketIndex: '+240% INDEX',
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                image: 'https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 11,
+                section: 'vault',
+                serial: 'VLT-003',
+                colorCode: 'CP9366-WHT',
+                name: 'Yeezy Boost 350 V2 "Cream Triple White"',
+                subtitle: 'Primeknit & Full-Length Boost',
+                materials: 'One-piece cream Primeknit upper, tonal SPLY-350 stripe weave, translucent ribbed TPU cage, and Boost core.',
+                price: 34999,
+                grade: 'DEADSTOCK • A+',
+                marketIndex: '+160% INDEX',
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                image: 'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 12,
+                section: 'vault',
+                serial: 'VLT-004',
+                colorCode: 'CT8527-100',
+                name: 'Air Jordan 4 "Metallic Gold & Ivory"',
+                subtitle: '2020 Vault Capsule Release',
+                materials: 'Pure white full-grain leather construction, mirror-finish champagne gold eyelets, and tonal Jumpman heel.',
+                price: 52500,
+                grade: 'DEADSTOCK • A+',
+                marketIndex: '+210% INDEX',
+                sizes: ['UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                image: 'https://images.unsplash.com/photo-1597045566677-8cf032ed6634?auto=format&fit=crop&w=800&q=85'
+            }
+        ];
+
+        // 3. STATE MANAGEMENT
+        let shoppingBag = [];
+        let confirmedRaffles = new Set();
+        let selectedSizesByCard = {};
+        let vipHeroEntered = false;
+
+        releases.forEach(item => {
+            selectedSizesByCard[item.id] = item.sizes.includes('UK 9') ? 'UK 9' : item.sizes[0];
+        });
+
+        function formatINR(val) {
+            return '₹' + val.toLocaleString('en-IN');
+        }
+
+        function getCleanFallback(title) {
+            return `https://placehold.co/600x450/F8F8FA/0E0E11?text=${encodeURIComponent(title)}`;
+        }
+
+        // 4. LIVE COUNTDOWN TIMERS (Hero Days:Hrs:Mins:Secs + Top Bar + Individual Raffle Timers)
+        let heroTargetEpoch = Date.now() + (1 * 86400 + 6 * 3600 + 42 * 60 + 18) * 1000;
+
+        function startAtelierTimers() {
+            setInterval(() => {
+                let diff = heroTargetEpoch - Date.now();
+                if (diff <= 0) {
+                    heroTargetEpoch = Date.now() + 86400 * 1000;
+                    diff = heroTargetEpoch - Date.now();
+                }
+
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+
+                const dStr = String(d).padStart(2, '0');
+                const hStr = String(h).padStart(2, '0');
+                const mStr = String(m).padStart(2, '0');
+                const sStr = String(s).padStart(2, '0');
+
+                document.getElementById('heroDays').textContent = dStr;
+                document.getElementById('heroHrs').textContent = hStr;
+                document.getElementById('heroMins').textContent = mStr;
+                document.getElementById('heroSecs').textContent = sStr;
+
+                const topTicker = document.getElementById('topBarCountdown');
+                if (topTicker) {
+                    topTicker.textContent = `${dStr}D : ${hStr}H : ${mStr}M : ${sStr}S`;
+                }
+
+                // Individual Raffle Section Timers
+                releases.filter(r => r.section === 'raffle').forEach(r => {
+                    if (r.countdownSec > 0) r.countdownSec -= 1;
+                    const el = document.getElementById(`raffle-clock-${r.id}`);
+                    if (el) {
+                        const rh = Math.floor(r.countdownSec / 3600);
+                        const rm = Math.floor((r.countdownSec % 3600) / 60);
+                        const rs = r.countdownSec % 60;
+                        el.textContent = `${String(rh).padStart(2, '0')}H : ${String(rm).padStart(2, '0')}M : ${String(rs).padStart(2, '0')}S`;
+                    }
+                });
+            }, 1000);
+        }
+
+        function toggleVipHeroRaffle() {
+            vipHeroEntered = !vipHeroEntered;
+            const btn = document.getElementById('vipRaffleHeroBtn');
+            if (vipHeroEntered) {
+                btn.innerHTML = `<i class="fa-solid fa-check text-champagne text-xs"></i><span>VIP Pass Reserved ✓</span>`;
+                btn.classList.add('bg-champagneSoft');
+                showAtelierToast('VIP Raffle Pass locked for Drop 04 // Mumbai & Delhi');
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-crown text-champagne text-xs"></i><span>Enter VIP Raffle</span>`;
+                btn.classList.remove('bg-champagneSoft');
+                showAtelierToast('VIP Raffle reservation withdrawn');
+            }
+        }
+
+        // 5. RENDER CURATED RELEASE CARDS (Desktop 4-Col Grid | Mobile Horizontal Side-Scroll)
+        function createReleaseCard(item) {
+            const activeSize = selectedSizesByCard[item.id];
+            const isEntered = confirmedRaffles.has(item.id);
+
+            let topBadge = '';
+            let bodyWidget = '';
+            let footerCTA = '';
+
+            if (item.section === 'live') {
+                const stockPct = Math.max(8, Math.round((item.pairsLeft / item.totalPairs) * 100));
+                topBadge = `
+                    <span class="px-2.5 py-1 rounded-full bg-canvas/95 border border-crimson/30 text-crimson font-mono text-[9px] font-bold uppercase shadow-2xs">
+                        ● ${item.pairsLeft} PAIRS LEFT
+                    </span>
+                `;
+                bodyWidget = `
+                    <div class="mt-3 space-y-2.5">
+                        <!-- Live Remaining Stock Progress Bar -->
+                        <div>
+                            <div class="flex justify-between text-[9px] font-mono text-inkMuted mb-1">
+                                <span>LIVE ALLOCATION</span>
+                                <span class="text-crimson font-semibold">${item.pairsLeft} / ${item.totalPairs}</span>
+                            </div>
+                            <div class="w-full h-1 bg-alabaster rounded-full overflow-hidden border border-hairline/60">
+                                <div class="h-full bg-crimson rounded-full" style="width: ${stockPct}%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Inline UK 7 - 11 Size Pills -->
+                        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar" onclick="event.stopPropagation()">
+                            ${item.sizes.map(sz => `
+                                <button 
+                                    onclick="chooseCardSize(${item.id}, '${sz}')"
+                                    class="px-2 py-1 rounded-md font-mono text-[10px] border transition-colors shrink-0 ${
+                                        activeSize === sz 
+                                        ? 'bg-ink text-canvas border-ink font-bold' 
+                                        : 'bg-canvas text-inkMuted hover:text-ink border-hairline'
+                                    }"
+                                >${sz.replace('UK ', '')}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                footerCTA = `
+                    <button 
+                        onclick="event.stopPropagation(); quickAddLiveDrop(${item.id})"
+                        class="w-full py-2.5 rounded-full bg-ink hover:bg-ink/90 text-canvas font-jakarta font-semibold text-xs transition-colors"
+                    >
+                        Add to Bag
+                    </button>
+                `;
+            } else if (item.section === 'raffle') {
+                const rh = Math.floor(item.countdownSec / 3600);
+                const rm = Math.floor((item.countdownSec % 3600) / 60);
+                const rs = item.countdownSec % 60;
+
+                topBadge = `
+                    <span class="px-2.5 py-1 rounded-full bg-champagneSoft/95 border border-champagne/40 text-champagne font-mono text-[9px] font-bold uppercase">
+                        EQL RAFFLE
+                    </span>
+                `;
+                bodyWidget = `
+                    <div class="mt-3 p-2.5 rounded-xl bg-alabaster border border-hairline font-mono">
+                        <span class="text-[9px] text-inkMuted block">${item.releaseIST}</span>
+                        <span id="raffle-clock-${item.id}" class="text-xs font-bold text-ink mt-0.5 block">
+                            ${String(rh).padStart(2, '0')}H : ${String(rm).padStart(2, '0')}M : ${String(rs).padStart(2, '0')}S
+                        </span>
+                    </div>
+                `;
+                footerCTA = `
+                    <button 
+                        onclick="event.stopPropagation(); toggleRaffleEntry(${item.id})"
+                        class="w-full py-2.5 rounded-full font-jakarta font-semibold text-xs border transition-all ${
+                            isEntered 
+                            ? 'bg-champagneSoft text-champagne border-champagne font-bold' 
+                            : 'bg-canvas hover:bg-ink text-ink hover:text-canvas border-ink'
+                        }"
+                    >
+                        ${isEntered ? 'Entry Confirmed ✓' : 'Enter Raffle'}
+                    </button>
+                `;
+            } else {
+                // Section 03: The Grail Vault
+                topBadge = `
+                    <span class="px-2.5 py-1 rounded-full bg-canvas/95 border border-hairline text-ink font-mono text-[9px] font-bold uppercase">
+                        ${item.grade}
+                    </span>
+                `;
+                bodyWidget = `
+                    <div class="mt-3 flex items-center justify-between px-2.5 py-2 rounded-xl bg-champagneSoft/60 border border-champagne/30 font-mono text-[10px]">
+                        <span class="text-champagne font-bold"><i class="fa-solid fa-nfc-symbol mr-1"></i>NFC SEALED</span>
+                        <span class="text-ink font-semibold">${item.marketIndex}</span>
+                    </div>
+                `;
+                footerCTA = `
+                    <div class="grid grid-cols-2 gap-1.5" onclick="event.stopPropagation()">
+                        <button 
+                            onclick="openInspectModal(${item.id})"
+                            class="py-2.5 rounded-full bg-alabaster hover:bg-hairline/70 text-ink border border-hairline font-jakarta font-semibold text-[11px] transition-colors"
+                        >
+                            Quick Inspect
+                        </button>
+                        <button 
+                            onclick="quickAddLiveDrop(${item.id})"
+                            class="py-2.5 rounded-full bg-ink hover:bg-ink/90 text-canvas font-jakarta font-semibold text-[11px] transition-colors"
+                        >
+                            Reserve Grail
+                        </button>
+                    </div>
+                `;
+            }
+
+            return `
+            <article 
+                onclick="openInspectModal(${item.id})"
+                class="w-[235px] sm:w-[260px] lg:w-auto shrink-0 snap-start bg-canvas border border-hairline hover:border-champagne/70 rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer card-elevate"
+            >
+                <div>
+                    <!-- Studio Sneaker Frame -->
+                    <div class="relative aspect-[4/3] bg-alabaster border-b border-hairline/70 overflow-hidden group">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.name}" 
+                            loading="lazy"
+                            onerror="this.src='${getCleanFallback(item.name)}'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-1">
+                            ${topBadge}
+                            <span class="px-2 py-0.5 rounded-md bg-canvas/90 border border-hairline font-mono text-[9px] text-inkMuted">
+                                ${item.serial}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Typography & Telemetry -->
+                    <div class="p-4 pb-3">
+                        <span class="text-[11px] text-inkMuted block truncate">${item.subtitle}</span>
+                        <h3 class="font-jakarta font-bold text-sm text-ink leading-snug mt-0.5 line-clamp-1">
+                            ${item.name}
+                        </h3>
+                        ${bodyWidget}
+                    </div>
+                </div>
+
+                <!-- Price + Action Footer -->
+                <div class="p-4 pt-2 border-t border-hairline/50 space-y-2.5">
+                    <div class="flex items-baseline justify-between">
+                        <span class="font-mono font-bold text-sm text-ink">${formatINR(item.price)}</span>
+                        <span class="text-[10px] font-mono text-inkMuted">INCL. GST</span>
+                    </div>
+                    ${footerCTA}
+                </div>
+            </article>
+            `;
+        }
+
+        function renderAllSections() {
+            ['live', 'raffle', 'vault'].forEach(sec => {
+                const container = document.getElementById(`grid-${sec}`);
+                const list = releases.filter(r => r.section === sec);
+                container.innerHTML = list.map(item => createReleaseCard(item)).join('');
+            });
+        }
+
+        function chooseCardSize(id, size) {
+            selectedSizesByCard[id] = size;
+            renderAllSections();
+        }
+
+        function scrollCarousel(id, dir) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.scrollBy({ left: dir * el.clientWidth * 0.82, behavior: 'smooth' });
+        }
+
+        // 6. INTERACTIVE QUICK-INSPECT & TELEMETRY MODAL (Full UK 6-12 Size Selector)
+        const fullUKSizes = ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11', 'UK 12'];
+
+        function openInspectModal(productId) {
+            const product = releases.find(p => p.id === productId);
+            if (!product) return;
+
+            let activeModalSize = selectedSizesByCard[product.id] || 'UK 9';
+            const modal = document.getElementById('inspectModal');
+            const body = document.getElementById('inspectModalBody');
+
+            function renderModal() {
+                const isRaffle = product.section === 'raffle';
+                const isConfirmed = confirmedRaffles.has(product.id);
+
+                body.innerHTML = `
+                    <div class="bg-alabaster p-5 sm:p-6 flex flex-col justify-between border-b md:border-b-0 md:border-r border-hairline">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-inkMuted mb-3">
+                            <span class="px-2.5 py-1 rounded-full bg-canvas border border-hairline text-ink font-semibold">SERIAL: ${product.serial}</span>
+                            <span>STYLE: ${product.colorCode}</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden bg-canvas border border-hairline aspect-[4/3]">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}" 
+                                onerror="this.src='${getCleanFallback(product.name)}'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+
+                        <!-- 12-Point Verification Checklist -->
+                        <div class="mt-4 p-3.5 rounded-2xl bg-canvas border border-hairline space-y-2">
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-champagne flex items-center gap-1.5">
+                                <i class="fa-solid fa-certificate"></i> 12-Point Verification Audit Passed
+                            </span>
+                            <div class="grid grid-cols-2 gap-1.5 text-[11px] text-inkMuted">
+                                <span>✓ UV Stitch & Glue Line</span>
+                                <span>✓ Insole Density Check</span>
+                                <span>✓ Box Label Typography</span>
+                                <span>✓ Encrypted NFC Seal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-[11px] font-mono text-champagne font-semibold uppercase">${product.subtitle}</span>
+                            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-ink mt-1 leading-tight">${product.name}</h2>
+
+                            <div class="mt-3 pb-3 border-b border-hairline flex items-baseline justify-between">
+                                <span class="font-mono font-bold text-2xl text-ink">${formatINR(product.price)}</span>
+                                <span class="text-[11px] font-mono text-inkMuted">Complimentary Insured Air</span>
+                            </div>
+
+                            <!-- Material Breakdown -->
+                            <div class="mt-3">
+                                <span class="text-[10px] font-mono uppercase tracking-wider text-inkMuted block mb-1">Material Breakdown</span>
+                                <p class="text-xs text-ink/80 leading-relaxed">${product.materials}</p>
+                            </div>
+
+                            <!-- Full UK 6 - UK 12 Size Selector -->
+                            <div class="mt-4">
+                                <span class="text-[10px] font-mono uppercase tracking-wider text-inkMuted block mb-2">Select Size (UK 6 — UK 12)</span>
+                                <div class="grid grid-cols-4 gap-1.5 font-mono text-xs">
+                                    ${fullUKSizes.map(sz => {
+                                        const available = product.sizes.includes(sz);
+                                        const selected = activeModalSize === sz;
+                                        return `
+                                            <button 
+                                                ${!available ? 'disabled' : ''}
+                                                onclick="selectModalUKSize('${sz}')"
+                                                class="py-2 rounded-xl border text-center transition-all ${
+                                                    !available 
+                                                    ? 'bg-alabaster/50 border-hairline/50 text-inkMuted/35 line-through cursor-not-allowed' 
+                                                    : selected 
+                                                        ? 'bg-ink text-canvas font-bold border-ink shadow-2xs' 
+                                                        : 'bg-canvas border-hairline text-ink hover:border-champagne'
+                                                }"
+                                            >${sz}</button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            ${isRaffle ? `
+                                <button 
+                                    onclick="toggleRaffleEntry(${product.id}); renderModal();"
+                                    class="w-full py-3.5 rounded-full font-jakarta font-semibold text-xs tracking-wide border transition-all ${
+                                        isConfirmed 
+                                        ? 'bg-champagneSoft text-champagne border-champagne font-bold' 
+                                        : 'bg-ink text-canvas hover:bg-ink/90 border-ink'
+                                    }"
+                                >
+                                    ${isConfirmed ? 'Raffle Pass Locked ✓' : `Lock Raffle Pass (${activeModalSize})`}
+                                </button>
+                            ` : `
+                                <button 
+                                    onclick="addItemToAtelierBag(${product.id}, '${activeModalSize}'); closeInspectModal();"
+                                    class="w-full py-3.5 rounded-full bg-ink hover:bg-ink/90 text-canvas font-jakarta font-semibold text-xs tracking-wide transition-all flex items-center justify-center gap-2"
+                                >
+                                    <i class="fa-solid fa-bag-shopping text-champagne"></i>
+                                    <span>Add to Bag (${activeModalSize}) — ${formatINR(product.price)}</span>
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.selectModalUKSize = function(sz) {
+                activeModalSize = sz;
+                selectedSizesByCard[product.id] = sz;
+                renderModal();
+                renderAllSections();
+            };
+
+            renderModal();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInspectModal() {
+            const modal = document.getElementById('inspectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. SEARCH ARCHIVE MODAL
+        function openSearchModal() {
+            const modal = document.getElementById('searchModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            const input = document.getElementById('modalSearchInput');
+            input.value = '';
+            renderSearchModalResults('');
+            setTimeout(() => input.focus(), 60);
+        }
+
+        function closeSearchModal() {
+            const modal = document.getElementById('searchModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderSearchModalResults(query) {
+            const q = query.trim().toLowerCase();
+            const container = document.getElementById('modalSearchResults');
+            const matches = q 
+                ? releases.filter(r => r.name.toLowerCase().includes(q) || r.serial.toLowerCase().includes(q) || r.subtitle.toLowerCase().includes(q))
+                : releases.slice(0, 5);
+
+            if (matches.length === 0) {
+                container.innerHTML = `<div class="py-8 text-center text-xs font-mono text-inkMuted">No silhouettes found matching "${query}".</div>`;
+                return;
+            }
+
+            container.innerHTML = matches.map(item => `
+                <div onclick="closeSearchModal(); openInspectModal(${item.id});" class="py-3 flex items-center justify-between gap-3 hover:bg-alabaster px-2 rounded-xl cursor-pointer transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-hairline shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-mono text-champagne font-semibold block">${item.serial}</span>
+                            <h4 class="font-jakarta font-bold text-xs text-ink truncate">${item.name}</h4>
+                        </div>
+                    </div>
+                    <span class="font-mono font-bold text-xs text-ink shrink-0">${formatINR(item.price)}</span>
+                </div>
+            `).join('');
+        }
+
+        // 8. LUXURY BAG & RAFFLE PASSES DRAWER LOGIC
+        let currentDrawerTab = 'bag';
+
+        function quickAddLiveDrop(productId) {
+            const size = selectedSizesByCard[productId] || 'UK 9';
+            addItemToAtelierBag(productId, size);
+        }
+
+        function addItemToAtelierBag(productId, size) {
+            const product = releases.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIdx = shoppingBag.findIndex(i => i.id === product.id && i.size === size);
+            if (existingIdx > -1) {
+                shoppingBag[existingIdx].qty += 1;
+            } else {
+                shoppingBag.push({
+                    id: product.id,
+                    serial: product.serial,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            syncDrawerState();
+            showAtelierToast(`${product.name} (${size}) added to Bag`);
+        }
+
+        function updateBagQty(index, delta) {
+            shoppingBag[index].qty += delta;
+            if (shoppingBag[index].qty <= 0) {
+                shoppingBag.splice(index, 1);
+            }
+            syncDrawerState();
+        }
+
+        function removeBagEntry(index) {
+            shoppingBag.splice(index, 1);
+            syncDrawerState();
+        }
+
+        function toggleRaffleEntry(productId) {
+            const product = releases.find(p => p.id === productId);
+            if (!product) return;
+
+            if (confirmedRaffles.has(productId)) {
+                confirmedRaffles.delete(productId);
+                showAtelierToast(`Raffle entry withdrawn for ${product.name}`);
+            } else {
+                confirmedRaffles.add(productId);
+                showAtelierToast(`Entry Confirmed ✓ — ${product.name} (${selectedSizesByCard[productId]})`);
+            }
+
+            renderAllSections();
+            syncDrawerState();
+        }
+
+        function switchDrawerTab(tab) {
+            currentDrawerTab = tab;
+            const bagTabBtn = document.getElementById('tabBtnBag');
+            const passTabBtn = document.getElementById('tabBtnPasses');
+            const bagView = document.getElementById('drawerTabBag');
+            const passView = document.getElementById('drawerTabPasses');
+            const footer = document.getElementById('drawerCheckoutFooter');
+
+            if (tab === 'bag') {
+                bagTabBtn.className = 'flex-1 py-2.5 text-xs font-jakarta font-bold border-b-2 border-ink text-ink transition-colors';
+                passTabBtn.className = 'flex-1 py-2.5 text-xs font-jakarta font-semibold border-b-2 border-transparent text-inkMuted hover:text-ink transition-colors';
+                bagView.classList.remove('hidden');
+                passView.classList.add('hidden');
+                if (shoppingBag.length > 0) footer.classList.remove('hidden');
+            } else {
+                passTabBtn.className = 'flex-1 py-2.5 text-xs font-jakarta font-bold border-b-2 border-ink text-ink transition-colors';
+                bagTabBtn.className = 'flex-1 py-2.5 text-xs font-jakarta font-semibold border-b-2 border-transparent text-inkMuted hover:text-ink transition-colors';
+                passView.classList.remove('hidden');
+                bagView.classList.add('hidden');
+                footer.classList.add('hidden');
+            }
+        }
+
+        function syncDrawerState() {
+            const totalBagItems = shoppingBag.reduce((sum, item) => sum + item.qty, 0);
+            const totalPasses = confirmedRaffles.size;
+
+            document.getElementById('headerBagCount').textContent = totalBagItems;
+            document.getElementById('headerPassCount').textContent = totalPasses;
+            document.getElementById('mobilePassCount').textContent = totalPasses;
+            document.getElementById('tabBagNum').textContent = totalBagItems;
+            document.getElementById('tabPassesNum').textContent = totalPasses;
+
+            // Render Bag Items
+            const bagView = document.getElementById('drawerTabBag');
+            const footer = document.getElementById('drawerCheckoutFooter');
+
+            if (shoppingBag.length === 0) {
+                footer.classList.add('hidden');
+                bagView.innerHTML = `
+                    <div class="py-14 px-4 text-center">
+                        <div class="w-12 h-12 rounded-full bg-alabaster border border-hairline flex items-center justify-center text-champagne mx-auto mb-3">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-ink">Your Atelier Bag is Empty</h4>
+                        <p class="text-xs text-inkMuted mt-1 max-w-xs mx-auto">
+                            Explore live shock drops or reserve a deadstock collector pair from The Grail Vault.
+                        </p>
+                    </div>
+                `;
+            } else {
+                if (currentDrawerTab === 'bag') footer.classList.remove('hidden');
+                const subtotal = shoppingBag.reduce((sum, item) => sum + item.price * item.qty, 0);
+                document.getElementById('drawerSubtotalText').textContent = formatINR(subtotal);
+                document.getElementById('drawerTotalText').textContent = formatINR(subtotal);
+
+                bagView.innerHTML = shoppingBag.map((item, idx) => `
+                    <div class="p-3.5 rounded-2xl bg-alabaster border border-hairline flex items-center gap-3.5">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-hairline bg-canvas shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h5 class="font-jakarta font-bold text-xs text-ink truncate">${item.name}</h5>
+                                <button onclick="removeBagEntry(${idx})" aria-label="Remove" class="text-inkMuted hover:text-crimson text-xs">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                            <span class="text-[10px] font-mono text-champagne font-semibold block mt-0.5">${item.serial} • ${item.size}</span>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="font-mono font-bold text-xs text-ink">${formatINR(item.price * item.qty)}</span>
+                                <div class="flex items-center bg-canvas border border-hairline rounded-full overflow-hidden font-mono text-xs">
+                                    <button onclick="updateBagQty(${idx}, -1)" class="px-2.5 py-0.5 hover:bg-alabaster">-</button>
+                                    <span class="px-2 py-0.5 font-semibold">${item.qty}</span>
+                                    <button onclick="updateBagQty(${idx}, 1)" class="px-2.5 py-0.5 hover:bg-alabaster">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Render Active Raffle Passes
+            const passView = document.getElementById('drawerTabPasses');
+            if (confirmedRaffles.size === 0) {
+                passView.innerHTML = `
+                    <div class="py-14 px-4 text-center">
+                        <div class="w-12 h-12 rounded-full bg-champagneSoft border border-champagne/40 flex items-center justify-center text-champagne mx-auto mb-3">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-ink">No Active Raffle Passes</h4>
+                        <p class="text-xs text-inkMuted mt-1 max-w-xs mx-auto">
+                            Enter upcoming EQL draws in the Raffle Calendar to lock your verified UK size allocation.
+                        </p>
+                    </div>
+                `;
+            } else {
+                const passList = Array.from(confirmedRaffles).map(id => releases.find(r => r.id === id)).filter(Boolean);
+                passView.innerHTML = passList.map(p => `
+                    <div class="p-3.5 rounded-2xl bg-champagneSoft/70 border border-champagne/45 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover border border-hairline bg-canvas shrink-0">
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-mono text-champagne font-bold block">✓ PASS #${p.serial} • ${selectedSizesByCard[p.id]}</span>
+                                <h5 class="font-jakarta font-bold text-xs text-ink truncate">${p.name}</h5>
+                                <span class="text-[10px] font-mono text-inkMuted">${p.releaseIST}</span>
+                            </div>
+                        </div>
+                        <button onclick="toggleRaffleEntry(${p.id})" class="text-inkMuted hover:text-crimson text-xs px-1.5">✕</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openDrawer(tab = 'bag') {
+            switchDrawerTab(tab);
+            document.getElementById('drawerBackdrop').classList.remove('hidden');
+            document.getElementById('luxuryDrawer').classList.remove('translate-x-full');
+        }
+
+        function closeDrawer() {
+            document.getElementById('drawerBackdrop').classList.add('hidden');
+            document.getElementById('luxuryDrawer').classList.add('translate-x-full');
+        }
+
+        // Checkout & WhatsApp Concierge
+        function processAtelierCheckout() {
+            if (shoppingBag.length === 0) return;
+            shoppingBag = [];
+            syncDrawerState();
+            closeDrawer();
+            showAtelierToast('Order confirmed! Insured NFC-sealed dispatch initiated.');
+        }
+
+        function orderViaWhatsAppConcierge() {
+            if (shoppingBag.length === 0) return;
+            const total = shoppingBag.reduce((sum, i) => sum + i.price * i.qty, 0);
+            let msg = `✦ *KICKS DROP LAUNCH — PRIVATE CONCIERGE ORDER* ✦\n\n`;
+            shoppingBag.forEach((item, idx) => {
+                msg += `${idx + 1}. *${item.name}* [${item.serial}] — ${item.size} × ${item.qty} = ${formatINR(item.price * item.qty)}\n`;
+            });
+            msg += `\n*Total Payable:* ${formatINR(total)}\n*Authentication:* 12-Point NFC Verified Deadstock\n*Shipping:* Complimentary Insured Air Express\n\nKindly share UPI payment link.`;
+            window.open(`https://wa.me/919820019094?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showAtelierToast('Subscribed to Private Drop Alerts');
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showAtelierToast(text) {
+            const toast = document.getElementById('atelierToast');
+            document.getElementById('atelierToastMsg').textContent = text;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // Keyboard Escape Handler
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeInspectModal();
+                closeSearchModal();
+                closeDrawer();
+            }
+        });
+
+        // Initialize Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAllSections();
+            syncDrawerState();
+            startAtelierTimers();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERITAGE LEATHER SHOES — Handcrafted Indian Royal Footwear Since 1984</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Regal Editorial Serif) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF6F0',
+                        ivoryDark: '#F2EBE0',
+                        espresso: '#2C1810',
+                        espressoDeep: '#1E100A',
+                        brass: '#B8860B',
+                        brassLight: '#C8963E',
+                        terracotta: '#8B3A2B',
+                        sandline: '#E4D9C8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hide scrollbars cleanly while keeping smooth mobile swipe */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Traditional Indian Jharokha Arch Frame */
+        .jharokha-arch {
+            border-radius: 170px 170px 14px 14px;
+        }
+
+        /* Subtle Mughal Jaali / Filigree Pattern Overlay */
+        .bg-jaali-subtle {
+            background-image: radial-gradient(rgba(184, 134, 11, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(44, 24, 16, 0.05) 1px, #FAF6F0 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-espresso font-sans antialiased selection:bg-brass selection:text-white">
+
+    <!-- 1. TOP ANNOUNCEMENT BAR -->
+    <div class="bg-espressoDeep text-ivory text-[11px] sm:text-xs py-2 px-4 text-center border-b border-brass/30 tracking-wide">
+        <span class="text-brassLight font-semibold">✦ Royal Festive & Wedding Edit</span>
+        <span class="mx-2 text-sandline/40">•</span>
+        <span>Free Pan-India Express Delivery & Cedar Leather Care Kit on Orders Above ₹3,999</span>
+    </div>
+
+    <!-- 2. STICKY LUXURY HEADER -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-sandline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-[72px] gap-3">
+                
+                <!-- Brass Emblem + Regal Brand Wordmark -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <!-- Custom Indian Royal Brass Crest SVG -->
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-espresso border border-brass flex items-center justify-center shadow-xs group-hover:border-brassLight transition-colors">
+                        <svg class="w-5 h-5 text-brassLight" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M16 3L21 8L27 7L26 13L30 18L24 21L23 27L16 25L9 27L8 21L2 18L6 13L5 7L11 8L16 3Z"/>
+                            <text x="16" y="19" text-anchor="middle" fill="currentColor" stroke="none" font-family="serif" font-size="11" font-weight="bold">H</text>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <span class="font-serif font-bold text-lg sm:text-2xl tracking-wide text-espresso block">
+                            HERITAGE
+                        </span>
+                        <span class="text-[9px] sm:text-[10px] tracking-[0.26em] text-brass font-semibold uppercase block mt-0.5">
+                            LEATHER SHOES • 1984
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Category Jump Links (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-espresso/80">
+                    <a href="#sec-wedding" class="hover:text-brass transition-colors py-1 border-b border-transparent hover:border-brass">
+                        Royal Juttis & Wedding
+                    </a>
+                    <a href="#sec-formals" class="hover:text-brass transition-colors py-1 border-b border-transparent hover:border-brass">
+                        Formal Oxfords
+                    </a>
+                    <a href="#sec-loafers" class="hover:text-brass transition-colors py-1 border-b border-transparent hover:border-brass">
+                        Loafers & Kolhapuris
+                    </a>
+                    <a href="#craft-story" class="hover:text-brass transition-colors py-1 border-b border-transparent hover:border-brass">
+                        Agra Karigari
+                    </a>
+                </nav>
+
+                <!-- Live Search Input + Royal Bag Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="relative hidden sm:block">
+                        <i class="fa-solid fa-magnifying-glass text-[11px] text-espresso/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="desktopSearchInput"
+                            oninput="handleLiveSearch(this.value)"
+                            placeholder="Search Oxford, Jutti, Tan..." 
+                            class="w-44 md:w-52 bg-white/80 border border-sandline focus:border-brass rounded-full pl-8 pr-3 py-1.5 text-xs text-espresso placeholder-espresso/45 focus:outline-none transition-colors"
+                        >
+                    </div>
+
+                    <button 
+                        onclick="toggleCart(true)" 
+                        class="flex items-center gap-2 bg-espresso hover:bg-espressoDeep text-ivory border border-brass/50 px-3.5 py-2 rounded-full text-xs font-medium transition-all shadow-xs"
+                        aria-label="Open Royal Shopping Bag"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-brassLight"></i>
+                        <span class="hidden sm:inline">Royal Bag</span>
+                        <span id="cartBadgeCount" class="bg-brass text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search & Quick Jump Strip -->
+            <div class="lg:hidden pb-2.5 flex flex-col gap-2">
+                <div class="relative sm:hidden">
+                    <i class="fa-solid fa-magnifying-glass text-[11px] text-espresso/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="mobileSearchInput"
+                        oninput="handleLiveSearch(this.value)"
+                        placeholder="Search Jutti, Oxford, Kolhapuri..." 
+                        class="w-full bg-white border border-sandline focus:border-brass rounded-full pl-8 pr-3 py-1.5 text-xs text-espresso placeholder-espresso/45 focus:outline-none"
+                    >
+                </div>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar text-[11px] font-medium whitespace-nowrap">
+                    <a href="#sec-wedding" class="px-3 py-1 rounded-full bg-espresso text-ivory">Wedding & Juttis</a>
+                    <a href="#sec-formals" class="px-3 py-1 rounded-full bg-white border border-sandline text-espresso">Formal Oxfords</a>
+                    <a href="#sec-loafers" class="px-3 py-1 rounded-full bg-white border border-sandline text-espresso">Loafers & Kolhapuris</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- LIVE SEARCH RESULTS BANNER (Appears dynamically when typing in search) -->
+    <section id="searchResultsSection" class="hidden bg-ivoryDark border-b border-sandline py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-brass font-semibold">Archive Search</span>
+                    <h2 id="searchResultsTitle" class="font-serif text-2xl font-bold text-espresso">Showing Matches</h2>
+                </div>
+                <button onclick="clearSearch()" class="text-xs font-medium text-terracotta hover:underline">
+                    Clear Search ✕
+                </button>
+            </div>
+            <div id="searchResultsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HERO SECTION (Asymmetric Indian Royal Editorial) -->
+    <section class="bg-jaali-subtle border-b border-sandline overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Left 7 Columns: Royal Storytelling & Dual CTAs -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-brass/40 text-[11px] font-semibold text-espresso shadow-2xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                        <span>HAND-WELTED IN AGRA & KANPUR • EST. 1984</span>
+                    </div>
+
+                    <h1 class="font-serif font-bold text-3xl sm:text-5xl lg:text-[54px] text-espresso leading-[1.08] tracking-tight">
+                        Handcrafted Indian Royal Footwear, <span class="italic text-brass font-semibold">Built for Generations.</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-espresso/80 max-w-xl leading-relaxed">
+                        Forged by third-generation master <em class="font-serif text-lg text-espresso">karigars</em> using drum-dyed, vegetable-tanned full-grain calf & buff leather. From regal wedding juttis to hand-burnished boardroom Oxfords.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#sec-wedding" class="px-6 py-3 rounded-full bg-espresso hover:bg-espressoDeep text-ivory border border-brass/60 text-xs sm:text-sm font-semibold tracking-wide shadow-sm transition-all flex items-center gap-2">
+                            <span>Explore Festive Collection</span>
+                            <i class="fa-solid fa-arrow-right text-brassLight text-xs"></i>
+                        </a>
+                        <button onclick="openCustomFitModal()" class="px-6 py-3 rounded-full bg-white hover:bg-ivoryDark text-espresso border border-espresso/30 text-xs sm:text-sm font-semibold tracking-wide transition-all">
+                            Book Custom Fit
+                        </button>
+                    </div>
+
+                    <!-- Compact Heritage Stats Strip -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-md border-t border-sandline">
+                        <div>
+                            <span class="font-serif font-bold text-xl sm:text-2xl text-espresso block">Since 1984</span>
+                            <span class="text-[11px] text-espresso/65">Agra & Kanpur Guild</span>
+                        </div>
+                        <div>
+                            <span class="font-serif font-bold text-xl sm:text-2xl text-espresso block">Hand-Welted</span>
+                            <span class="text-[11px] text-espresso/65">Resoleable Outsoles</span>
+                        </div>
+                        <div>
+                            <span class="font-serif font-bold text-xl sm:text-2xl text-espresso block">100% Full-Grain</span>
+                            <span class="text-[11px] text-espresso/65">Vegetable-Tanned Hide</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Columns: Traditional Jharokha-Arched Showcase Frame -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[340px] sm:max-w-[380px]">
+                        <!-- Outer Brass Filigree Double Frame -->
+                        <div class="jharokha-arch p-2.5 bg-gradient-to-b from-brass/35 via-brass/15 to-espresso/15 border border-brass/60 shadow-lg">
+                            <div class="jharokha-arch overflow-hidden bg-espresso aspect-[4/4.6] relative group">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85" 
+                                    alt="Handcrafted Burnished Tan Leather Oxford Shoes" 
+                                    onerror="this.src='https://placehold.co/600x700/2C1810/C8963E?text=HERITAGE+ROYAL+LEATHER'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-espressoDeep/80 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 text-ivory">
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-brassLight block">Signature Patina</span>
+                                    <p class="font-serif text-lg font-semibold leading-snug">Agra Hand-Burnished Wholecut & Darbar Classics</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Brass Medallion Badge -->
+                        <div class="absolute -bottom-3 -left-3 sm:-left-5 bg-espresso text-ivory border border-brass px-3.5 py-2.5 rounded-xl shadow-md">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-brassLight animate-pulse"></span>
+                                <div>
+                                    <span class="text-[9px] uppercase tracking-widest text-brassLight block">Limited Release</span>
+                                    <span class="font-serif font-bold text-sm">The Darbar Wedding Edit ’26</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CRAFT & HERITAGE 4-PILLAR TRUST STRIP -->
+    <section class="bg-white border-b border-sandline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="flex items-center gap-3 p-2">
+                    <div class="w-9 h-9 rounded-lg bg-ivory border border-brass/40 flex items-center justify-center text-brass shrink-0">
+                        <i class="fa-solid fa-award text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold text-espresso">Vegetable-Tanned Full Grain</h3>
+                        <p class="text-[11px] text-espresso/65">100% Pure Buff & Calf Hide</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 p-2">
+                    <div class="w-9 h-9 rounded-lg bg-ivory border border-brass/40 flex items-center justify-center text-brass shrink-0">
+                        <i class="fa-solid fa-feather-pointed text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold text-espresso">Cushioned Memory Footbed</h3>
+                        <p class="text-[11px] text-espresso/65">All-Day Baraat & Office Comfort</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 p-2">
+                    <div class="w-9 h-9 rounded-lg bg-ivory border border-brass/40 flex items-center justify-center text-brass shrink-0">
+                        <i class="fa-solid fa-compass-drafting text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold text-espresso">Hand-Stitched Blake Welt</h3>
+                        <p class="text-[11px] text-espresso/65">Crafted in Agra & Kanpur</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 p-2">
+                    <div class="w-9 h-9 rounded-lg bg-ivory border border-brass/40 flex items-center justify-center text-brass shrink-0">
+                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold text-espresso">1-Year Craft Warranty</h3>
+                        <p class="text-[11px] text-espresso/65">Easy 14-Day UK Size Exchange</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CURATED PRODUCT SHOWCASE (3 SECTIONS x 4 COMPACT CARDS = 12 PRODUCTS) -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12 sm:space-y-16">
+
+        <!-- =================================================================
+             SECTION 1: THE ROYAL WEDDING & FESTIVE EDIT
+             ================================================================= -->
+        <section id="sec-wedding">
+            <div class="flex items-end justify-between gap-4 pb-3 mb-5 border-b border-sandline">
+                <div>
+                    <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-terracotta mb-1">
+                        <span>✦ Darbar Collection</span>
+                        <span>•</span>
+                        <span>Sherwani & Bandhgala Pairings</span>
+                    </div>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">
+                        The Royal Wedding & Festive Edit
+                    </h2>
+                </div>
+
+                <!-- Mobile Side-Scroll Arrows -->
+                <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                    <button onclick="scrollSection('grid-wedding', -1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full bg-white border border-sandline hover:border-brass flex items-center justify-center text-espresso text-xs shadow-2xs">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="scrollSection('grid-wedding', 1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full bg-white border border-sandline hover:border-brass flex items-center justify-center text-espresso text-xs shadow-2xs">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Compact Cards Container: Mobile Side-Scroll (168px/195px cards) -> Desktop 4-Col Grid -->
+            <div id="grid-wedding" class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:pb-0">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- Mughal Brass Filigree Divider -->
+        <div class="flex items-center justify-center gap-3 opacity-70" aria-hidden="true">
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-brass/50 to-brass"></div>
+            <span class="text-brass text-xs">❖ ✦ ❖</span>
+            <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-brass/50 to-brass"></div>
+        </div>
+
+        <!-- =================================================================
+             SECTION 2: BOARDROOM & CLASSIC FORMALS
+             ================================================================= -->
+        <section id="sec-formals">
+            <div class="flex items-end justify-between gap-4 pb-3 mb-5 border-b border-sandline">
+                <div>
+                    <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-brass mb-1">
+                        <span>✦ Agra & Kanpur Guild</span>
+                        <span>•</span>
+                        <span>Hand-Burnished Patina</span>
+                    </div>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">
+                        Boardroom & Classic Formals
+                    </h2>
+                </div>
+
+                <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                    <button onclick="scrollSection('grid-formals', -1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full bg-white border border-sandline hover:border-brass flex items-center justify-center text-espresso text-xs shadow-2xs">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="scrollSection('grid-formals', 1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full bg-white border border-sandline hover:border-brass flex items-center justify-center text-espresso text-xs shadow-2xs">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="grid-formals" class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:pb-0">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- Mughal Brass Filigree Divider -->
+        <div class="flex items-center justify-center gap-3 opacity-70" aria-hidden="true">
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-brass/50 to-brass"></div>
+            <span class="text-brass text-xs">❖ ✦ ❖</span>
+            <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-brass/50 to-brass"></div>
+        </div>
+
+        <!-- =================================================================
+             SECTION 3: EVERYDAY HERITAGE LOAFERS & KOLHAPURIS
+             ================================================================= -->
+        <section id="sec-loafers">
+            <div class="flex items-end justify-between gap-4 pb-3 mb-5 border-b border-sandline">
+                <div>
+                    <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-brass mb-1">
+                        <span>✦ Kolhapur & Deccan Craft</span>
+                        <span>•</span>
+                        <span>Supple Breathable Comfort</span>
+                    </div>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">
+                        Everyday Heritage Loafers & Kolhapuris
+                    </h2>
+                </div>
+
+                <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                    <button onclick="scrollSection('grid-loafers', -1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full bg-white border border-sandline hover:border-brass flex items-center justify-center text-espresso text-xs shadow-2xs">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="scrollSection('grid-loafers', 1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full bg-white border border-sandline hover:border-brass flex items-center justify-center text-espresso text-xs shadow-2xs">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="grid-loafers" class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:pb-0">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- INDIAN ARTISANAL KARIGARI STORYTELLING BANNER -->
+        <section id="craft-story" class="rounded-2xl bg-espresso text-ivory border border-brass/50 overflow-hidden shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-12 items-center">
+                <div class="md:col-span-7 p-6 sm:p-10 space-y-4">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-brassLight font-semibold block">
+                        ✦ The Karigar Promise
+                    </span>
+                    <h3 class="font-serif font-bold text-2xl sm:text-4xl leading-tight">
+                        42 Hand-Crafted Stages. Zero Synthetic Shortcuts.
+                    </h3>
+                    <p class="text-xs sm:text-sm text-ivory/80 leading-relaxed">
+                        Every pair at Heritage Leather Shoes passes through the skilled hands of master lasting artisans in Agra, vegetable-tanning tanneries in Kanpur, and traditional leather braiders in Kolhapur. The leather moulds to your foot arch over time, developing a rich, personal patina.
+                    </p>
+                    <div class="pt-1 flex flex-wrap gap-4 text-xs text-brassLight font-medium">
+                        <span>✓ Natural Beeswax Finish</span>
+                        <span>✓ Breathable Goat-Skin Lining</span>
+                        <span>✓ Complimentary Cedar Shoe Horn</span>
+                    </div>
+                </div>
+                <div class="md:col-span-5 h-56 md:h-full relative">
+                    <img 
+                        src="https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80" 
+                        alt="Artisanal Brown Leather Dress Footwear" 
+                        onerror="this.src='https://placehold.co/600x450/1E100A/C8963E?text=AGRA+KARIGARI'"
+                        class="w-full h-full object-cover opacity-90"
+                    >
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. INDIAN ARTISANAL FOOTER -->
+    <footer class="bg-espressoDeep text-ivory border-t border-brass/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-espresso border border-brass flex items-center justify-center font-serif font-bold text-brassLight text-sm">H</span>
+                    <span class="font-serif font-bold text-xl tracking-wide">HERITAGE LEATHER</span>
+                </div>
+                <p class="text-xs text-ivory/70 leading-relaxed">
+                    Preserving India’s finest shoemaking heritage since 1984. Hand-welted formal shoes, regal wedding juttis, and artisanal Kolhapuris delivered across India.
+                </p>
+                <p class="text-[11px] text-brassLight font-medium">
+                    Use Code <span class="bg-espresso px-2 py-0.5 rounded border border-brass/50 font-bold">ROYAL10</span> for 10% Off First Order
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-serif font-bold text-lg text-brassLight mb-3">Collections</h4>
+                <ul class="space-y-2 text-xs text-ivory/75">
+                    <li><a href="#sec-wedding" class="hover:text-brassLight transition-colors">Royal Wedding & Festive Edit</a></li>
+                    <li><a href="#sec-formals" class="hover:text-brassLight transition-colors">Boardroom Oxfords & Brogues</a></li>
+                    <li><a href="#sec-loafers" class="hover:text-brassLight transition-colors">Heritage Loafers & Kolhapuris</a></li>
+                    <li><button onclick="openCustomFitModal()" class="hover:text-brassLight transition-colors">Bespoke Custom Fit Service</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif font-bold text-lg text-brassLight mb-3">Flagship Ateliers</h4>
+                <ul class="space-y-2 text-xs text-ivory/75">
+                    <li><strong class="text-ivory">Agra:</strong> Sadar Bazaar Heritage Guild</li>
+                    <li><strong class="text-ivory">Jaipur:</strong> Johari Bazaar Royal Salon</li>
+                    <li><strong class="text-ivory">Mumbai:</strong> Kala Ghoda Fort Atelier</li>
+                    <li><strong class="text-ivory">Ahmedabad:</strong> CG Road Navrangpura</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif font-bold text-lg text-brassLight mb-3">Client Care</h4>
+                <ul class="space-y-2 text-xs text-ivory/75">
+                    <li><button onclick="openSizeGuideModal()" class="hover:text-brassLight transition-colors underline">Indian / UK Size Chart</button></li>
+                    <li>14-Day Doorstep Size Exchange</li>
+                    <li>Free Express Shipping above ₹3,999</li>
+                    <li>Concierge: +91 98250 19840</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-ivory/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-[11px] text-ivory/55 gap-2">
+                <span>© 2026 Heritage Leather Shoes India Pvt. Ltd. Handcrafted with Pride in India.</span>
+                <span>UPI • RuPay • Visa • Mastercard • Cash on Delivery</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         QUICK-VIEW PRODUCT MODAL (With UK Size Pills & Leather Care Note)
+         ===================================================================== -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espressoDeep/75 backdrop-blur-xs">
+        <div class="bg-ivory border border-brass/60 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuickView()" aria-label="Close modal" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-espresso text-ivory hover:bg-brass flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+            <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CUSTOM FIT / UK SIZE GUIDE MODAL
+         ===================================================================== -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espressoDeep/75 backdrop-blur-xs">
+        <div class="bg-ivory border border-brass/60 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="closeInfoModal()" aria-label="Close modal" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-espresso text-ivory hover:bg-brass flex items-center justify-center text-xs">
+                ✕
+            </button>
+            <div id="infoModalBody"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER ROYAL SHOPPING BAG DRAWER (With Promo Code ROYAL10 & WhatsApp)
+         ===================================================================== -->
+    <div id="cartBackdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-espressoDeep/60 backdrop-blur-xs"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory border-l border-brass/50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-4 sm:p-5 bg-espresso text-ivory flex items-center justify-between border-b border-brass/40">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-crown text-brassLight text-sm"></i>
+                <h3 class="font-serif font-bold text-xl tracking-wide">Your Royal Bag</h3>
+            </div>
+            <button onclick="toggleCart(false)" aria-label="Close Bag" class="w-8 h-8 rounded-full border border-ivory/25 hover:bg-brass flex items-center justify-center text-xs">
+                ✕
+            </button>
+        </div>
+
+        <!-- Free Care Kit & Express Delivery Progress Bar (₹3,999 Threshold) -->
+        <div class="px-4 py-3 bg-white border-b border-sandline">
+            <div class="flex justify-between text-[11px] font-semibold text-espresso mb-1">
+                <span id="shippingBarLabel">Add ₹3,999 for Free Express Delivery & Care Kit</span>
+                <span id="shippingBarPercent" class="text-brass">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-ivoryDark rounded-full overflow-hidden">
+                <div id="shippingBarFill" class="h-full bg-brass transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Cart Summary, Promo Code & WhatsApp Checkout -->
+        <div id="cartFooter" class="p-4 sm:p-5 bg-white border-t border-sandline space-y-3.5">
+            <!-- Promo Code Input (ROYAL10) -->
+            <div>
+                <form onsubmit="applyPromoCode(event)" class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="promoCodeInput" 
+                        placeholder="Promo code (Try ROYAL10)" 
+                        class="flex-1 bg-ivory border border-sandline focus:border-brass rounded-lg px-3 py-2 text-xs uppercase font-medium focus:outline-none"
+                    >
+                    <button type="submit" class="px-4 py-2 bg-espresso text-ivory hover:bg-brass rounded-lg text-xs font-semibold transition-colors">
+                        Apply
+                    </button>
+                </form>
+                <p id="promoStatusMsg" class="text-[11px] mt-1 hidden"></p>
+            </div>
+
+            <!-- Totals Breakdown -->
+            <div class="space-y-1 text-xs border-t border-sandline pt-2.5">
+                <div class="flex justify-between text-espresso/75">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotalText" class="font-semibold text-espresso">₹0</span>
+                </div>
+                <div id="discountRow" class="hidden justify-between text-terracotta font-medium">
+                    <span>Royal Privilege Discount (10%)</span>
+                    <span id="cartDiscountText">-₹0</span>
+                </div>
+                <div class="flex justify-between text-espresso/75">
+                    <span>Pan-India Express Delivery</span>
+                    <span id="cartShippingText" class="font-semibold text-espresso">₹149</span>
+                </div>
+                <div class="flex justify-between font-serif font-bold text-xl text-espresso pt-2 border-t border-sandline">
+                    <span>Total Payable</span>
+                    <span id="cartGrandTotalText">₹0</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2 pt-1">
+                <button onclick="orderViaWhatsApp()" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-espressoDeep font-bold text-xs tracking-wide flex items-center justify-center gap-2 shadow-xs transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Order via WhatsApp Concierge</span>
+                </button>
+                <button onclick="completeExpressOrder()" class="w-full py-3 rounded-xl bg-espresso hover:bg-espressoDeep text-ivory border border-brass/50 font-semibold text-xs tracking-wide transition-colors">
+                    Proceed to UPI / COD Checkout
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SUBTLE ROYAL TOAST NOTIFICATION -->
+    <div id="royalToast" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2.5 bg-espresso text-ivory border border-brass px-4 py-3 rounded-xl shadow-lg text-xs font-medium">
+        <i class="fa-solid fa-circle-check text-brassLight"></i>
+        <span id="royalToastMsg">Added to your Royal Bag</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT STOREFRONT ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. CURATED 12-PRODUCT INDIAN ARTISANAL CATALOG (3 Sections x 4 Products)
+        const products = [
+            // SECTION 1: THE ROYAL WEDDING & FESTIVE EDIT
+            {
+                id: 1,
+                category: 'wedding',
+                badge: 'Wedding Edit',
+                badgeStyle: 'bg-terracotta text-white',
+                name: 'Zari-Trimmed Nawabi Mojari',
+                finish: 'Antique Gold & Maroon Velvet-Leather',
+                price: 3899,
+                mrp: 4999,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                careNote: 'Hand-embroidered zari threadwork on supple goat-leather lining. Store in the included muslin dust bag away from moisture.',
+                image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 2,
+                category: 'wedding',
+                badge: 'Bestseller',
+                badgeStyle: 'bg-brass text-white',
+                name: 'Patina Tan Jodhpur Boot',
+                finish: 'Hand-Burnished Full-Grain Calf',
+                price: 5499,
+                mrp: 6999,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                careNote: 'Inspired by Rajputana equestrian heritage with brass buckle ankle strap. Condition monthly with neutral beeswax cream.',
+                image: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 3,
+                category: 'wedding',
+                badge: 'Darbar Special',
+                badgeStyle: 'bg-terracotta text-white',
+                name: 'Embroidered Velvet-Leather Jutti',
+                finish: 'Deep Espresso & Brass Thread',
+                price: 3499,
+                mrp: 4499,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                careNote: 'Double-cushioned memory footbed crafted for 12-hour wedding festivities. Gently brush velvet with a soft dry bristle brush.',
+                image: 'https://images.unsplash.com/photo-1595341888016-a392ef81b7de?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 4,
+                category: 'wedding',
+                badge: 'Festive Icon',
+                badgeStyle: 'bg-brass text-white',
+                name: 'Antique Gold Tassel Loafer',
+                finish: 'Cognac Crust Leather',
+                price: 4299,
+                mrp: 5499,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                careNote: 'Hand-braided leather tassels with Blake-stitched leather sole. Ideal with raw silk kurtas or tailored Bandhgalas.',
+                image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=700&q=80'
+            },
+
+            // SECTION 2: BOARDROOM & CLASSIC FORMALS
+            {
+                id: 5,
+                category: 'formals',
+                badge: 'Agra Signature',
+                badgeStyle: 'bg-espresso text-brassLight',
+                name: 'Agra Hand-Burnished Oxford',
+                finish: 'Chestnut Full-Grain Calfskin',
+                price: 4699,
+                mrp: 5999,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                careNote: 'Closed-lacing classic Oxford hand-painted by Agra patina artists. Use cedar shoe trees after wear to preserve toe crease.',
+                image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 6,
+                category: 'formals',
+                badge: 'Wholecut',
+                badgeStyle: 'bg-espresso text-brassLight',
+                name: 'Kanpur Wholecut Tan Derby',
+                finish: 'Vegetable-Tanned Saddle Tan',
+                price: 4999,
+                mrp: 6499,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                careNote: 'Cut from a single flawless hide of Kanpur vegetable-tanned leather for an uninterrupted, sculptural silhouette.',
+                image: 'https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 7,
+                category: 'formals',
+                badge: 'Hand-Brogue',
+                badgeStyle: 'bg-brass text-white',
+                name: 'Espresso Cap-Toe Brogue',
+                finish: 'Dark Sandalwood Buff Leather',
+                price: 4499,
+                mrp: 5799,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                careNote: 'Traditional medallion toe perforations with anti-skid rubber-injected leather outsole built for Indian monsoons.',
+                image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 8,
+                category: 'formals',
+                badge: 'Executive',
+                badgeStyle: 'bg-espresso text-brassLight',
+                name: 'Heritage Double Monk Strap',
+                finish: 'Mahogany Hide & Brushed Brass',
+                price: 4899,
+                mrp: 6299,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                careNote: 'Solid antiqued brass buckles paired with supple drum-dyed mahogany leather. Polish with dark brown carnauba wax.',
+                image: 'https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=700&q=80'
+            },
+
+            // SECTION 3: EVERYDAY HERITAGE LOAFERS & KOLHAPURIS
+            {
+                id: 9,
+                category: 'loafers',
+                badge: 'GI Craft',
+                badgeStyle: 'bg-terracotta text-white',
+                name: 'Hand-Braided Kolhapuri Chappal',
+                finish: 'Natural Sun-Tanned Buff Hide',
+                price: 2499,
+                mrp: 3299,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                careNote: 'Authentic hand-plaited Kolhapuri craft upgraded with a concealed 6mm cushioned arch insole. Rub lightly with sesame oil.',
+                image: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 10,
+                category: 'loafers',
+                badge: 'Everyday Classic',
+                badgeStyle: 'bg-brass text-white',
+                name: 'Cognac Heritage Penny Loafer',
+                finish: 'Milled Drum-Dyed Calfskin',
+                price: 3799,
+                mrp: 4799,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                careNote: 'Unlined soft collar for sockless breathability in warm Indian weather. Hand-sewn moccasin apron toe.',
+                image: 'https://images.unsplash.com/photo-1582897085656-c636d006a246?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 11,
+                category: 'loafers',
+                badge: 'Featherlight',
+                badgeStyle: 'bg-espresso text-brassLight',
+                name: 'Suede & Leather Driving Moccasin',
+                finish: 'Sandstone Suede & Tan Trim',
+                price: 3599,
+                mrp: 4599,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                careNote: 'Flexible pebbled rubber pods on the heel and sole for effortless pedal control and weekend travel comfort.',
+                image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 12,
+                category: 'loafers',
+                badge: 'Artisan Sandal',
+                badgeStyle: 'bg-brass text-white',
+                name: 'Heritage Peshawari Sandal',
+                finish: 'Oiled Espresso Saddle Leather',
+                price: 3199,
+                mrp: 4199,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                careNote: 'Cross-strapped heritage sandal with brass buckle closure and high-grip crepe outsole. Pairs effortlessly with linen trousers.',
+                image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        // 2. STATE MANAGEMENT
+        let cart = [];
+        let discountApplied = false;
+
+        function formatINR(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        // 3. COMPACT PRODUCT CARD TEMPLATE ("product box size thoda chota rakho")
+        function renderCompactCard(product) {
+            return `
+            <article 
+                onclick="openQuickView(${product.id})"
+                class="w-[168px] sm:w-[195px] lg:w-auto shrink-0 snap-start bg-white border border-sandline hover:border-brass rounded-xl overflow-hidden flex flex-col justify-between group cursor-pointer shadow-2xs hover:shadow-md transition-all duration-200"
+            >
+                <div>
+                    <!-- Compact Image Container -->
+                    <div class="relative aspect-[4/3] bg-ivoryDark overflow-hidden border-b border-sandline/70">
+                        <img 
+                            src="${product.image}" 
+                            alt="${product.name}" 
+                            loading="lazy"
+                            onerror="this.src='https://placehold.co/400x300/F2EBE0/2C1810?text=${encodeURIComponent(product.name)}'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-2 left-2 ${product.badgeStyle} text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-2xs">
+                            ${product.badge}
+                        </span>
+                    </div>
+
+                    <!-- Tight, Refined Card Details (p-3) -->
+                    <div class="p-3 pb-2">
+                        <span class="text-[10px] text-brass font-medium block truncate">
+                            ${product.finish}
+                        </span>
+                        <h3 class="font-serif font-bold text-[14px] sm:text-[15px] text-espresso leading-snug mt-0.5 line-clamp-1 group-hover:text-brass transition-colors">
+                            ${product.name}
+                        </h3>
+                    </div>
+                </div>
+
+                <!-- Clean INR Price + Compact + Add Trigger -->
+                <div class="px-3 pb-3 pt-1.5 flex items-center justify-between gap-1.5 border-t border-sandline/40">
+                    <div class="leading-none">
+                        <span class="font-bold text-xs sm:text-[13px] text-espresso block">${formatINR(product.price)}</span>
+                        <span class="text-[10px] text-espresso/45 line-through">${formatINR(product.mrp)}</span>
+                    </div>
+
+                    <button 
+                        onclick="event.stopPropagation(); quickAddDefault(${product.id})"
+                        class="px-2.5 py-1.5 rounded-lg bg-ivory hover:bg-espresso text-espresso hover:text-ivory border border-sandline hover:border-espresso text-[11px] font-semibold transition-colors shrink-0"
+                        aria-label="Quick add ${product.name}"
+                    >
+                        + Add
+                    </button>
+                </div>
+            </article>
+            `;
+        }
+
+        // Render all 3 sections
+        function renderStoreSections() {
+            const categories = ['wedding', 'formals', 'loafers'];
+            categories.forEach(cat => {
+                const container = document.getElementById(`grid-${cat}`);
+                const items = products.filter(p => p.category === cat);
+                container.innerHTML = items.map(item => renderCompactCard(item)).join('');
+            });
+        }
+
+        // Mobile Horizontal Scroll Arrow Buttons
+        function scrollSection(containerId, dir) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const step = container.clientWidth * 0.78;
+            container.scrollBy({ left: dir * step, behavior: 'smooth' });
+        }
+
+        // 4. LIVE SEARCH ACROSS ALL 12 PRODUCTS
+        function handleLiveSearch(query) {
+            const q = query.trim().toLowerCase();
+            const searchSec = document.getElementById('searchResultsSection');
+            const searchGrid = document.getElementById('searchResultsGrid');
+            const searchTitle = document.getElementById('searchResultsTitle');
+
+            // Sync desktop & mobile search inputs
+            const dInput = document.getElementById('desktopSearchInput');
+            const mInput = document.getElementById('mobileSearchInput');
+            if (dInput && dInput.value !== query) dInput.value = query;
+            if (mInput && mInput.value !== query) mInput.value = query;
+
+            if (!q) {
+                searchSec.classList.add('hidden');
+                return;
+            }
+
+            const matches = products.filter(p => 
+                p.name.toLowerCase().includes(q) || 
+                p.finish.toLowerCase().includes(q) || 
+                p.badge.toLowerCase().includes(q)
+            );
+
+            searchSec.classList.remove('hidden');
+            searchTitle.textContent = `Search Results for "${query}" (${matches.length})`;
+
+            if (matches.length === 0) {
+                searchGrid.innerHTML = `
+                    <div class="col-span-full py-6 text-center text-xs text-espresso/65">
+                        No handcrafted footwear matched "${query}". Try searching "Oxford", "Jutti", "Tan", or "Kolhapuri".
+                    </div>
+                `;
+            } else {
+                searchGrid.innerHTML = matches.map(item => `
+                    <article onclick="openQuickView(${item.id})" class="bg-white border border-sandline hover:border-brass rounded-xl overflow-hidden flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="aspect-[4/3] bg-ivoryDark overflow-hidden">
+                                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3 pb-2">
+                                <span class="text-[10px] text-brass font-medium block truncate">${item.finish}</span>
+                                <h3 class="font-serif font-bold text-sm text-espresso truncate">${item.name}</h3>
+                            </div>
+                        </div>
+                        <div class="px-3 pb-3 pt-1 flex items-center justify-between">
+                            <span class="font-bold text-xs text-espresso">${formatINR(item.price)}</span>
+                            <button onclick="event.stopPropagation(); quickAddDefault(${item.id})" class="px-2.5 py-1 rounded-lg bg-espresso text-ivory text-[11px] font-semibold">+ Add</button>
+                        </div>
+                    </article>
+                `).join('');
+            }
+        }
+
+        function clearSearch() {
+            handleLiveSearch('');
+        }
+
+        // 5. QUICK-VIEW MODAL WITH INDIAN/UK SIZE PILLS & LEATHER CARE NOTE
+        let modalSelectedSize = 'UK 8';
+
+        function openQuickView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            modalSelectedSize = product.sizes.includes('UK 8') ? 'UK 8' : product.sizes[0];
+            const modal = document.getElementById('quickViewModal');
+            const content = document.getElementById('quickViewContent');
+
+            function drawModal() {
+                content.innerHTML = `
+                    <div class="bg-ivoryDark relative flex flex-col justify-between">
+                        <div class="aspect-[4/3] md:aspect-auto md:h-full overflow-hidden">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}" 
+                                onerror="this.src='https://placehold.co/500x500/F2EBE0/2C1810?text=${encodeURIComponent(product.name)}'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <span class="absolute top-3 left-3 ${product.badgeStyle} text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                            ${product.badge}
+                        </span>
+                    </div>
+
+                    <div class="p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-[11px] font-semibold text-brass uppercase tracking-wider">${product.finish}</span>
+                            <h2 class="font-serif font-bold text-2xl text-espresso mt-0.5 leading-snug">${product.name}</h2>
+
+                            <div class="flex items-baseline gap-2.5 mt-2 pb-3 border-b border-sandline">
+                                <span class="font-bold text-xl text-espresso">${formatINR(product.price)}</span>
+                                <span class="text-xs text-espresso/45 line-through">${formatINR(product.mrp)}</span>
+                                <span class="text-[11px] text-terracotta font-semibold ml-auto">Incl. GST</span>
+                            </div>
+
+                            <!-- Indian / UK Size Selector Pills -->
+                            <div class="mt-3.5">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-bold text-espresso">Select Indian / UK Size</span>
+                                    <button onclick="openSizeGuideModal()" class="text-[11px] text-brass underline">Size Guide</button>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    ${product.sizes.map(sz => `
+                                        <button 
+                                            onclick="selectModalSize('${sz}')"
+                                            class="py-2 rounded-lg text-xs font-semibold border transition-all ${
+                                                modalSelectedSize === sz 
+                                                ? 'bg-espresso text-ivory border-espresso shadow-2xs' 
+                                                : 'bg-white text-espresso border-sandline hover:border-brass'
+                                            }"
+                                        >
+                                            ${sz}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Karigar Leather Care Note -->
+                            <div class="mt-4 p-3 rounded-xl bg-white border border-sandline/80">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-brass flex items-center gap-1.5 mb-1">
+                                    <i class="fa-solid fa-sparkles"></i> Karigar Craft & Leather Care Note
+                                </span>
+                                <p class="text-[11px] text-espresso/75 leading-relaxed">
+                                    ${product.careNote}
+                                </p>
+                            </div>
+                        </div>
+
+                        <button 
+                            onclick="addToRoyalBag(${product.id}, modalSelectedSize); closeQuickView();"
+                            class="w-full py-3 rounded-xl bg-espresso hover:bg-espressoDeep text-ivory border border-brass/60 font-semibold text-xs tracking-wide shadow-sm transition-colors flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-bag-shopping text-brassLight"></i>
+                            <span>Add to Royal Bag — ${formatINR(product.price)}</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            window.selectModalSize = function(sz) {
+                modalSelectedSize = sz;
+                drawModal();
+            };
+
+            drawModal();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Custom Fit & UK Size Chart Modals
+        function openCustomFitModal() {
+            const modal = document.getElementById('infoModal');
+            const body = document.getElementById('infoModalBody');
+            body.innerHTML = `
+                <span class="text-[10px] font-bold uppercase tracking-widest text-brass">Bespoke Atelier Service</span>
+                <h3 class="font-serif font-bold text-2xl text-espresso mt-1">Book a Custom Fit Consultation</h3>
+                <p class="text-xs text-espresso/75 mt-2 leading-relaxed">
+                    Have wide feet or need custom wedding monogramming inside the sole? Share your city & preferred style with our Agra master last-maker.
+                </p>
+                <form onsubmit="submitCustomFit(event)" class="mt-4 space-y-3">
+                    <input type="text" required placeholder="Your Full Name" class="w-full bg-white border border-sandline rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brass">
+                    <input type="tel" required placeholder="WhatsApp / Mobile Number (+91)" class="w-full bg-white border border-sandline rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brass">
+                    <select class="w-full bg-white border border-sandline rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brass">
+                        <option>Wedding Jutti / Mojari Bespoke</option>
+                        <option>Hand-Burnished Formal Oxford</option>
+                        <option>Wide-Fit Custom Lasting</option>
+                    </select>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-espresso text-ivory font-semibold text-xs">
+                        Request Callback from Master Karigar
+                    </button>
+                </form>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function submitCustomFit(e) {
+            e.preventDefault();
+            closeInfoModal();
+            showRoyalToast('Bespoke fit request received! Our Agra guild will call you shortly.');
+        }
+
+        function openSizeGuideModal() {
+            const modal = document.getElementById('infoModal');
+            const body = document.getElementById('infoModalBody');
+            body.innerHTML = `
+                <span class="text-[10px] font-bold uppercase tracking-widest text-brass">Standard Indian Last</span>
+                <h3 class="font-serif font-bold text-2xl text-espresso mt-1">Indian / UK Footwear Size Chart</h3>
+                <p class="text-xs text-espresso/75 mt-1 mb-3">Our lasts follow standard Indian/UK sizing with a comfortable forefoot allowance.</p>
+                <div class="overflow-hidden border border-sandline rounded-xl text-xs">
+                    <table class="w-full text-left">
+                        <thead class="bg-espresso text-ivory">
+                            <tr><th class="p-2">UK / IND</th><th class="p-2">EURO</th><th class="p-2">Foot Length (cm)</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-sandline bg-white">
+                            <tr><td class="p-2 font-bold">UK 6</td><td class="p-2">40</td><td class="p-2">25.1 cm</td></tr>
+                            <tr><td class="p-2 font-bold">UK 7</td><td class="p-2">41</td><td class="p-2">25.7 cm</td></tr>
+                            <tr><td class="p-2 font-bold">UK 8</td><td class="p-2">42</td><td class="p-2">26.4 cm</td></tr>
+                            <tr><td class="p-2 font-bold">UK 9</td><td class="p-2">43</td><td class="p-2">27.0 cm</td></tr>
+                            <tr><td class="p-2 font-bold">UK 10</td><td class="p-2">44</td><td class="p-2">27.7 cm</td></tr>
+                            <tr><td class="p-2 font-bold">UK 11</td><td class="p-2">45</td><td class="p-2">28.3 cm</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 6. ROYAL SHOPPING BAG & PROMO CODE LOGIC
+        function quickAddDefault(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const defaultSize = product.sizes.includes('UK 8') ? 'UK 8' : product.sizes[0];
+            addToRoyalBag(productId, defaultSize);
+        }
+
+        function addToRoyalBag(productId, size) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIndex = cart.findIndex(item => item.id === productId && item.size === size);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            renderCart();
+            showRoyalToast(`${product.name} (${size}) added to Royal Bag`);
+        }
+
+        function changeCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            renderCart();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function applyPromoCode(e) {
+            e.preventDefault();
+            const input = document.getElementById('promoCodeInput');
+            const status = document.getElementById('promoStatusMsg');
+            const code = input.value.trim().toUpperCase();
+
+            status.classList.remove('hidden', 'text-terracotta', 'text-green-700');
+            if (code === 'ROYAL10') {
+                discountApplied = true;
+                status.textContent = '✓ ROYAL10 applied! 10% Royal Privilege discount unlocked.';
+                status.classList.add('text-green-700');
+                renderCart();
+            } else {
+                discountApplied = false;
+                status.textContent = 'Invalid code. Try ROYAL10 for 10% off.';
+                status.classList.add('text-terracotta');
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            const badge = document.getElementById('cartBadgeCount');
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+            const barLabel = document.getElementById('shippingBarLabel');
+            const barPercent = document.getElementById('shippingBarPercent');
+            const barFill = document.getElementById('shippingBarFill');
+
+            const subtotalEl = document.getElementById('cartSubtotalText');
+            const discountRow = document.getElementById('discountRow');
+            const discountEl = document.getElementById('cartDiscountText');
+            const shippingEl = document.getElementById('cartShippingText');
+            const grandTotalEl = document.getElementById('cartGrandTotalText');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const freeThreshold = 3999;
+
+            badge.textContent = totalItems;
+
+            // Update Free Shipping & Care Kit Progress Bar
+            const pct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
+            barFill.style.width = pct + '%';
+            barPercent.textContent = pct + '%';
+
+            if (subtotal >= freeThreshold) {
+                barLabel.textContent = '✦ Unlocked: Free Express Delivery & Cedar Care Kit!';
+            } else {
+                const diff = freeThreshold - subtotal;
+                barLabel.textContent = `Add ${formatINR(diff)} for Free Express Delivery & Care Kit`;
+            }
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-14 px-4">
+                        <div class="w-12 h-12 rounded-full bg-white border border-brass/50 flex items-center justify-center text-brass mb-3">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-xl text-espresso">Your Royal Bag is Empty</h4>
+                        <p class="text-xs text-espresso/65 mt-1 max-w-xs">
+                            Explore handcrafted Agra Oxfords, Darbar wedding juttis, and Kolhapuris.
+                        </p>
+                        <button onclick="toggleCart(false)" class="mt-5 px-5 py-2.5 rounded-full bg-espresso text-ivory text-xs font-semibold">
+                            Browse Collections
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            const discountAmount = discountApplied ? Math.round(subtotal * 0.10) : 0;
+            const discountedSubtotal = subtotal - discountAmount;
+            const shippingCost = subtotal >= freeThreshold ? 0 : 149;
+            const grandTotal = discountedSubtotal + shippingCost;
+
+            subtotalEl.textContent = formatINR(subtotal);
+            if (discountApplied) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                discountEl.textContent = '-' + formatINR(discountAmount);
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+            shippingEl.textContent = shippingCost === 0 ? 'FREE' : formatINR(shippingCost);
+            grandTotalEl.textContent = formatINR(grandTotal);
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="bg-white border border-sandline rounded-xl p-3 flex gap-3 items-center">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover border border-sandline shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h5 class="font-serif font-bold text-sm text-espresso truncate">${item.name}</h5>
+                            <button onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-espresso/40 hover:text-terracotta text-xs">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <span class="text-[11px] text-brass font-medium block">Size: ${item.size}</span>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs font-bold text-espresso">${formatINR(item.price * item.qty)}</span>
+                            <div class="flex items-center border border-sandline rounded-lg overflow-hidden bg-ivory text-xs">
+                                <button onclick="changeCartQty(${idx}, -1)" class="px-2 py-0.5 hover:bg-sandline font-bold">-</button>
+                                <span class="px-2 py-0.5 bg-white font-semibold">${item.qty}</span>
+                                <button onclick="changeCartQty(${idx}, 1)" class="px-2 py-0.5 hover:bg-sandline font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const backdrop = document.getElementById('cartBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // 7. WHATSAPP CONCIERGE & EXPRESS CHECKOUT
+        function orderViaWhatsApp() {
+            if (cart.length === 0) return;
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discountAmount = discountApplied ? Math.round(subtotal * 0.10) : 0;
+            const shippingCost = subtotal >= 3999 ? 0 : 149;
+            const grandTotal = (subtotal - discountAmount) + shippingCost;
+
+            let message = `👑 *HERITAGE LEATHER SHOES — ROYAL ORDER* 👑\n\n`;
+            cart.forEach((item, i) => {
+                message += `${i + 1}. *${item.name}* (${item.size}) × ${item.qty} — ${formatINR(item.price * item.qty)}\n`;
+            });
+            if (discountApplied) {
+                message += `\n*Promo (ROYAL10):* -${formatINR(discountAmount)}`;
+            }
+            message += `\n*Delivery:* ${shippingCost === 0 ? 'FREE Express + Care Kit' : formatINR(shippingCost)}`;
+            message += `\n*Total Payable:* ${formatINR(grandTotal)}\n\nKindly share UPI payment link or confirm Cash on Delivery.`;
+
+            window.open(`https://wa.me/919825019840?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function completeExpressOrder() {
+            if (cart.length === 0) return;
+            cart = [];
+            discountApplied = false;
+            renderCart();
+            toggleCart(false);
+            showRoyalToast('Order confirmed! Dispatching from our Agra Atelier within 24 hours.');
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showRoyalToast(msg) {
+            const toast = document.getElementById('royalToast');
+            const text = document.getElementById('royalToastMsg');
+            text.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // Keyboard Escape Support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeQuickView();
+                closeInfoModal();
+                toggleCart(false);
+            }
+        });
+
+        // Initialize Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStoreSections();
+            renderCart();
+        });
+    </script>
+</body>
+</html>
