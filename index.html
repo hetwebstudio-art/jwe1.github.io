@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swarnika Jewellers | Gold & Silver Jewellery – Ahmedabad</title>
+  <meta name="description"
+    content="Swarnika Jewellers - Trusted for generations. A stunning collection of pure gold and silver jewellery.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!--
+  HOW TO ADD YOUR OWN IMAGES:
+  Create a folder named "images" next to this HTML file, and drop in files with
+  these exact names. Each <img> below already points to images/<name>.jpg and
+  will automatically show your photo instead of the placeholder once the file
+  exists at that path.
+    images/logo.png            -> header + footer logo
+    images/hero-banner.jpg     -> hero banner (right side)
+    images/about-store.jpg     -> about section photo
+    images/gold-necklace.jpg
+    images/gold-bangles.jpg
+    images/gold-earrings.jpg
+    images/silver-necklace.jpg
+    images/silver-anklet.jpg
+    images/silver-ring.jpg
+-->
+  <style>
+    :root {
+      --maroon-950: #2a0710;
+      --maroon-900: #3d0b1a;
+      --maroon-800: #4a0e1f;
+      --maroon-700: #611329;
+      --gold-300: #ecd28f;
+      --gold-400: #d9b45c;
+      --gold-500: #c9a227;
+      --gold-600: #a9821b;
+      --ivory: #fbf6ec;
+      --ivory-2: #f5ecda;
+      --charcoal: #2a211b;
+      --silver-300: #e7e8ea;
+      --silver-500: #b8b9bd;
+      --silver-700: #8a8c91;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ---------- Shimmer text ---------- */
+    .shimmer-text {
+      background: linear-gradient(100deg, var(--gold-300) 20%, #fff 40%, var(--gold-400) 60%, var(--gold-300) 80%);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 250% 50%;
+      }
+    }
+
+    .facet-bg {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(201, 162, 39, 0.18) 0, transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(201, 162, 39, 0.14) 0, transparent 40%);
+    }
+
+    #site-header {
+      transition: box-shadow .35s ease, background-color .35s ease, padding .35s ease;
+    }
+
+    #site-header.scrolled {
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .45);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: var(--gold-400);
+      transition: width .3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active-link::after {
+      width: 100%;
+    }
+
+    .facet-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+    }
+
+    .facet-divider .line {
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Product category toggle ---------- */
+    .cat-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cat-pane {
+      display: none;
+    }
+
+    .cat-pane.active {
+      display: flex;
+    }
+
+    /* ---------- Horizontal scrolling product track (mobile + desktop) ---------- */
+    .product-track {
+      display: flex;
+      gap: 0.625rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: .25rem .25rem 1.25rem .25rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-500) #eee1c2;
+    }
+
+    @media (min-width:640px) {
+      .product-track {
+        gap: 1rem;
+      }
+    }
+
+    .product-track::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .product-track::-webkit-scrollbar-track {
+      background: #eee1c2;
+      border-radius: 10px;
+    }
+
+    .product-track::-webkit-scrollbar-thumb {
+      background: var(--gold-500);
+      border-radius: 10px;
+    }
+
+    .product-card {
+      flex: 0 0 auto;
+      width: calc((100% - 1.25rem) / 3);
+      /* exactly 3 cards visible on mobile, swipe for more */
+      min-width: 108px;
+      scroll-snap-align: start;
+      transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+    }
+
+    @media (min-width: 640px) {
+      .product-card {
+        width: 240px;
+        min-width: 0;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-card {
+        width: 270px;
+      }
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 40px -18px rgba(74, 14, 31, .35);
+    }
+
+    .product-card img.prod-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .details-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s ease, padding .45s ease;
+    }
+
+    .details-panel.open {
+      max-height: 220px;
+    }
+
+    .chevron {
+      transition: transform .35s ease;
+    }
+
+    .chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      color: var(--maroon-950);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -10px rgba(201, 162, 39, .55);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid var(--gold-400);
+      color: var(--gold-300);
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(217, 180, 92, .12);
+    }
+
+    #whatsapp-float,
+    #back-to-top {
+      transition: transform .25s ease, opacity .3s ease;
+    }
+
+    #whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    #back-to-top {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #toast {
+      transform: translateY(140%);
+      transition: transform .45s cubic-bezier(.2, .9, .3, 1.2);
+    }
+
+    #toast.show {
+      transform: translateY(0);
+    }
+
+    .map-frame {
+      filter: grayscale(.15) sepia(.08);
+    }
+
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+
+    #mobile-menu.open {
+      max-height: 400px;
+    }
+
+    ::selection {
+      background: var(--gold-400);
+      color: var(--maroon-950);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .shimmer-text,
+      .marquee-track {
+        animation: none !important;
+      }
+
+      .reveal {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ================= HEADER ================= -->
+  <header id="site-header" class="fixed top-0 left-0 w-full z-50" style="background-color: var(--maroon-900);">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between py-3">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="images/logo.png" alt="Swarnika Jewellers logo"
+          onerror="this.onerror=null;this.src='https://placehold.co/92x92/4a0e1f/d9b45c?font=playfair-display&text=SJ'"
+          class="w-11 h-11 md:w-12 md:h-12 rounded-full object-cover shrink-0"
+          style="border:1.5px solid var(--gold-400);">
+        <div class="leading-tight">
+          <p class="font-display text-xl md:text-2xl font-bold shimmer-text">Swarnika Jewellers</p>
+          <p class="text-[10px] md:text-xs tracking-[0.25em] uppercase" style="color:var(--gold-300);">Trusted for
+            Generations &bull; Est. 1985</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-9" style="color:var(--ivory-2);">
+        <a href="#home" class="nav-link active-link py-1">Home</a>
+        <a href="#products" class="nav-link py-1">Products</a>
+        <a href="#about" class="nav-link py-1">About</a>
+        <a href="#location" class="nav-link py-1">Location</a>
+        <a href="#reviews" class="nav-link py-1">Reviews</a>
+        <a href="#contact" class="nav-link py-1">Contact</a>
+      </nav>
+
+      <a href="#contact" class="hidden lg:inline-block btn-gold font-semibold text-sm px-5 py-2.5 rounded-full">Contact
+        Us</a>
+
+      <button id="menu-btn" class="lg:hidden text-3xl leading-none" style="color:var(--gold-300);"
+        aria-label="Open menu">
+        <svg id="icon-open" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+        <svg id="icon-close" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" class="hidden">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="lg:hidden px-5" style="background-color: var(--maroon-900);">
+      <nav class="flex flex-col gap-1 pb-5 pt-2" style="color:var(--ivory-2);">
+        <a href="#home" class="mobile-link py-2.5 border-b border-white/10">Home</a>
+        <a href="#products" class="mobile-link py-2.5 border-b border-white/10">Products</a>
+        <a href="#about" class="mobile-link py-2.5 border-b border-white/10">About</a>
+        <a href="#location" class="mobile-link py-2.5 border-b border-white/10">Location</a>
+        <a href="#reviews" class="mobile-link py-2.5 border-b border-white/10">Reviews</a>
+        <a href="#contact" class="mobile-link py-2.5">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HERO / BANNER ================= -->
+  <section id="home" class="relative min-h-[92vh] flex items-center facet-bg overflow-hidden pt-24"
+    style="background: radial-gradient(ellipse at top, var(--maroon-800), var(--maroon-950));">
+
+    <svg class="absolute -right-24 -top-24 opacity-30 pointer-events-none" width="520" height="520"
+      viewBox="0 0 520 520">
+      <polygon points="260,10 480,150 480,370 260,510 40,370 40,150" fill="none" stroke="var(--gold-500)"
+        stroke-width="1" />
+      <polygon points="260,80 420,175 420,345 260,440 100,345 100,175" fill="none" stroke="var(--gold-400)"
+        stroke-width="1" />
+      <line x1="260" y1="10" x2="260" y2="510" stroke="var(--gold-500)" stroke-width="0.6" />
+      <line x1="40" y1="150" x2="480" y2="370" stroke="var(--gold-500)" stroke-width="0.6" />
+      <line x1="40" y1="370" x2="480" y2="150" stroke="var(--gold-500)" stroke-width="0.6" />
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 relative z-10 w-full grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="uppercase tracking-[0.3em] text-xs md:text-sm mb-5" style="color:var(--gold-400);">Guaranteed Purity
+          &bull; BIS Hallmark Certified</p>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight shimmer-text mb-6">
+          Make Every<br> Moment Priceless
+        </h1>
+        <p class="text-base md:text-lg mb-8 max-w-md" style="color:var(--ivory-2);">
+          A stunning collection of gold and silver jewellery — where traditional craftsmanship meets modern design.
+          Ahmedabad's trusted name for three generations.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#products" class="btn-gold font-semibold px-7 py-3.5 rounded-full">View Collection</a>
+          <a href="https://wa.me/919999999999" target="_blank" rel="noopener"
+            class="btn-outline-gold font-semibold px-7 py-3.5 rounded-full">Chat on WhatsApp</a>
+        </div>
+
+        <div class="flex gap-8 mt-12">
+          <div>
+            <p class="font-display text-2xl md:text-3xl font-bold" style="color:var(--gold-300);">40+</p>
+            <p class="text-xs md:text-sm" style="color:var(--silver-300);">Years of Legacy</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl md:text-3xl font-bold" style="color:var(--gold-300);">15,000+</p>
+            <p class="text-xs md:text-sm" style="color:var(--silver-300);">Happy Customers</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl md:text-3xl font-bold" style="color:var(--gold-300);">100%</p>
+            <p class="text-xs md:text-sm" style="color:var(--silver-300);">Hallmark Purity</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal flex justify-center">
+        <img src="images/hero-banner.jpg" alt="Featured jewellery"
+          onerror="this.onerror=null;this.src='https://19jewels.in/cdn/shop/files/1F27299B-068D-4D84-82D8-D51802FE8985.jpg?v=1733829166&width=1920'"
+          class="w-full max-w-md aspect-square object-cover rounded-full"
+          style="border:6px solid var(--gold-500); box-shadow:0 30px 60px -20px rgba(0,0,0,.55);">
+      </div>
+    </div>
+
+    <a href="#products"
+      class="hidden md:flex flex-col items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+      style="color:var(--gold-300);">
+      <span class="text-xs tracking-widest uppercase">Scroll Down</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        class="animate-bounce">
+        <path d="M12 4v16m0 0l-6-6m6 6l6-6" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- ================= PRODUCTS ================= -->
+  <section id="products" class="py-20 md:py-28 px-5 md:px-8" style="background:var(--ivory);">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-4 reveal">
+        <p class="uppercase tracking-[0.3em] text-xs md:text-sm mb-3" style="color:var(--gold-600);">Our Collection</p>
+        <h2 class="font-display text-3xl md:text-5xl font-bold mb-4" style="color:var(--maroon-800);">Gold & Silver
+          Jewellery</h2>
+        <p class="max-w-xl mx-auto text-sm md:text-base" style="color:#5a4c40;">Pick a category below to browse, swipe
+          sideways to see more, and tap any piece for full details.</p>
+      </div>
+
+      <div class="facet-divider my-8 reveal">
+        <span class="line"></span>
+        <svg width="14" height="14" viewBox="0 0 14 14">
+          <polygon points="7,0 14,7 7,14 0,7" fill="var(--gold-500)" />
+        </svg>
+        <span class="line"></span>
+      </div>
+
+      <!-- Category toggle -->
+      <div class="flex justify-center gap-3 mb-10 reveal">
+        <button data-cat="gold"
+          class="cat-btn active font-display font-semibold px-8 py-3 rounded-full text-sm md:text-base transition-all">
+          Gold Jewellery
+        </button>
+        <button data-cat="silver"
+          class="cat-btn font-display font-semibold px-8 py-3 rounded-full text-sm md:text-base transition-all">
+          Silver Jewellery
+        </button>
+      </div>
+
+      <!-- GOLD PANE -->
+      <div id="pane-gold" class="cat-pane active product-track reveal">
+        <!-- Gold Card 1 -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#eadfc4;">
+          <a href="product.html"><img src="images/gold-necklace.jpg" alt="Bridal Gold Necklace Set" class="prod-img"
+              onerror="this.onerror=null;this.src='https://5.imimg.com/data5/SELLER/Default/2020/8/MC/TS/SG/112137581/gold-necklace-in-choker-style-500x500-500x500.jpg'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product.html"
+                class="hover:underline">Bridal Gold Necklace Set</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--gold-600);">22K Hallmark Gold</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹1,85,000
+            </p>
+            <a href="product.html">
+              <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+                style="color:var(--gold-600);">
+                View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </a>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#eadfc4;">Weight: 45–55g | Purity: 22K Hallmarked |
+                Style: Traditional temple work | Customisation available — confirm weight & design before ordering.</p>
+            </div>
+            <a href="product.html"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+
+        <!-- Gold Card 2 -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#eadfc4;">
+          <a href="product-detail.html?id=gold-bangles"><img src="images/gold-bangles.jpg"
+              alt="Kundan Gold Bangles Pair" class="prod-img"
+              onerror="this.onerror=null;this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxzzYsWYwmmMVr88jyrgHAujBJqkCOpmFzRB7nClFMIpIftaLwn_icQOIh&s=10'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product-detail.html?id=gold-bangles"
+                class="hover:underline">Kundan Gold Bangles Pair</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--gold-600);">22K Hallmark Gold</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹92,000</p>
+            <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+              style="color:var(--gold-600);">
+              View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#eadfc4;">Weight: 22–26g/pair | Kundan & enamel work |
+                Perfect for weddings and festivals | Size customisation available.</p>
+            </div>
+            <a href="product-detail.html?id=gold-bangles"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+
+        <!-- Gold Card 3 -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#eadfc4;">
+          <a href="product-detail.html?id=gold-earrings"><img src="images/gold-earrings.jpg"
+              alt="Daily-Wear Gold Earrings" class="prod-img"
+              onerror="this.onerror=null;this.src='https://www.caratlane.com/blog/wp-content/uploads/2025/01/stylish-daily-wear-gold-earrings.jpg'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product-detail.html?id=gold-earrings"
+                class="hover:underline">Daily-Wear Gold Earrings</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--gold-600);">18K Hallmark Gold</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹18,500</p>
+            <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+              style="color:var(--gold-600);">
+              View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#eadfc4;">Weight: 4–6g | Light, everyday-friendly design
+                | Ideal for office and casual wear.</p>
+            </div>
+            <a href="product-detail.html?id=gold-earrings"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+
+        <!-- Gold Card 4 (extra, revealed via scroll) -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#eadfc4;">
+          <a href="product-detail.html?id=gold-choker"><img src="images/gold-necklace.jpg" alt="Temple Gold Choker"
+              class="prod-img"
+              onerror="this.onerror=null;this.src='https://www.dazzlesjewellery.in/cdn/shop/files/IMG_2369_4160x.jpg'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product-detail.html?id=gold-choker"
+                class="hover:underline">Temple Gold Choker</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--gold-600);">22K Hallmark Gold</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹64,000</p>
+            <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+              style="color:var(--gold-600);">
+              View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#eadfc4;">Weight: 18–22g | Temple-carved motifs | Pairs
+                well with sarees and festive wear.</p>
+            </div>
+            <a href="product-detail.html?id=gold-choker"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+
+        <!-- Gold Card 4 (extra, revealed via scroll) -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#eadfc4;">
+          <a href="product-detail.html?id=gold-choker"><img src="images/gold-necklace.jpg" alt="Temple Gold Choker"
+              class="prod-img"
+              onerror="this.onerror=null;this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7n2phN6dQITkpxMN6IMoNDuexv0RHfn-ySuuMBleqKVPzAMu6rp2yTbNk&s=10'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product-detail.html?id=gold-choker"
+                class="hover:underline">Temple Gold Choker</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--gold-600);">22K Hallmark Gold</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹64,000</p>
+            <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+              style="color:var(--gold-600);">
+              View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#eadfc4;">Weight: 18–22g | Temple-carved motifs | Pairs
+                well with sarees and festive wear.</p>
+            </div>
+            <a href="product-detail.html?id=gold-choker"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SILVER PANE -->
+      <div id="pane-silver" class="cat-pane product-track reveal mt-2 sm:mt-5">
+        <!-- Silver Card 1 -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#e2e3e6;">
+          <a href="product-detail.html?id=silver-necklace"><img src="images/silver-necklace.jpg"
+              alt="Oxidised Silver Necklace" class="prod-img"
+              onerror="this.onerror=null;this.src='https://silverpalace.in/uploads/products/img-38400610367e285e34cdfc2.25917655.jpg'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product-detail.html?id=silver-necklace"
+                class="hover:underline">Oxidised Silver Necklace</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--silver-700);">92.5 Sterling Silver</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹6,200</p>
+            <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+              style="color:var(--silver-700);">
+              View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#e2e3e6;">Weight: 30–38g | Oxidised finish | Suits both
+                traditional and fusion outfits.</p>
+            </div>
+            <a href="product-detail.html?id=silver-necklace"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+
+        <!-- Silver Card 2 -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#e2e3e6;">
+          <a href="product-detail.html?id=silver-anklet"><img src="images/silver-anklet.jpg" alt="Silver Anklet Pair"
+              class="prod-img"
+              onerror="this.onerror=null;this.src='https://karizmajewels.com/cdn/shop/files/anls34.jpg?v=1748856570&width=1080'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product-detail.html?id=silver-anklet"
+                class="hover:underline">Silver Anklet Pair</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--silver-700);">92.5 Sterling Silver</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹3,800</p>
+            <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+              style="color:var(--silver-700);">
+              View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#e2e3e6;">Weight: 18–24g/pair | Optional ghungroo
+                detailing | Sizes 8 to 12 available.</p>
+            </div>
+            <a href="product-detail.html?id=silver-anklet"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+
+        <!-- Silver Card 3 -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#e2e3e6;">
+          <a href="product-detail.html?id=silver-ring"><img src="images/silver-ring.jpg" alt="Minimal Silver Ring"
+              class="prod-img"
+              onerror="this.onerror=null;this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqNHeOgBk43p2UcfAn-WURKVKsYZuljjOvuX3sz5-csTnXvnHDnmEvZ0aO&s=10'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product-detail.html?id=silver-ring"
+                class="hover:underline">Minimal Silver Ring</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--silver-700);">92.5 Sterling Silver</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹1,400</p>
+            <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+              style="color:var(--silver-700);">
+              View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#e2e3e6;">Weight: 2–4g | Adjustable size | Great for
+                everyday wear and gifting.</p>
+            </div>
+            <a href="product-detail.html?id=silver-ring"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+
+        <!-- Silver Card 4 (extra, revealed via scroll) -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#e2e3e6;">
+          <a href="product-detail.html?id=silver-cuff"><img src="images/silver-necklace.jpg" alt="Silver Cuff Bracelet"
+              class="prod-img"
+              onerror="this.onerror=null;this.src='https://thumbs.dreamstime.com/b/jewelry-diamond-bracelet-black-background-42379985.jpg'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product-detail.html?id=silver-cuff"
+                class="hover:underline">Silver Cuff Bracelet</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--silver-700);">92.5 Sterling Silver</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹2,900</p>
+            <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+              style="color:var(--silver-700);">
+              View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#e2e3e6;">Weight: 12–16g | Open-cuff adjustable fit |
+                Pairs well with both ethnic and western looks.</p>
+            </div>
+            <a href="product-detail.html?id=silver-cuff"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+
+        <!-- Silver Card 4 (extra, revealed via scroll) -->
+        <div class="product-card rounded-2xl border overflow-hidden" style="background:#fff; border-color:#e2e3e6;">
+          <a href="product-detail.html?id=silver-cuff"><img src="images/silver-necklace.jpg" alt="Silver Cuff Bracelet"
+              class="prod-img"
+              onerror="this.onerror=null;this.src='https://content.jdmagicbox.com/comp/def_content_category/men-silver-bracelet-dealers/360-f-554515117-z5vng7scruys6zlobopakwsr1pk3dhfe-men-silver-bracelet-dealers-2-24bl6.jpg'"></a>
+          <div class="p-2 sm:p-5">
+            <h3
+              class="font-display text-[11px] sm:text-lg font-bold mb-1 leading-tight line-clamp-2 min-h-[2.2em] sm:min-h-0"
+              style="color:var(--maroon-800);"><a href="product-detail.html?id=silver-cuff"
+                class="hover:underline">Silver Cuff Bracelet</a></h3>
+            <p class="hidden sm:block text-xs mb-3" style="color:var(--silver-700);">92.5 Sterling Silver</p>
+            <p class="font-semibold text-[11px] sm:text-sm mb-2 sm:mb-3" style="color:var(--charcoal);">From ₹2,900</p>
+            <button class="toggle-details hidden sm:flex items-center gap-1 text-sm font-medium mb-3"
+              style="color:var(--silver-700);">
+              View Details <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="details-panel text-xs sm:text-sm mb-3" style="color:#5a4c40;">
+              <p class="pt-1 pb-2 border-t" style="border-color:#e2e3e6;">Weight: 12–16g | Open-cuff adjustable fit |
+                Pairs well with both ethnic and western looks.</p>
+            </div>
+            <a href="product-detail.html?id=silver-cuff"
+              class="btn-gold block text-center font-semibold text-[10px] sm:text-sm px-2 sm:px-4 py-2 sm:py-2.5 rounded-full">Buy
+              Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="py-20 md:py-28 px-5 md:px-8" style="background:var(--ivory-2);">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+      <div class="reveal order-2 md:order-1 flex justify-center">
+        <img src="images/about-store.jpg" alt="Inside Swarnika Jewellers store"
+          onerror="this.onerror=null;this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSriM8NP2DDivqT6oyXZfUCjIJWM-stk39ePffq9CWWN6UL-cxxs2Am-cya&s=10'"
+          class="w-full max-w-md aspect-square object-cover rounded-2xl"
+          style="border:1px solid var(--gold-400); box-shadow:0 25px 50px -20px rgba(0,0,0,.4);">
+      </div>
+
+      <div class="reveal order-1 md:order-2">
+        <p class="uppercase tracking-[0.3em] text-xs md:text-sm mb-3" style="color:var(--gold-600);">About Us</p>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mb-6" style="color:var(--maroon-800);">40 Years of Being
+          Part of Every Home's Joy</h2>
+        <p class="mb-5 leading-relaxed" style="color:#5a4c40;">
+          Founded in 1985, Swarnika Jewellers' journey has now reached the third generation. We believe every piece of
+          jewellery isn't just an ornament — it's a keepsake of a special moment. Our skilled artisans blend traditional
+          techniques with modern design to make every piece unique.
+        </p>
+        <p class="mb-8 leading-relaxed" style="color:#5a4c40;">
+          Every product is BIS hallmark certified, and we guarantee transparent pricing, accurate weight, and true
+          purity — so your trust in us only grows.
+        </p>
+        <div class="grid grid-cols-2 gap-5">
+          <div class="flex gap-3 items-start">
+            <svg class="shrink-0 mt-1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-600)"
+              stroke-width="2">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            <p class="text-sm" style="color:var(--charcoal);">BIS Hallmark Certified</p>
+          </div>
+          <div class="flex gap-3 items-start">
+            <svg class="shrink-0 mt-1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-600)"
+              stroke-width="2">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            <p class="text-sm" style="color:var(--charcoal);">Transparent Pricing</p>
+          </div>
+          <div class="flex gap-3 items-start">
+            <svg class="shrink-0 mt-1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-600)"
+              stroke-width="2">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            <p class="text-sm" style="color:var(--charcoal);">Custom Design Service</p>
+          </div>
+          <div class="flex gap-3 items-start">
+            <svg class="shrink-0 mt-1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-600)"
+              stroke-width="2">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            <p class="text-sm" style="color:var(--charcoal);">Lifetime Exchange Facility</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+  <section id="location" class="py-20 md:py-28 px-5 md:px-8" style="background:var(--ivory);">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="uppercase tracking-[0.3em] text-xs md:text-sm mb-3" style="color:var(--gold-600);">Our Store</p>
+        <h2 class="font-display text-3xl md:text-5xl font-bold" style="color:var(--maroon-800);">Visit Us</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-8 items-stretch">
+        <div class="lg:col-span-3 reveal rounded-2xl overflow-hidden shadow-xl min-h-[360px]">
+          <iframe class="map-frame w-full h-full min-h-[360px] border-0"
+            src="https://maps.google.com/maps?q=Ahmedabad%2C%20Gujarat%2C%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Store location map">
+          </iframe>
+        </div>
+
+        <div class="lg:col-span-2 reveal rounded-2xl p-8 flex flex-col justify-center gap-6"
+          style="background:var(--maroon-800); color:var(--ivory-2);">
+          <div class="flex gap-4">
+            <svg class="shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-400)"
+              stroke-width="2">
+              <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div>
+              <p class="font-semibold mb-1" style="color:var(--gold-300);">Address</p>
+              <p class="text-sm">Shop No. 12, Jewellery Market, Near Manek Chowk, Ahmedabad, Gujarat - 380001</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <svg class="shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-400)"
+              stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            <div>
+              <p class="font-semibold mb-1" style="color:var(--gold-300);">Store Hours</p>
+              <p class="text-sm">Mon – Sat: 10:30 AM – 8:30 PM</p>
+              <p class="text-sm">Sunday: 11:00 AM – 6:00 PM</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <svg class="shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-400)"
+              stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            <div>
+              <p class="font-semibold mb-1" style="color:var(--gold-300);">Phone</p>
+              <p class="text-sm">+91 99999 99999</p>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=Ahmedabad,Gujarat,India" target="_blank" rel="noopener"
+            class="btn-outline-gold text-center font-semibold px-6 py-3 rounded-full mt-2">Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="py-20 md:py-28 px-5 md:px-8" style="background:var(--ivory-2);">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-5 gap-14">
+      <div class="lg:col-span-2 reveal">
+        <p class="uppercase tracking-[0.3em] text-xs md:text-sm mb-3" style="color:var(--gold-600);">Contact Us</p>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mb-6" style="color:var(--maroon-800);">Get in Touch</h2>
+        <p class="mb-8 leading-relaxed" style="color:#5a4c40;">For any query, custom design request, or appointment,
+          send us a message — our team will get back to you shortly.</p>
+
+        <div class="space-y-5">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center" style="background:var(--maroon-800);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-300)" stroke-width="2">
+                <path d="M22 6l-10 7L2 6" />
+                <path d="M2 6h20v12H2z" />
+              </svg>
+            </div>
+            <p class="text-sm" style="color:var(--charcoal);">info@swarnikajewellers.in</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center" style="background:var(--maroon-800);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-300)" stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+              </svg>
+            </div>
+            <p class="text-sm" style="color:var(--charcoal);">+91 99999 99999</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 mt-8">
+          <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full flex items-center justify-center"
+            style="background:var(--maroon-800);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="var(--gold-300)" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" />
+            </svg></a>
+          <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full flex items-center justify-center"
+            style="background:var(--maroon-800);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="var(--gold-300)" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+            </svg></a>
+          <a href="https://wa.me/919999999999" target="_blank" rel="noopener" aria-label="WhatsApp"
+            class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--maroon-800);"><svg
+              width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold-300)" stroke-width="2">
+              <path
+                d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+            </svg></a>
+        </div>
+      </div>
+
+      <form id="contact-form" class="lg:col-span-3 reveal rounded-2xl p-8 grid sm:grid-cols-2 gap-5"
+        style="background:#fff; border:1px solid #eadfc4;">
+        <div class="sm:col-span-1">
+          <label class="text-sm font-medium block mb-2" style="color:var(--charcoal);">Your Name</label>
+          <input required type="text" placeholder="Enter your name"
+            class="w-full px-4 py-3 rounded-lg border outline-none focus:ring-2 transition"
+            style="border-color:#eadfc4; --tw-ring-color: var(--gold-400);">
+        </div>
+        <div class="sm:col-span-1">
+          <label class="text-sm font-medium block mb-2" style="color:var(--charcoal);">Phone Number</label>
+          <input required type="tel" placeholder="+91"
+            class="w-full px-4 py-3 rounded-lg border outline-none focus:ring-2 transition"
+            style="border-color:#eadfc4; --tw-ring-color: var(--gold-400);">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="text-sm font-medium block mb-2" style="color:var(--charcoal);">Email</label>
+          <input required type="email" placeholder="you@example.com"
+            class="w-full px-4 py-3 rounded-lg border outline-none focus:ring-2 transition"
+            style="border-color:#eadfc4; --tw-ring-color: var(--gold-400);">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="text-sm font-medium block mb-2" style="color:var(--charcoal);">Your Message</label>
+          <textarea required rows="4" placeholder="Tell us what you're looking for..."
+            class="w-full px-4 py-3 rounded-lg border outline-none focus:ring-2 transition resize-none"
+            style="border-color:#eadfc4; --tw-ring-color: var(--gold-400);"></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="btn-gold font-semibold px-8 py-3.5 rounded-full w-full sm:w-auto">Send
+            Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section id="reviews" class="py-20 md:py-28 overflow-hidden"
+    style="background: radial-gradient(ellipse at center, var(--maroon-800), var(--maroon-950));">
+    <div class="text-center mb-14 px-5 reveal">
+      <p class="uppercase tracking-[0.3em] text-xs md:text-sm mb-3" style="color:var(--gold-400);">Customer Reviews</p>
+      <h2 class="font-display text-3xl md:text-5xl font-bold shimmer-text">What Our Customers Say</h2>
+    </div>
+
+    <div class="reveal">
+      <div id="marquee-track" class="marquee-track px-5">
+        <div class="review-card w-[300px] shrink-0 rounded-2xl p-6"
+          style="background:rgba(255,255,255,0.05); border:1px solid rgba(217,180,92,0.25);">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+          </div>
+          <p class="text-sm mb-5" style="color:var(--ivory-2);">We bought a necklace set for my daughter's wedding — the
+            design and finishing were flawless. The whole family is delighted.</p>
+          <p class="font-semibold text-sm" style="color:var(--gold-300);">Reena Patel</p>
+          <p class="text-xs" style="color:var(--silver-300);">Ahmedabad</p>
+        </div>
+
+        <div class="review-card w-[300px] shrink-0 rounded-2xl p-6"
+          style="background:rgba(255,255,255,0.05); border:1px solid rgba(217,180,92,0.25);">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+          </div>
+          <p class="text-sm mb-5" style="color:var(--ivory-2);">Fully transparent about hallmarking and weight. Prices
+            were better than the market too. Our whole family shops here now.</p>
+          <p class="font-semibold text-sm" style="color:var(--gold-300);">Vikram Shah</p>
+          <p class="text-xs" style="color:var(--silver-300);">Gandhinagar</p>
+        </div>
+
+        <div class="review-card w-[300px] shrink-0 rounded-2xl p-6"
+          style="background:rgba(255,255,255,0.05); border:1px solid rgba(217,180,92,0.25);">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-400)" stroke-width="1.5">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+          </div>
+          <p class="text-sm mb-5" style="color:var(--ivory-2);">Ordered a custom design piece, delivered on time with
+            finishing better than expected. The staff is genuinely helpful.</p>
+          <p class="font-semibold text-sm" style="color:var(--gold-300);">Priya Desai</p>
+          <p class="text-xs" style="color:var(--silver-300);">Surat</p>
+        </div>
+
+        <div class="review-card w-[300px] shrink-0 rounded-2xl p-6"
+          style="background:rgba(255,255,255,0.05); border:1px solid rgba(217,180,92,0.25);">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+          </div>
+          <p class="text-sm mb-5" style="color:var(--ivory-2);">The quality of the silver anklets and rings is
+            excellent, and prices are fair too. Every visit has been a great experience.</p>
+          <p class="font-semibold text-sm" style="color:var(--gold-300);">Ankita Joshi</p>
+          <p class="text-xs" style="color:var(--silver-300);">Vadodara</p>
+        </div>
+
+        <div class="review-card w-[300px] shrink-0 rounded-2xl p-6"
+          style="background:rgba(255,255,255,0.05); border:1px solid rgba(217,180,92,0.25);">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold-400)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01z" />
+            </svg>
+          </div>
+          <p class="text-sm mb-5" style="color:var(--ivory-2);">A 40-year-old name, and the trust feels just as strong
+            today. The exchange policy is very easy too.</p>
+          <p class="font-semibold text-sm" style="color:var(--gold-300);">Mahesh Trivedi</p>
+          <p class="text-xs" style="color:var(--silver-300);">Ahmedabad</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer style="background:var(--maroon-950);">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 pt-16 pb-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="images/logo.png" alt="Swarnika Jewellers logo"
+              onerror="this.onerror=null;this.src='https://placehold.co/80x80/4a0e1f/d9b45c?font=playfair-display&text=SJ'"
+              class="w-10 h-10 rounded-full object-cover" style="border:1.5px solid var(--gold-400);">
+            <p class="font-display text-lg font-bold" style="color:var(--gold-300);">Swarnika Jewellers</p>
+          </div>
+          <p class="text-sm leading-relaxed" style="color:var(--silver-300);">Trusted for generations since 1985 — pure
+            gold and silver jewellery, backed by hallmark guarantee.</p>
+        </div>
+
+        <div>
+          <p class="font-display font-semibold mb-4" style="color:var(--gold-300);">Quick Links</p>
+          <ul class="space-y-2 text-sm" style="color:var(--silver-300);">
+            <li><a href="#home" class="hover:underline">Home</a></li>
+            <li><a href="#products" class="hover:underline">Products</a></li>
+            <li><a href="#about" class="hover:underline">About</a></li>
+            <li><a href="#reviews" class="hover:underline">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-display font-semibold mb-4" style="color:var(--gold-300);">Collection</p>
+          <ul class="space-y-2 text-sm" style="color:var(--silver-300);">
+            <li>Gold Necklace Sets</li>
+            <li>Gold Bangles</li>
+            <li>Silver Jewellery</li>
+            <li>Bridal Collection</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-display font-semibold mb-4" style="color:var(--gold-300);">Contact</p>
+          <ul class="space-y-2 text-sm" style="color:var(--silver-300);">
+            <li>Shop No. 12, Manek Chowk, Ahmedabad</li>
+            <li>+91 99999 99999</li>
+            <li>info@swarnikajewellers.in</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="facet-divider mb-6">
+        <span class="line"></span>
+        <svg width="10" height="10" viewBox="0 0 14 14">
+          <polygon points="7,0 14,7 7,14 0,7" fill="var(--gold-500)" />
+        </svg>
+        <span class="line"></span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+        style="color:var(--silver-700);">
+        <p>&copy; <span id="year"></span> Swarnika Jewellers. All rights reserved.</p>
+        <p>Designed &amp; built with ❤ for Swarnika Jewellers</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING BUTTONS ================= -->
+  <a id="whatsapp-float" href="https://wa.me/919999999999" target="_blank" rel="noopener"
+    class="fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full flex items-center justify-center shadow-xl"
+    style="background:#25D366;" aria-label="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+      <path
+        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.13L2 22l5.13-1.53a9.87 9.87 0 004.9 1.3h.01c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.02a8.1 8.1 0 01-4.13-1.13l-.3-.17-3.06.91.92-3-.19-.31a8.13 8.13 0 01-1.25-4.41c0-4.49 3.65-8.14 8.14-8.14 4.49 0 8.14 3.65 8.14 8.14s-3.65 8.11-8.27 8.11z" />
+    </svg>
+  </a>
+
+  <button id="back-to-top"
+    class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full flex items-center justify-center shadow-xl"
+    style="background:var(--gold-500);" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--maroon-950)" stroke-width="2.5">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <div id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full font-medium text-sm shadow-2xl"
+    style="background:var(--maroon-900); color:var(--gold-300); border:1px solid var(--gold-400);">
+    Thank you! Your message has been sent.
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+      document.getElementById('back-to-top').classList.toggle('show', window.scrollY > 500);
+    });
+
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const offset = 78;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (window.scrollY >= top) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active-link', link.getAttribute('href') === '#' + current);
+      });
+    });
+
+    /* ---------- Product category toggle: Gold shows only gold, Silver shows only silver ---------- */
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const panes = { gold: document.getElementById('pane-gold'), silver: document.getElementById('pane-silver') };
+
+    function paintCatButtons() {
+      catBtns.forEach(btn => {
+        const isActive = btn.classList.contains('active');
+        if (isActive) {
+          btn.style.background = 'linear-gradient(135deg, var(--gold-400), var(--gold-600))';
+          btn.style.color = 'var(--maroon-950)';
+          btn.style.border = 'none';
+        } else {
+          btn.style.background = 'transparent';
+          btn.style.color = 'var(--maroon-800)';
+          btn.style.border = '1px solid #d8c79a';
+        }
+      });
+    }
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        paintCatButtons();
+        Object.entries(panes).forEach(([key, pane]) => {
+          pane.classList.toggle('active', key === btn.dataset.cat);
+        });
+      });
+    });
+    paintCatButtons();
+
+    document.querySelectorAll('.toggle-details').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = btn.closest('.product-card').querySelector('.details-panel');
+        const chevron = btn.querySelector('.chevron');
+        panel.classList.toggle('open');
+        chevron.classList.toggle('open');
+      });
+    });
+
+    const track = document.getElementById('marquee-track');
+    track.innerHTML += track.innerHTML;
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+
+    const form = document.getElementById('contact-form');
+    const toast = document.getElementById('toast');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.classList.add('show');
+      form.reset();
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    });
+  </script>
+
+</body>
+
+</html>
