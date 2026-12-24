@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUNVOLT SOLAR INSTALL — Rooftop Solar EPC & PM Surya Ghar Subsidy Partner</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#FFFFFF',
+                        sage: '#F5F7F4',
+                        sageBorder: '#E1E7DF',
+                        forest: '#0F2922',
+                        forestLight: '#1B4338',
+                        forestMuted: '#4A635C',
+                        amber: '#F59E0B',
+                        amberSoft: '#FEF3C7',
+                        emerald: '#10B981',
+                        emeraldSoft: '#ECFDF5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean invisible scrollbars for mobile horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle Architectural Grid Pattern */
+        .bg-eco-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(15, 41, 34, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 41, 34, 0.04) 1px, transparent 1px);
+        }
+
+        /* Custom Range Slider Styling for Savings Calculator */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: #E1E7DF;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0F2922;
+            border: 3px solid #F59E0B;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(15, 41, 34, 0.25);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0F2922;
+            border: 3px solid #F59E0B;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(15, 41, 34, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-forest font-sans antialiased selection:bg-amber selection:text-forest overflow-x-hidden">
+
+    <!-- 1. TOP UTILITY BAR (PM Surya Ghar Subsidy Alert + EPC Status) -->
+    <div class="bg-forest text-white text-[11px] sm:text-xs py-2 px-4 border-b border-forestLight">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-amber text-forest font-mono font-bold text-[10px] uppercase tracking-wider">
+                    PM SURYA GHAR YOJANA
+                </span>
+                <span class="font-medium text-white/95">
+                    Get Up to <strong class="text-amber font-mono">₹78,000</strong> Direct DBT Government Subsidy on Rooftop Solar
+                </span>
+            </div>
+            <div class="hidden md:flex items-center gap-4 font-mono text-[11px] text-white/85">
+                <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+                    MNRE & GEDA Approved EPC Partner
+                </span>
+                <span>•</span>
+                <span>Toll-Free: 1800-890-7850</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STICKY GLASSMORPHISM NAVBAR -->
+    <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-xl border-b border-sageBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-[74px] gap-3">
+                
+                <!-- Custom Geometric SunVolt SVG Sun-Ray Logo -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center shadow-xs border border-amber/40 group-hover:border-amber transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="6" fill="#F59E0B"/>
+                            <path d="M16 3V7M16 25V29M3 16H7M25 16H29M6.8 6.8L9.6 9.6M22.4 22.4L25.2 25.2M25.2 6.8L22.4 9.6M9.6 22.4L6.8 25.2" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-forest">
+                                SUNVOLT
+                            </span>
+                            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emeraldSoft border border-emerald/30 text-emerald">
+                                SOLAR
+                            </span>
+                        </div>
+                        <span class="text-[9px] font-mono tracking-[0.2em] text-forestMuted uppercase block mt-1">
+                            CLEAN ENERGY EPC INDIA
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Center Architectural Section Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-xs font-display font-bold text-forestMuted">
+                    <a href="#calculator" class="hover:text-forest transition-colors">Savings Calculator</a>
+                    <a href="#sec-packages" class="hover:text-forest transition-colors">Solar Packages</a>
+                    <a href="#sec-hardware" class="hover:text-forest transition-colors">Tier-1 Hardware</a>
+                    <a href="#blueprint" class="hover:text-forest transition-colors">How It Works</a>
+                    <a href="#projects" class="hover:text-forest transition-colors">Projects</a>
+                </nav>
+
+                <!-- Right Actions: Quote Builder Bag + Book Free Site Survey CTA -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button 
+                        onclick="openQuoteDrawer('quote')" 
+                        class="flex items-center gap-2 px-3 py-2 rounded-full bg-sage hover:bg-sageBorder/70 border border-sageBorder text-forest text-xs font-mono font-semibold transition-colors"
+                        aria-label="Open Solar Quote Builder"
+                    >
+                        <i class="fa-solid fa-solar-panel text-emerald"></i>
+                        <span class="hidden sm:inline">Quote</span>
+                        <span id="quoteBadgeCount" class="px-1.5 py-0.5 rounded-full bg-forest text-white text-[10px] font-bold leading-none">
+                            0
+                        </span>
+                    </button>
+
+                    <button 
+                        onclick="openQuoteDrawer('survey')" 
+                        class="px-4 sm:px-5 py-2.5 rounded-full bg-amber hover:bg-amber/90 text-forest font-display font-bold text-xs tracking-wide shadow-xs transition-all flex items-center gap-2"
+                    >
+                        <i class="fa-solid fa-compass-drafting text-xs"></i>
+                        <span>Book Free Site Survey</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Quick Navigation Strip -->
+            <div class="lg:hidden pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-[11px] font-mono whitespace-nowrap">
+                <a href="#calculator" class="px-3 py-1 rounded-full bg-forest text-white font-semibold">⚡ Subsidy Calculator</a>
+                <a href="#sec-packages" class="px-3 py-1 rounded-full bg-sage border border-sageBorder text-forest">Rooftop Packages</a>
+                <a href="#sec-hardware" class="px-3 py-1 rounded-full bg-sage border border-sageBorder text-forest">Tier-1 Hardware</a>
+                <a href="#blueprint" class="px-3 py-1 rounded-full bg-sage border border-sageBorder text-forest">4-Step Blueprint</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. ASYMMETRIC SPLIT ARCHITECTURAL HERO WITH LIVE TELEMETRY DASHBOARD -->
+    <section class="bg-canvas bg-eco-grid border-b border-sageBorder overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-18">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left 6 Columns: Headline, Subheadline, Dual CTAs & 3 Trust Metrics -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldSoft border border-emerald/35 text-[11px] font-mono font-semibold text-forest">
+                        <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+                        <span>SLICE YOUR ELECTRICITY BILL BY UP TO 92%</span>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-forest leading-[1.06] tracking-tight">
+                            Power Your Home With <span class="text-emerald">Clean Solar</span> <span class="underline decoration-amber decoration-4 underline-offset-4">Energy.</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-forestMuted max-w-xl leading-relaxed">
+                            Engineered N-Type TOPCon rooftop solar systems backed by a <strong class="text-forest">25-year linear performance warranty</strong>, seamless DISCOM net-metering approval, and zero-cost EMI starting at ₹2,499/month.
+                        </p>
+                    </div>
+
+                    <!-- Dual Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <a 
+                            href="#calculator" 
+                            class="px-6 py-3.5 rounded-full bg-forest hover:bg-forestLight text-white font-display font-bold text-xs sm:text-sm tracking-wide shadow-sm transition-all flex items-center gap-2"
+                        >
+                            <i class="fa-solid fa-calculator text-amber"></i>
+                            <span>Calculate Your Savings</span>
+                        </a>
+                        <a 
+                            href="#sec-packages" 
+                            class="px-6 py-3.5 rounded-full bg-canvas hover:bg-sage text-forest border border-forest/25 font-display font-bold text-xs sm:text-sm tracking-wide transition-all flex items-center gap-2"
+                        >
+                            <span>Explore Solar Packages</span>
+                            <i class="fa-solid fa-arrow-right text-emerald text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- 3 Crisp Architectural Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-3 pt-5 border-t border-sageBorder">
+                        <div class="bg-canvas/85 p-3 rounded-xl border border-sageBorder">
+                            <span class="font-mono font-bold text-xl sm:text-2xl text-forest block">4,200+</span>
+                            <span class="text-[11px] text-forestMuted font-medium">Rooftops Installed</span>
+                        </div>
+                        <div class="bg-canvas/85 p-3 rounded-xl border border-sageBorder">
+                            <span class="font-mono font-bold text-xl sm:text-2xl text-emerald block">25-Yr</span>
+                            <span class="text-[11px] text-forestMuted font-medium">Panel Warranty</span>
+                        </div>
+                        <div class="bg-canvas/85 p-3 rounded-xl border border-sageBorder">
+                            <span class="font-mono font-bold text-xl sm:text-2xl text-amber block">100%</span>
+                            <span class="text-[11px] text-forestMuted font-medium">Net-Meter Approval</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 6 Columns: Modern Rooftop Solar Photo + Floating Smart Inverter Telemetry Glass Card -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl bg-sage p-3 sm:p-4 border border-sageBorder shadow-xl">
+                        <!-- Main Architectural Solar Roof Photograph -->
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-forest">
+                            <img 
+                                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=85" 
+                                alt="Modern Home Rooftop Solar Panel Installation" 
+                                onerror="this.src='https://placehold.co/800x600/0F2922/F59E0B?text=SUNVOLT+ROOFTOP+SOLAR'"
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-forest/20"></div>
+
+                            <!-- Top Badge on Photo -->
+                            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-canvas/95 backdrop-blur-md text-forest font-mono text-[10px] font-bold flex items-center gap-1.5 shadow-xs">
+                                    <i class="fa-solid fa-shield-check text-emerald"></i>
+                                    <span>CYCLONE-RATED 160 KM/H STRUCTURE</span>
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-forest/90 text-amber font-mono text-[10px] font-bold">
+                                    GANDHINAGAR • LIVE
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Floating Live 'SunVolt Smart Inverter Telemetry' Glass Card -->
+                        <div class="mt-3 sm:-mt-14 sm:mx-4 relative z-10 rounded-2xl bg-canvas/95 backdrop-blur-xl border border-sageBorder p-4 sm:p-5 shadow-lg">
+                            <div class="flex items-center justify-between pb-3 mb-3 border-b border-sageBorder">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald animate-ping"></span>
+                                    <span class="font-display font-bold text-xs sm:text-sm text-forest">
+                                        SunVolt Smart Inverter Telemetry
+                                    </span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded bg-emeraldSoft text-emerald font-mono text-[10px] font-bold">
+                                    GRID SYNCED • 98.6% EFF
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2.5 font-mono">
+                                <div class="p-2.5 rounded-xl bg-sage border border-sageBorder">
+                                    <span class="text-[9px] uppercase text-forestMuted block">LIVE OUTPUT</span>
+                                    <span id="liveTelemetryKw" class="text-base sm:text-lg font-bold text-emerald mt-0.5 block">
+                                        5.42 kW
+                                    </span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-amberSoft/50 border border-amber/30">
+                                    <span class="text-[9px] uppercase text-forestMuted block">MONTHLY SAVED</span>
+                                    <span class="text-base sm:text-lg font-bold text-forest mt-0.5 block">
+                                        ₹6,850
+                                    </span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-sage border border-sageBorder">
+                                    <span class="text-[9px] uppercase text-forestMuted block">CO₂ OFFSET</span>
+                                    <span class="text-base sm:text-lg font-bold text-forest mt-0.5 block">
+                                        4.8 T/yr
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE SOLAR SAVINGS & PM SURYA GHAR SUBSIDY CALCULATOR -->
+    <section id="calculator" class="bg-sage py-14 sm:py-20 border-b border-sageBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <div class="max-w-2xl mb-8 sm:mb-10">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-canvas border border-sageBorder font-mono text-[11px] font-bold text-emerald mb-2">
+                    <i class="fa-solid fa-bolt text-amber"></i> REAL-TIME ROI & DBT SUBSIDY ENGINE
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest tracking-tight">
+                    Solar Savings & PM Surya Ghar Subsidy Calculator
+                </h2>
+                <p class="text-xs sm:text-sm text-forestMuted mt-2">
+                    Slide your average monthly electricity bill to instantly compute your recommended kW plant size, Central Government DBT subsidy, roof area, and payback period.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                
+                <!-- Left 5 Columns: Interactive Controls -->
+                <div class="lg:col-span-5 bg-canvas rounded-3xl border border-sageBorder p-6 sm:p-8 flex flex-col justify-between shadow-xs space-y-6">
+                    <div class="space-y-6">
+                        <!-- Property Type Toggle -->
+                        <div>
+                            <label class="text-xs font-mono font-bold uppercase tracking-wider text-forestMuted block mb-2.5">
+                                1. Select Property Category
+                            </label>
+                            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-sage border border-sageBorder">
+                                <button 
+                                    id="btnPropResidential"
+                                    onclick="setPropertyType('residential')"
+                                    class="py-2.5 px-3 rounded-xl bg-forest text-white font-display font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-2xs"
+                                >
+                                    <i class="fa-solid fa-house-chimney text-amber"></i>
+                                    <span>Residential Home</span>
+                                </button>
+                                <button 
+                                    id="btnPropCommercial"
+                                    onclick="setPropertyType('commercial')"
+                                    class="py-2.5 px-3 rounded-xl text-forestMuted hover:text-forest font-display font-bold text-xs transition-all flex items-center justify-center gap-2"
+                                >
+                                    <i class="fa-solid fa-building"></i>
+                                    <span>Commercial & Ind.</span>
+                                </button>
+                            </div>
+                            <p id="subsidyPolicyNote" class="text-[11px] text-emerald font-medium mt-2">
+                                ✓ Eligible for PM Surya Ghar DBT Subsidy (₹30k for 1kW, ₹60k for 2kW, ₹78k for 3kW+)
+                            </p>
+                        </div>
+
+                        <!-- Monthly Electricity Bill Slider -->
+                        <div>
+                            <div class="flex items-end justify-between mb-3">
+                                <label for="billRangeSlider" class="text-xs font-mono font-bold uppercase tracking-wider text-forestMuted">
+                                    2. Average Monthly Bill
+                                </label>
+                                <div class="px-3.5 py-1.5 rounded-xl bg-amberSoft/70 border border-amber/40 font-mono font-bold text-xl sm:text-2xl text-forest">
+                                    <span id="sliderBillDisplay">₹6,000</span>
+                                    <span class="text-[11px] font-normal text-forestMuted">/mo</span>
+                                </div>
+                            </div>
+
+                            <input 
+                                type="range" 
+                                id="billRangeSlider" 
+                                min="1500" 
+                                max="25000" 
+                                step="500" 
+                                value="6000" 
+                                oninput="updateSolarCalculator()"
+                            >
+
+                            <div class="flex justify-between text-[11px] font-mono text-forestMuted mt-2">
+                                <span>₹1,500</span>
+                                <span>₹10,000</span>
+                                <span>₹18,000</span>
+                                <span>₹25,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Bill Preset Pills -->
+                        <div>
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-forestMuted block mb-2">Quick Select Bill Tier:</span>
+                            <div class="flex flex-wrap gap-2 font-mono text-xs">
+                                <button onclick="setQuickBill(2500)" class="px-3 py-1.5 rounded-lg bg-sage hover:bg-sageBorder text-forest font-semibold transition-colors">₹2,500</button>
+                                <button onclick="setQuickBill(4500)" class="px-3 py-1.5 rounded-lg bg-sage hover:bg-sageBorder text-forest font-semibold transition-colors">₹4,500</button>
+                                <button onclick="setQuickBill(8000)" class="px-3 py-1.5 rounded-lg bg-sage hover:bg-sageBorder text-forest font-semibold transition-colors">₹8,000</button>
+                                <button onclick="setQuickBill(15000)" class="px-3 py-1.5 rounded-lg bg-sage hover:bg-sageBorder text-forest font-semibold transition-colors">₹15,000</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct WhatsApp Quote CTA -->
+                    <button 
+                        onclick="sendCalculatorQuoteWhatsApp()"
+                        class="w-full py-4 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-bold text-xs sm:text-sm tracking-wide shadow-sm transition-all flex items-center justify-center gap-2.5"
+                    >
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Get This Custom Quote on WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Right 7 Columns: Live Computed Engineering & Financial Telemetry -->
+                <div class="lg:col-span-7 bg-forest text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg border border-forestLight space-y-6">
+                    
+                    <!-- Top 3 Primary Engineering Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div class="p-4 rounded-2xl bg-forestLight/70 border border-white/10">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-white/70 block">Recommended Plant</span>
+                            <span id="calcSystemKw" class="font-mono font-bold text-2xl sm:text-3xl text-amber mt-1 block">5 kW</span>
+                            <span class="text-[11px] text-emerald mt-1 block">~20 Units / Day</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-forestLight/70 border border-white/10">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-white/70 block">Shadow-Free Roof</span>
+                            <span id="calcRoofArea" class="font-mono font-bold text-2xl sm:text-3xl text-white mt-1 block">450 sq.ft</span>
+                            <span class="text-[11px] text-white/65 mt-1 block">9× 550W TOPCon</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-forestLight/70 border border-white/10">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-white/70 block">Payback Period</span>
+                            <span id="calcPayback" class="font-mono font-bold text-2xl sm:text-3xl text-emerald mt-1 block">3.1 Yrs</span>
+                            <span class="text-[11px] text-white/65 mt-1 block">22+ Yrs Free Power</span>
+                        </div>
+                    </div>
+
+                    <!-- Cost & PM Surya Ghar Subsidy Breakdown Table -->
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-3 font-mono text-xs sm:text-sm">
+                        <div class="flex items-center justify-between text-white/80">
+                            <span>Turnkey EPC System Cost (Incl. GST)</span>
+                            <span id="calcGrossCost" class="font-bold text-white">₹3,10,000</span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-emerald">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-landmark"></i>
+                                <span>PM Surya Ghar Govt. Subsidy (DBT)</span>
+                            </span>
+                            <span id="calcSubsidyAmount" class="font-bold">- ₹78,000</span>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/15 flex items-center justify-between">
+                            <div>
+                                <span class="font-display font-bold text-base sm:text-lg text-white block">Net Effective Investment</span>
+                                <span class="text-[11px] font-sans text-white/60">After Direct Bank Transfer subsidy</span>
+                            </div>
+                            <span id="calcNetCost" class="font-mono font-bold text-2xl sm:text-3xl text-amber">
+                                ₹2,32,000
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Annual & 25-Year Lifetime Savings Strip -->
+                    <div class="grid grid-cols-2 gap-3.5 pt-1 font-mono">
+                        <div class="p-3.5 rounded-2xl bg-emerald/15 border border-emerald/35 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] uppercase text-white/75 block">Annual Bill Savings</span>
+                                <span id="calcAnnualSavings" class="text-lg sm:text-xl font-bold text-emerald">₹72,000 / yr</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-trend-up text-emerald text-lg hidden sm:inline"></i>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-amber/15 border border-amber/35 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] uppercase text-white/75 block">25-Yr Lifetime Savings</span>
+                                <span id="calcLifetimeSavings" class="text-lg sm:text-xl font-bold text-amber">₹18.0 Lakhs</span>
+                            </div>
+                            <i class="fa-solid fa-sun text-amber text-lg hidden sm:inline"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SOLAR PACKAGES & HARDWARE SHOWCASE (Desktop 4-Column Grid | Mobile Side-Scroll) -->
+    <main class="space-y-0">
+
+        <!-- ===================================================================
+             SECTION 1: TURNKEY ROOFTOP SOLAR PACKAGES (4 Items)
+             =================================================================== -->
+        <section id="sec-packages" class="bg-canvas py-14 sm:py-18 border-b border-sageBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex items-end justify-between gap-4 pb-4 mb-6 border-b border-sageBorder">
+                    <div>
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald block mb-1">
+                            ✦ END-TO-END EPC INSTALLATION + NET METERING
+                        </span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-forest tracking-tight">
+                            Turnkey Rooftop Solar Packages
+                        </h2>
+                    </div>
+
+                    <!-- Mobile Horizontal Side-Scroll Arrows -->
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollSolarCarousel('grid-packages', -1)" aria-label="Scroll Left" class="w-9 h-9 rounded-full bg-sage border border-sageBorder hover:border-forest flex items-center justify-center text-forest text-xs">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollSolarCarousel('grid-packages', 1)" aria-label="Scroll Right" class="w-9 h-9 rounded-full bg-sage border border-sageBorder hover:border-forest flex items-center justify-center text-forest text-xs">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Responsive Container: Mobile Side-Scroll -> Desktop 4-Column Grid -->
+                <div id="grid-packages" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 2: TIER-1 SOLAR HARDWARE & INVERTERS (4 Items)
+             =================================================================== -->
+        <section id="sec-hardware" class="bg-sage py-14 sm:py-18 border-b border-sageBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex items-end justify-between gap-4 pb-4 mb-6 border-b border-sageBorder">
+                    <div>
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber block mb-1">
+                            ⚡ ALMM & BIS CERTIFIED COMPONENTS
+                        </span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-forest tracking-tight">
+                            Tier-1 Solar Hardware & Inverters
+                        </h2>
+                    </div>
+
+                    <!-- Mobile Horizontal Side-Scroll Arrows -->
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollSolarCarousel('grid-hardware', -1)" aria-label="Scroll Left" class="w-9 h-9 rounded-full bg-canvas border border-sageBorder hover:border-forest flex items-center justify-center text-forest text-xs">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollSolarCarousel('grid-hardware', 1)" aria-label="Scroll Right" class="w-9 h-9 rounded-full bg-canvas border border-sageBorder hover:border-forest flex items-center justify-center text-forest text-xs">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Responsive Container: Mobile Side-Scroll -> Desktop 4-Column Grid -->
+                <div id="grid-hardware" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. 4-STEP INSTALLATION BLUEPRINT TIMELINE -->
+    <section id="blueprint" class="bg-canvas py-14 sm:py-18 border-b border-sageBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-emerald">
+                    ZERO-HASSLE TURNKEY EXECUTION
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-forest mt-1.5">
+                    4-Step Installation Blueprint
+                </h2>
+                <p class="text-xs sm:text-sm text-forestMuted mt-2">
+                    From 3D shadow-analysis drone survey to bi-directional net-meter commissioning in under 14 days.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- Step 01 -->
+                <div class="rounded-2xl bg-sage border border-sageBorder p-6 relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-forest text-amber">STEP 01</span>
+                        <i class="fa-solid fa-drone text-emerald text-lg"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-forest">3D Drone Roof Audit</h3>
+                    <p class="text-xs text-forestMuted leading-relaxed mt-2">
+                        LiDAR & sun-path simulation maps parapet shadows across 365 days to position panels for maximum kWh yield.
+                    </p>
+                </div>
+
+                <!-- Step 02 -->
+                <div class="rounded-2xl bg-sage border border-sageBorder p-6 relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-forest text-amber">STEP 02</span>
+                        <i class="fa-solid fa-file-signature text-emerald text-lg"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-forest">Subsidy & DISCOM Approval</h3>
+                    <p class="text-xs text-forestMuted leading-relaxed mt-2">
+                        Complete National Portal registration, technical feasibility clearance, and PM Surya Ghar DBT documentation handled by our team.
+                    </p>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="rounded-2xl bg-sage border border-sageBorder p-6 relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-forest text-amber">STEP 03</span>
+                        <i class="fa-solid fa-screwdriver-wrench text-emerald text-lg"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-forest">1-Day Zero-Damage Install</h3>
+                    <p class="text-xs text-forestMuted leading-relaxed mt-2">
+                        Chemical anchor-bolting with waterproof Hilti sealant and hot-dip galvanized structures engineered for 160 km/h winds.
+                    </p>
+                </div>
+
+                <!-- Step 04 -->
+                <div class="rounded-2xl bg-sage border border-sageBorder p-6 relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-forest text-amber">STEP 04</span>
+                        <i class="fa-solid fa-mobile-screen-button text-emerald text-lg"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-forest">Net-Meter & App Tracking</h3>
+                    <p class="text-xs text-forestMuted leading-relaxed mt-2">
+                        Bi-directional net-meter commissioning and real-time mobile app monitoring of daily solar generation and grid export.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. RECENT ROOFTOP INSTALLATIONS & CLIENT REVIEWS (3 Architectural Case Studies) -->
+    <section id="projects" class="bg-sage py-14 sm:py-18 border-b border-sageBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <div>
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-emerald">
+                        VERIFIED HOMEOWNER IMPACT
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-forest mt-1">
+                        Recent Rooftop Installations
+                    </h2>
+                </div>
+                <span class="font-mono text-xs text-forestMuted">
+                    4.9 ★ Rated Across 4,200+ Indian Homes
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Case Study 1 -->
+                <article class="bg-canvas rounded-3xl border border-sageBorder overflow-hidden shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[16/10] bg-forest overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80" 
+                                alt="5 kW Residential Solar Installation in Gandhinagar"
+                                onerror="this.src='https://placehold.co/600x380/0F2922/10B981?text=5+kW+GANDHINAGAR'"
+                                class="w-full h-full object-cover"
+                            >
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest/90 text-amber font-mono text-[10px] font-bold">
+                                5 kW ON-GRID • GANDHINAGAR
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-emeraldSoft/70 border border-emerald/25 font-mono text-xs mb-3.5">
+                                <div>
+                                    <span class="text-[9px] text-forestMuted block">BEFORE BILL</span>
+                                    <span class="font-bold text-forest line-through">₹6,400/mo</span>
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-emerald"></i>
+                                <div class="text-right">
+                                    <span class="text-[9px] text-emerald font-bold block">AFTER SOLAR</span>
+                                    <span class="font-bold text-forest">₹380/mo</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-forestMuted leading-relaxed">
+                                “SunVolt completed our 5 kW TOPCon installation in Sector 21 in just one day. Our ₹78,000 PM Surya Ghar subsidy was credited directly to our bank account within 26 days.”
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-sageBorder flex items-center justify-between text-xs">
+                        <strong class="font-display text-forest">Rajeshbhai Patel</strong>
+                        <span class="text-amber text-[11px]">★★★★★</span>
+                    </div>
+                </article>
+
+                <!-- Case Study 2 -->
+                <article class="bg-canvas rounded-3xl border border-sageBorder overflow-hidden shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[16/10] bg-forest overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80" 
+                                alt="8 kW Villa Solar Installation in Ahmedabad"
+                                onerror="this.src='https://placehold.co/600x380/0F2922/10B981?text=8+kW+AHMEDABAD'"
+                                class="w-full h-full object-cover"
+                            >
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest/90 text-amber font-mono text-[10px] font-bold">
+                                8 kW BUNGALOW • AHMEDABAD
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-emeraldSoft/70 border border-emerald/25 font-mono text-xs mb-3.5">
+                                <div>
+                                    <span class="text-[9px] text-forestMuted block">BEFORE BILL</span>
+                                    <span class="font-bold text-forest line-through">₹11,200/mo</span>
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-emerald"></i>
+                                <div class="text-right">
+                                    <span class="text-[9px] text-emerald font-bold block">AFTER SOLAR</span>
+                                    <span class="font-bold text-forest">₹620/mo</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-forestMuted leading-relaxed">
+                                “We run 4 inverter ACs and an EV charger at our Bopal villa. The elevated pergola structure gave us extra terrace shade while generating 34+ units every sunny afternoon.”
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-sageBorder flex items-center justify-between text-xs">
+                        <strong class="font-display text-forest">Dr. Neha Deshmukh</strong>
+                        <span class="text-amber text-[11px]">★★★★★</span>
+                    </div>
+                </article>
+
+                <!-- Case Study 3 -->
+                <article class="bg-canvas rounded-3xl border border-sageBorder overflow-hidden shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[16/10] bg-forest overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=800&q=80" 
+                                alt="10 kW Hybrid Solar Installation in Pune"
+                                onerror="this.src='https://placehold.co/600x380/0F2922/10B981?text=10+kW+HYBRID+PUNE'"
+                                class="w-full h-full object-cover"
+                            >
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest/90 text-amber font-mono text-[10px] font-bold">
+                                10 kW HYBRID • PUNE
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-emeraldSoft/70 border border-emerald/25 font-mono text-xs mb-3.5">
+                                <div>
+                                    <span class="text-[9px] text-forestMuted block">BEFORE BILL</span>
+                                    <span class="font-bold text-forest line-through">₹14,800/mo</span>
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-emerald"></i>
+                                <div class="text-right">
+                                    <span class="text-[9px] text-emerald font-bold block">AFTER SOLAR</span>
+                                    <span class="font-bold text-forest">₹490/mo</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-forestMuted leading-relaxed">
+                                “Zero power cuts thanks to the 5kWh LiFePO4 battery pack paired with 10 kW bifacial panels. The SunVolt mobile app tracks every watt exported to MSEDCL.”
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-sageBorder flex items-center justify-between text-xs">
+                        <strong class="font-display text-forest">Vikramaditya Kulkarni</strong>
+                        <span class="text-amber text-[11px]">★★★★★</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CLEAN ARCHITECTURAL FOOTER -->
+    <footer class="bg-forest text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            
+            <div class="space-y-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-amber text-forest flex items-center justify-center font-display font-extrabold text-sm">S</div>
+                    <span class="font-display font-extrabold text-lg tracking-tight">SUNVOLT SOLAR</span>
+                </div>
+                <p class="text-xs text-white/75 leading-relaxed">
+                    India’s trusted residential & commercial rooftop solar EPC company. Engineering high-yield N-Type TOPCon plants with 25-year performance assurance.
+                </p>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forestLight border border-emerald/40 font-mono text-[10px] text-emerald">
+                    <span>● MNRE EMPANELED VENDOR</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-display font-bold text-sm text-amber mb-3.5">Solar Solutions</h4>
+                <ul class="space-y-2 text-xs text-white/75">
+                    <li><a href="#sec-packages" class="hover:text-amber transition-colors">On-Grid Rooftop Solar</a></li>
+                    <li><a href="#sec-packages" class="hover:text-amber transition-colors">Hybrid Solar + LiFePO4 Storage</a></li>
+                    <li><a href="#sec-hardware" class="hover:text-amber transition-colors">N-Type TOPCon Bifacial Panels</a></li>
+                    <li><a href="#calculator" class="hover:text-amber transition-colors">PM Surya Ghar Subsidy Guide</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-display font-bold text-sm text-amber mb-3.5">Regional EPC Hubs</h4>
+                <ul class="space-y-2 text-xs text-white/75">
+                    <li><strong class="text-white">Gandhinagar:</strong> Gift City Road, Kudasan</li>
+                    <li><strong class="text-white">Ahmedabad:</strong> SG Highway, Bodakdev</li>
+                    <li><strong class="text-white">Surat & Vadodara:</strong> Ring Road & Alkapuri</li>
+                    <li><strong class="text-white">Pune & Jaipur:</strong> Baner & Malviya Nagar</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-display font-bold text-sm text-amber mb-3.5">Solar Engineering Desk</h4>
+                <p class="text-xs text-white/75 mb-3">
+                    Need a shadow-free 3D roof layout? Book a complimentary visit by our solar engineers.
+                </p>
+                <button 
+                    onclick="openQuoteDrawer('survey')"
+                    class="w-full py-3 rounded-full bg-amber hover:bg-amber/90 text-forest font-display font-bold text-xs tracking-wide transition-colors"
+                >
+                    Schedule Free Site Survey
+                </button>
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-white/60 gap-2">
+                <span>© 2026 SunVolt Solar Install Pvt. Ltd. All Rights Reserved.</span>
+                <span>UGVCL • DGVCL • MGVCL • PGVCL • TORRENT POWER • MSEDCL</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         TECHNICAL SPEC MODAL (Packages & Tier-1 Hardware)
+         ===================================================================== -->
+    <div id="specModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest/70 backdrop-blur-xs">
+        <div class="bg-canvas border border-sageBorder rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeSpecModal()" aria-label="Close Modal" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-sage hover:bg-sageBorder text-forest flex items-center justify-center text-xs font-mono">
+                ✕
+            </button>
+            <div id="specModalBody" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER QUOTE BUILDER & FREE SITE SURVEY DRAWER
+         ===================================================================== -->
+    <div id="drawerBackdrop" onclick="closeQuoteDrawer()" class="fixed inset-0 z-50 hidden bg-forest/60 backdrop-blur-xs"></div>
+    <aside id="quoteDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-canvas border-l border-sageBorder transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-5 bg-forest text-white flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-solar-panel text-amber"></i>
+                <h3 class="font-display font-bold text-lg">SunVolt Solar Desk</h3>
+            </div>
+            <button onclick="closeQuoteDrawer()" class="w-8 h-8 rounded-full bg-forestLight hover:bg-amber hover:text-forest text-white text-xs font-mono transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Drawer Mode Tabs -->
+        <div class="px-5 pt-3 bg-sage border-b border-sageBorder flex gap-2">
+            <button 
+                id="tabQuoteBtn" 
+                onclick="switchDrawerMode('quote')" 
+                class="flex-1 py-2.5 text-xs font-display font-bold border-b-2 border-forest text-forest transition-colors"
+            >
+                Selected Quote (<span id="drawerQuoteCount">0</span>)
+            </button>
+            <button 
+                id="tabSurveyBtn" 
+                onclick="switchDrawerMode('survey')" 
+                class="flex-1 py-2.5 text-xs font-display font-semibold border-b-2 border-transparent text-forestMuted hover:text-forest transition-colors"
+            >
+                Free Site Survey
+            </button>
+        </div>
+
+        <!-- Tab 1: Selected Packages & Hardware Quote -->
+        <div id="drawerQuoteView" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <!-- Tab 2: Book Free Site Survey Form -->
+        <div id="drawerSurveyView" class="hidden flex-1 overflow-y-auto p-5">
+            <div class="rounded-2xl bg-emeraldSoft/70 border border-emerald/30 p-3.5 mb-4 text-xs text-forest">
+                <strong class="font-display block mb-0.5">✦ Complimentary Engineer Visit</strong>
+                Includes 3D shadow audit, sanctioned load check & exact PM Surya Ghar subsidy eligibility report.
+            </div>
+
+            <form onsubmit="submitSiteSurvey(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label class="font-mono font-bold text-[10px] uppercase text-forestMuted block mb-1">Full Name *</label>
+                    <input type="text" id="surveyName" required placeholder="e.g. Amitabh Shah" class="w-full bg-sage border border-sageBorder focus:border-forest rounded-xl px-3.5 py-2.5 text-forest focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="font-mono font-bold text-[10px] uppercase text-forestMuted block mb-1">Mobile / WhatsApp Number *</label>
+                    <input type="tel" id="surveyPhone" required placeholder="+91 98250 XXXXX" class="w-full bg-sage border border-sageBorder focus:border-forest rounded-xl px-3.5 py-2.5 text-forest focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="font-mono font-bold text-[10px] uppercase text-forestMuted block mb-1">City / Pincode *</label>
+                        <input type="text" id="surveyCity" required placeholder="Gandhinagar / 382010" class="w-full bg-sage border border-sageBorder focus:border-forest rounded-xl px-3.5 py-2.5 text-forest focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="font-mono font-bold text-[10px] uppercase text-forestMuted block mb-1">Monthly Bill</label>
+                        <select id="surveyBill" class="w-full bg-sage border border-sageBorder focus:border-forest rounded-xl px-3 py-2.5 text-forest focus:outline-none">
+                            <option>₹2,000 – ₹4,000</option>
+                            <option selected>₹4,000 – ₹8,000</option>
+                            <option>₹8,000 – ₹15,000</option>
+                            <option>₹15,000+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="font-mono font-bold text-[10px] uppercase text-forestMuted block mb-1">Roof Type</label>
+                    <select id="surveyRoof" class="w-full bg-sage border border-sageBorder focus:border-forest rounded-xl px-3.5 py-2.5 text-forest focus:outline-none">
+                        <option>RCC Flat Terrace (Bungalow / Tenement)</option>
+                        <option>Elevated Pergola / High-Rise Structure</option>
+                        <option>Industrial / Commercial Shed</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-amber hover:bg-amber/90 text-forest font-display font-bold text-xs tracking-wide shadow-xs transition-colors mt-2">
+                    Confirm Free Engineer Visit
+                </button>
+            </form>
+        </div>
+
+        <!-- Drawer Quote Footer -->
+        <div id="drawerQuoteFooter" class="p-5 bg-sage border-t border-sageBorder space-y-3">
+            <div class="space-y-1 text-xs font-mono">
+                <div class="flex justify-between text-forestMuted">
+                    <span>Estimated System Value</span>
+                    <span id="drawerQuoteTotal" class="font-bold text-forest text-base">₹0</span>
+                </div>
+                <span class="text-[10px] text-emerald block">✓ Includes 5-Yr Free AMC & Net-Metering Liaison</span>
+            </div>
+
+            <div class="space-y-2">
+                <button onclick="sendDrawerQuoteWhatsApp()" class="w-full py-3 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Send Quote to WhatsApp</span>
+                </button>
+                <button onclick="switchDrawerMode('survey')" class="w-full py-3 rounded-full bg-forest hover:bg-forestLight text-white font-display font-bold text-xs transition-colors">
+                    Book Site Survey for This Quote
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="solarToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-forest text-white border border-amber px-4 py-3 rounded-full shadow-xl text-xs font-mono">
+        <span class="w-2 h-2 rounded-full bg-emerald"></span>
+        <span id="solarToastMsg">Added to Quote</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT SOLAR EPC ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. VERIFIED SOLAR PACKAGES & HARDWARE DATA (8 Items across 2 Sections)
+        const solarCatalog = [
+            // SECTION 1: TURNKEY ROOFTOP SOLAR PACKAGES
+            {
+                id: 1,
+                section: 'packages',
+                tag: '₹78,000 SUBSIDY',
+                tagStyle: 'bg-emerald text-white',
+                capacity: '3 kW On-Grid',
+                dailyUnits: '12–14 Units/Day',
+                name: '3 kW Home Starter Pack',
+                subtitle: 'Ideal for 2–3 BHK Homes (Bill ₹3k–₹4.5k)',
+                price: 122000,
+                mrpLabel: 'Net after ₹78k Govt Subsidy',
+                specs: [
+                    '6 × 550W N-Type TOPCon Bifacial Modules',
+                    '3 kW Smart Wi-Fi Single-Phase Inverter',
+                    'Hot-Dip Galvanized 160 km/h Structure',
+                    'Complete DISCOM Net-Metering & Subsidy Filing'
+                ],
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2,
+                section: 'packages',
+                tag: 'MOST POPULAR',
+                tagStyle: 'bg-amber text-forest',
+                capacity: '5 kW On-Grid',
+                dailyUnits: '20–23 Units/Day',
+                name: '5 kW Family Villa Pack',
+                subtitle: 'Ideal for 3–4 BHK + 2 ACs (Bill ₹5k–₹7.5k)',
+                price: 232000,
+                mrpLabel: 'Net after ₹78k Govt Subsidy',
+                specs: [
+                    '9 × 550W N-Type TOPCon Bifacial Modules',
+                    '5 kW Dual-MPPT Smart Cloud Inverter',
+                    'AC/DC Surge Protection & Copper Earthing',
+                    '5 Years Free Preventive Maintenance & Cleaning Kit'
+                ],
+                image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 3,
+                section: 'packages',
+                tag: '₹78,000 SUBSIDY',
+                tagStyle: 'bg-emerald text-white',
+                capacity: '8 kW Three-Phase',
+                dailyUnits: '32–36 Units/Day',
+                name: '8 kW Bungalow Pro Pack',
+                subtitle: 'Ideal for Large Villas & EV Charging',
+                price: 394000,
+                mrpLabel: 'Net after ₹78k Govt Subsidy',
+                specs: [
+                    '15 × 550W N-Type TOPCon Bifacial Modules',
+                    '8 kW Three-Phase Zero-Export Ready Inverter',
+                    'Elevated High-Rise Pergola Option Included',
+                    '25-Year Linear Power Output Warranty'
+                ],
+                image: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 4,
+                section: 'packages',
+                tag: '24/7 BACKUP',
+                tagStyle: 'bg-forest text-amber',
+                capacity: '10 kW + 5kWh',
+                dailyUnits: '40–45 Units/Day',
+                name: '10 kW Hybrid Battery Pack',
+                subtitle: 'Zero-Outage Power + Net-Meter Export',
+                price: 585000,
+                mrpLabel: 'Includes 5kWh LiFePO4 Wall Battery',
+                specs: [
+                    '18 × 550W N-Type TOPCon Bifacial Modules',
+                    '10 kW 3-Phase Hybrid Inverter (<10ms UPS Switch)',
+                    '5 kWh Wall-Mounted LiFePO4 Battery (6,000 Cycles)',
+                    'Powers Heavy Loads & ACs Even During Grid Outages'
+                ],
+                image: 'https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // SECTION 2: TIER-1 SOLAR HARDWARE & INVERTERS
+            {
+                id: 5,
+                section: 'hardware',
+                tag: '22.8% EFFICIENCY',
+                tagStyle: 'bg-emerald text-white',
+                capacity: '550 Wp Mono',
+                dailyUnits: 'Bifacial Glass-Glass',
+                name: 'N-Type TOPCon Bifacial 550W Panel',
+                subtitle: 'ALMM & BIS Certified • 30-Yr Linear Warranty',
+                price: 16800,
+                mrpLabel: 'Per Module (Incl. GST)',
+                specs: [
+                    '144 Half-Cut M10 N-Type TOPCon Solar Cells',
+                    'Up to 15% Rear-Side Albedo Bifacial Gain',
+                    'PID Resistant & Low-Light Morning Performance',
+                    '2400 Pa Wind Load & 5400 Pa Snow Load Rated'
+                ],
+                image: 'https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 6,
+                section: 'hardware',
+                tag: 'IP65 WEATHERPROOF',
+                tagStyle: 'bg-amber text-forest',
+                capacity: '5 kW Hybrid',
+                dailyUnits: 'Dual MPPT • Wi-Fi',
+                name: 'Smart Hybrid Wi-Fi Inverter 5kW',
+                subtitle: 'Supports On-Grid Net Metering + Battery',
+                price: 74500,
+                mrpLabel: '10-Year Manufacturer Warranty',
+                specs: [
+                    '98.4% Peak Conversion Efficiency with Dual MPPT',
+                    'Built-in Wi-Fi & 4G Dongle for Live App Telemetry',
+                    'Sub-10ms Automatic UPS Switchover for Sensitive Electronics',
+                    'IP65 Dust & Monsoon-Proof Die-Cast Aluminum Body'
+                ],
+                image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 7,
+                section: 'hardware',
+                tag: '6,000 CYCLES',
+                tagStyle: 'bg-forest text-amber',
+                capacity: '5.12 kWh LFP',
+                dailyUnits: '51.2V • 100Ah',
+                name: 'LiFePO4 Solar Wall Battery 5kWh',
+                subtitle: 'Automotive-Grade Prismatic LFP Cells',
+                price: 118000,
+                mrpLabel: '10-Year Replacement Warranty',
+                specs: [
+                    'Safe, Non-Combustible Lithium Iron Phosphate Chemistry',
+                    'Smart BMS with Cell-Level Temperature & Voltage Balancing',
+                    'Wall-Mountable Sleek Architectural Enclosure',
+                    'Expandable up to 40 kWh in Parallel'
+                ],
+                image: 'https://images.unsplash.com/photo-1548613053-22087dd8edb8?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 8,
+                section: 'hardware',
+                tag: '160 KM/H RATED',
+                tagStyle: 'bg-emerald text-white',
+                capacity: '80 Micron HDG',
+                dailyUnits: 'Zero-Rust Steel',
+                name: 'Galvanized Wind-Proof Mounting Structure',
+                subtitle: 'Hot-Dip Galvanized + SS304 Fasteners',
+                price: 24500,
+                mrpLabel: 'Per 3kW–5kW Bay Kit',
+                specs: [
+                    '80+ Micron Hot-Dip Galvanized Structural Steel',
+                    'Stainless Steel 304 Anti-Theft Bolts & Mid/End Clamps',
+                    'Hilti Chemical Anchor Grouting with Waterproof EPDM Pad',
+                    '25-Year Structural Corrosion Guarantee'
+                ],
+                image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // 2. STATE MANAGEMENT
+        let quoteItems = [];
+        let propertyType = 'residential'; // 'residential' | 'commercial'
+
+        function formatINR(num) {
+            return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        function getSolarFallback(title) {
+            return `https://placehold.co/600x420/0F2922/F59E0B?text=${encodeURIComponent(title)}`;
+        }
+
+        // 3. INTERACTIVE SOLAR SAVINGS & PM SURYA GHAR SUBSIDY CALCULATOR
+        function setPropertyType(type) {
+            propertyType = type;
+            const resBtn = document.getElementById('btnPropResidential');
+            const comBtn = document.getElementById('btnPropCommercial');
+            const note = document.getElementById('subsidyPolicyNote');
+
+            if (type === 'residential') {
+                resBtn.className = 'py-2.5 px-3 rounded-xl bg-forest text-white font-display font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-2xs';
+                comBtn.className = 'py-2.5 px-3 rounded-xl text-forestMuted hover:text-forest font-display font-bold text-xs transition-all flex items-center justify-center gap-2';
+                note.textContent = '✓ Eligible for PM Surya Ghar DBT Subsidy (₹30k for 1kW, ₹60k for 2kW, ₹78k for 3kW+)';
+                note.className = 'text-[11px] text-emerald font-medium mt-2';
+            } else {
+                comBtn.className = 'py-2.5 px-3 rounded-xl bg-forest text-white font-display font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-2xs';
+                resBtn.className = 'py-2.5 px-3 rounded-xl text-forestMuted hover:text-forest font-display font-bold text-xs transition-all flex items-center justify-center gap-2';
+                note.textContent = '⚡ Commercial Plants qualify for 40% Accelerated Depreciation Tax Benefit (No DBT Subsidy)';
+                note.className = 'text-[11px] text-amber font-medium mt-2';
+            }
+
+            updateSolarCalculator();
+        }
+
+        function setQuickBill(amount) {
+            const slider = document.getElementById('billRangeSlider');
+            slider.value = amount;
+            updateSolarCalculator();
+        }
+
+        function getCalculatorMetrics() {
+            const monthlyBill = parseInt(document.getElementById('billRangeSlider').value, 10);
+            // Approx 1 kW offsets ~₹1,200/month in Indian tariff slabs
+            const recKw = Math.max(1, Math.min(25, Math.round(monthlyBill / 1200)));
+            const roofArea = recKw * 90; // ~90 sq.ft per kW with modern 550W TOPCon modules
+
+            // Tiered EPC Pricing per kW
+            const ratePerKw = recKw <= 3 ? 66000 : recKw <= 6 ? 62000 : 58000;
+            const grossCost = recKw * ratePerKw;
+
+            // PM Surya Ghar Muft Bijli Yojana Subsidy Logic (Residential only)
+            let subsidy = 0;
+            if (propertyType === 'residential') {
+                if (recKw === 1) subsidy = 30000;
+                else if (recKw === 2) subsidy = 60000;
+                else subsidy = 78000; // ₹78,000 cap for 3kW and above
+            }
+
+            const netCost = Math.max(0, grossCost - subsidy);
+            const annualSavings = Math.round(monthlyBill * 12 * 0.92); // 92% bill offset
+            const paybackYears = (netCost / Math.max(1, annualSavings)).toFixed(1);
+            const lifetimeLakhs = ((annualSavings * 25) / 100000).toFixed(1);
+
+            return {
+                monthlyBill,
+                recKw,
+                roofArea,
+                grossCost,
+                subsidy,
+                netCost,
+                annualSavings,
+                paybackYears,
+                lifetimeLakhs
+            };
+        }
+
+        function updateSolarCalculator() {
+            const m = getCalculatorMetrics();
+
+            document.getElementById('sliderBillDisplay').textContent = formatINR(m.monthlyBill);
+            document.getElementById('calcSystemKw').textContent = `${m.recKw} kW`;
+            document.getElementById('calcRoofArea').textContent = `${m.roofArea} sq.ft`;
+            document.getElementById('calcPayback').textContent = `${m.paybackYears} Yrs`;
+            document.getElementById('calcGrossCost').textContent = formatINR(m.grossCost);
+            document.getElementById('calcSubsidyAmount').textContent = m.subsidy > 0 ? `- ${formatINR(m.subsidy)}` : '₹0 (Commercial)';
+            document.getElementById('calcNetCost').textContent = formatINR(m.netCost);
+            document.getElementById('calcAnnualSavings').textContent = `${formatINR(m.annualSavings)} / yr`;
+            document.getElementById('calcLifetimeSavings').textContent = `₹${m.lifetimeLakhs} Lakhs`;
+        }
+
+        function sendCalculatorQuoteWhatsApp() {
+            const m = getCalculatorMetrics();
+            const propLabel = propertyType === 'residential' ? 'Residential Home (PM Surya Ghar)' : 'Commercial / Industrial';
+
+            const msg = `☀️ *SUNVOLT SOLAR INSTALL — CUSTOM SAVINGS QUOTE* ☀️\n\n` +
+                `*Property Type:* ${propLabel}\n` +
+                `*Monthly Electricity Bill:* ${formatINR(m.monthlyBill)}\n` +
+                `*Recommended System:* ${m.recKw} kW N-Type TOPCon\n` +
+                `*Shadow-Free Roof Needed:* ${m.roofArea} sq.ft\n` +
+                `*Gross EPC Cost:* ${formatINR(m.grossCost)}\n` +
+                `*Govt. Subsidy (DBT):* ${formatINR(m.subsidy)}\n` +
+                `*Net Effective Cost:* *${formatINR(m.netCost)}*\n` +
+                `*Est. Annual Savings:* ${formatINR(m.annualSavings)} (Payback: ${m.paybackYears} Yrs)\n\n` +
+                `Please schedule my complimentary 3D drone roof survey.`;
+
+            window.open(`https://wa.me/919825078500?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // 4. RENDER SOLAR PACKAGES & HARDWARE CARDS (Desktop 4-Col | Mobile Side-Scroll)
+        function createSolarCard(item) {
+            const primaryActionLabel = item.section === 'packages' ? 'Select Package' : 'Add to Quote';
+
+            return `
+            <article 
+                onclick="openSpecModal(${item.id})"
+                class="w-[245px] sm:w-[270px] lg:w-auto shrink-0 snap-start bg-canvas border border-sageBorder hover:border-emerald rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer shadow-2xs hover:shadow-md transition-all duration-200 group"
+            >
+                <div>
+                    <!-- Solar Photo Frame -->
+                    <div class="relative aspect-[4/3] bg-forest overflow-hidden border-b border-sageBorder">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.name}" 
+                            loading="lazy"
+                            onerror="this.src='${getSolarFallback(item.name)}'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-1">
+                            <span class="px-2.5 py-1 rounded-full ${item.tagStyle} font-mono text-[9px] font-bold uppercase tracking-wider shadow-2xs">
+                                ${item.tag}
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md bg-canvas/95 text-forest font-mono text-[10px] font-bold">
+                                ${item.capacity}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Details -->
+                    <div class="p-4 pb-3">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-emerald font-semibold mb-1">
+                            <span>⚡ ${item.dailyUnits}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-forest leading-snug line-clamp-1 group-hover:text-emerald transition-colors">
+                            ${item.name}
+                        </h3>
+                        <p class="text-[11px] text-forestMuted mt-1 line-clamp-2">
+                            ${item.subtitle}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Price + Dual Action Footer -->
+                <div class="p-4 pt-2.5 border-t border-sageBorder/70 space-y-2.5">
+                    <div>
+                        <span class="font-mono font-bold text-lg text-forest block leading-none">${formatINR(item.price)}</span>
+                        <span class="text-[10px] text-forestMuted mt-1 block">${item.mrpLabel}</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5" onclick="event.stopPropagation()">
+                        <button 
+                            onclick="openSpecModal(${item.id})"
+                            class="py-2 rounded-xl bg-sage hover:bg-sageBorder text-forest font-display font-bold text-[11px] transition-colors"
+                        >
+                            Inspect Specs
+                        </button>
+                        <button 
+                            onclick="addItemToQuote(${item.id})"
+                            class="py-2 rounded-xl bg-forest hover:bg-forestLight text-white font-display font-bold text-[11px] transition-colors"
+                        >
+                            ${primaryActionLabel}
+                        </button>
+                    </div>
+                </div>
+            </article>
+            `;
+        }
+
+        function renderSolarCatalog() {
+            ['packages', 'hardware'].forEach(sec => {
+                const container = document.getElementById(`grid-${sec}`);
+                const items = solarCatalog.filter(i => i.section === sec);
+                container.innerHTML = items.map(item => createSolarCard(item)).join('');
+            });
+        }
+
+        function scrollSolarCarousel(containerId, dir) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            el.scrollBy({ left: dir * el.clientWidth * 0.82, behavior: 'smooth' });
+        }
+
+        // 5. TECHNICAL SPEC MODAL
+        function openSpecModal(itemId) {
+            const item = solarCatalog.find(i => i.id === itemId);
+            if (!item) return;
+
+            const modal = document.getElementById('specModal');
+            const body = document.getElementById('specModalBody');
+
+            body.innerHTML = `
+                <div class="bg-sage p-5 flex flex-col justify-between border-b md:border-b-0 md:border-r border-sageBorder">
+                    <div class="rounded-2xl overflow-hidden bg-forest aspect-[4/3] border border-sageBorder">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.name}" 
+                            onerror="this.src='${getSolarFallback(item.name)}'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="mt-4 p-3.5 rounded-2xl bg-canvas border border-sageBorder font-mono text-xs space-y-1.5">
+                        <div class="flex justify-between">
+                            <span class="text-forestMuted">Rated Output:</span>
+                            <strong class="text-forest">${item.capacity}</strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-forestMuted">Generation / Spec:</span>
+                            <strong class="text-emerald">${item.dailyUnits}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full ${item.tagStyle} font-mono text-[10px] font-bold uppercase">
+                            ${item.tag}
+                        </span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-forest mt-2 leading-tight">
+                            ${item.name}
+                        </h3>
+                        <p class="text-xs text-forestMuted mt-1">${item.subtitle}</p>
+
+                        <div class="mt-3 pb-3 border-b border-sageBorder">
+                            <span class="font-mono font-bold text-2xl text-forest">${formatINR(item.price)}</span>
+                            <span class="text-[11px] text-emerald font-medium block">${item.mrpLabel}</span>
+                        </div>
+
+                        <div class="mt-3.5">
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-forestMuted block mb-2">
+                                Engineering Bill of Materials (BOM)
+                            </span>
+                            <ul class="space-y-2 text-xs text-forest/90">
+                                ${item.specs.map(sp => `
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-emerald mt-0.5 shrink-0"></i>
+                                        <span>${sp}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="addItemToQuote(${item.id}); closeSpecModal();"
+                        class="w-full py-3.5 rounded-full bg-forest hover:bg-forestLight text-white font-display font-bold text-xs tracking-wide transition-colors flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid fa-plus text-amber"></i>
+                        <span>Add to Solar Quote — ${formatINR(item.price)}</span>
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSpecModal() {
+            const modal = document.getElementById('specModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 6. QUOTE BUILDER & SITE SURVEY DRAWER LOGIC
+        let activeDrawerMode = 'quote';
+
+        function addItemToQuote(itemId) {
+            const item = solarCatalog.find(i => i.id === itemId);
+            if (!item) return;
+
+            const existingIdx = quoteItems.findIndex(q => q.id === item.id);
+            if (existingIdx > -1) {
+                quoteItems[existingIdx].qty += 1;
+            } else {
+                quoteItems.push({
+                    id: item.id,
+                    name: item.name,
+                    capacity: item.capacity,
+                    price: item.price,
+                    image: item.image,
+                    qty: 1
+                });
+            }
+
+            syncQuoteDrawer();
+            showSolarToast(`${item.name} added to your Solar Quote`);
+        }
+
+        function updateQuoteQty(index, delta) {
+            quoteItems[index].qty += delta;
+            if (quoteItems[index].qty <= 0) {
+                quoteItems.splice(index, 1);
+            }
+            syncQuoteDrawer();
+        }
+
+        function removeQuoteEntry(index) {
+            quoteItems.splice(index, 1);
+            syncQuoteDrawer();
+        }
+
+        function switchDrawerMode(mode) {
+            activeDrawerMode = mode;
+            const quoteBtn = document.getElementById('tabQuoteBtn');
+            const surveyBtn = document.getElementById('tabSurveyBtn');
+            const quoteView = document.getElementById('drawerQuoteView');
+            const surveyView = document.getElementById('drawerSurveyView');
+            const footer = document.getElementById('drawerQuoteFooter');
+
+            if (mode === 'quote') {
+                quoteBtn.className = 'flex-1 py-2.5 text-xs font-display font-bold border-b-2 border-forest text-forest transition-colors';
+                surveyBtn.className = 'flex-1 py-2.5 text-xs font-display font-semibold border-b-2 border-transparent text-forestMuted hover:text-forest transition-colors';
+                quoteView.classList.remove('hidden');
+                surveyView.classList.add('hidden');
+                if (quoteItems.length > 0) footer.classList.remove('hidden');
+            } else {
+                surveyBtn.className = 'flex-1 py-2.5 text-xs font-display font-bold border-b-2 border-forest text-forest transition-colors';
+                quoteBtn.className = 'flex-1 py-2.5 text-xs font-display font-semibold border-b-2 border-transparent text-forestMuted hover:text-forest transition-colors';
+                surveyView.classList.remove('hidden');
+                quoteView.classList.add('hidden');
+                footer.classList.add('hidden');
+            }
+        }
+
+        function syncQuoteDrawer() {
+            const totalUnits = quoteItems.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('quoteBadgeCount').textContent = totalUnits;
+            document.getElementById('drawerQuoteCount').textContent = totalUnits;
+
+            const view = document.getElementById('drawerQuoteView');
+            const footer = document.getElementById('drawerQuoteFooter');
+
+            if (quoteItems.length === 0) {
+                footer.classList.add('hidden');
+                view.innerHTML = `
+                    <div class="py-14 px-4 text-center">
+                        <div class="w-12 h-12 rounded-full bg-sage border border-sageBorder flex items-center justify-center text-emerald mx-auto mb-3">
+                            <i class="fa-solid fa-solar-panel"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-forest">No Solar Package Selected</h4>
+                        <p class="text-xs text-forestMuted mt-1 max-w-xs mx-auto">
+                            Add a turnkey rooftop solar package or Tier-1 inverter hardware to generate an instant EPC quote.
+                        </p>
+                        <button onclick="switchDrawerMode('survey')" class="mt-5 px-5 py-2.5 rounded-full bg-amber text-forest font-display font-bold text-xs">
+                            Book Free Site Survey Instead
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (activeDrawerMode === 'quote') footer.classList.remove('hidden');
+            const totalCost = quoteItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+            document.getElementById('drawerQuoteTotal').textContent = formatINR(totalCost);
+
+            view.innerHTML = quoteItems.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-sage border border-sageBorder flex items-center gap-3">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-sageBorder shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h5 class="font-display font-bold text-xs text-forest truncate">${item.name}</h5>
+                            <button onclick="removeQuoteEntry(${idx})" aria-label="Remove" class="text-forestMuted hover:text-red-600 text-xs">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald font-semibold block mt-0.5">${item.capacity}</span>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-mono font-bold text-xs text-forest">${formatINR(item.price * item.qty)}</span>
+                            <div class="flex items-center bg-canvas border border-sageBorder rounded-full overflow-hidden font-mono text-xs">
+                                <button onclick="updateQuoteQty(${idx}, -1)" class="px-2.5 py-0.5 hover:bg-sage">-</button>
+                                <span class="px-2 py-0.5 font-semibold">${item.qty}</span>
+                                <button onclick="updateQuoteQty(${idx}, 1)" class="px-2.5 py-0.5 hover:bg-sage">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openQuoteDrawer(mode = 'quote') {
+            switchDrawerMode(mode);
+            document.getElementById('drawerBackdrop').classList.remove('hidden');
+            document.getElementById('quoteDrawer').classList.remove('translate-x-full');
+        }
+
+        function closeQuoteDrawer() {
+            document.getElementById('drawerBackdrop').classList.add('hidden');
+            document.getElementById('quoteDrawer').classList.add('translate-x-full');
+        }
+
+        function sendDrawerQuoteWhatsApp() {
+            if (quoteItems.length === 0) return;
+            const totalCost = quoteItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+            let msg = `☀️ *SUNVOLT SOLAR INSTALL — SELECTED EPC QUOTE* ☀️\n\n`;
+            quoteItems.forEach((item, i) => {
+                msg += `${i + 1}. *${item.name}* (${item.capacity}) × ${item.qty} = ${formatINR(item.price * item.qty)}\n`;
+            });
+            msg += `\n*Estimated Total:* *${formatINR(totalCost)}*\n*Includes:* DISCOM Net-Metering & 5-Yr AMC\n\nPlease arrange a free site survey.`;
+            window.open(`https://wa.me/919825078500?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function submitSiteSurvey(e) {
+            e.preventDefault();
+            const name = document.getElementById('surveyName').value;
+            const city = document.getElementById('surveyCity').value;
+            e.target.reset();
+            closeQuoteDrawer();
+            showSolarToast(`Site survey booked for ${name} (${city})! Engineer will call within 2 hrs.`);
+        }
+
+        // 7. LIVE TELEMETRY PULSE SIMULATION & TOAST HELPER
+        function startLiveTelemetrySimulation() {
+            const kwEl = document.getElementById('liveTelemetryKw');
+            if (!kwEl) return;
+            const readings = ['5.42 kW', '5.48 kW', '5.39 kW', '5.51 kW', '5.44 kW'];
+            let idx = 0;
+            setInterval(() => {
+                idx = (idx + 1) % readings.length;
+                kwEl.textContent = readings[idx];
+            }, 3000);
+        }
+
+        let toastTimer;
+        function showSolarToast(msg) {
+            const toast = document.getElementById('solarToast');
+            document.getElementById('solarToastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3400);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSpecModal();
+                closeQuoteDrawer();
+            }
+        });
+
+        // Initialize SunVolt Solar Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            updateSolarCalculator();
+            renderSolarCatalog();
+            syncQuoteDrawer();
+            startLiveTelemetrySimulation();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREENROOF ENERGY — Biophilic Rooftop Solar & Clean Architecture India</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (Editorial Serif), Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        limestone: '#FAF8F3',
+                        limestoneDeep: '#F1ECE1',
+                        porcelain: '#FFFFFF',
+                        sandBorder: '#E5DEC9',
+                        pine: '#13312A',
+                        pineLight: '#1E463C',
+                        pineMuted: '#4D665F',
+                        terracotta: '#C85A32',
+                        terracottaSoft: '#FBECE6',
+                        sage: '#5C7C6B',
+                        sageSoft: '#EAF1ED',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean invisible scrollbars for mobile horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Architectural CAD Blueprint Dot Matrix */
+        .bg-cad-dots {
+            background-image: radial-gradient(rgba(19, 49, 42, 0.14) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Custom Range Slider in Terracotta & Botanical Pine */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: #E5DEC9;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #C85A32;
+            border: 3px solid #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(200, 90, 50, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #C85A32;
+            border: 3px solid #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(200, 90, 50, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-limestone text-pine font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- 1. TOP SLIM ECO-TICKER BAR -->
+    <div class="bg-pine text-limestone text-[11px] font-mono py-2 px-4 border-b border-pineLight">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                <span>MNRE & GEDA EMPANELED SOLAR ARCHITECTS</span>
+                <span class="hidden md:inline text-limestone/40">•</span>
+                <span class="hidden md:inline text-sageSoft">5,800+ BIOPHILIC ROOFTOPS COMMISSIONED ACROSS INDIA</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px]">
+                <span class="text-terracotta font-bold">PM SURYA GHAR DBT: UP TO ₹78,000</span>
+                <span class="hidden sm:inline text-limestone/40">|</span>
+                <span class="hidden sm:inline">HELPLINE: 1800-419-8240</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. FLOATING PILL-SHAPED GLASS NAVBAR -->
+    <header class="sticky top-3 z-40 px-3 sm:px-6 pt-2">
+        <div class="max-w-7xl mx-auto bg-porcelain/90 backdrop-blur-xl border border-sandBorder rounded-full px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 shadow-sm">
+            
+            <!-- Brand Mark: GreenRoof Energy -->
+            <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                <div class="w-9 h-9 rounded-full bg-pine text-porcelain flex items-center justify-center border border-terracotta/50 group-hover:bg-terracotta transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
+                        <path d="M4 15L14 6L24 15" stroke="#C85A32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 17C9 13.5 12.5 11 17 11C17 15.5 14.5 19 11 19C9.8 19 9 18.2 9 17Z" fill="#5C7C6B"/>
+                        <path d="M8 21L13 16" stroke="#FAF8F3" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="leading-none">
+                    <span class="font-serif font-bold text-base sm:text-xl tracking-tight text-pine block">
+                        GreenRoof <span class="italic text-terracotta">Energy</span>
+                    </span>
+                    <span class="text-[8px] sm:text-[9px] font-mono tracking-[0.2em] text-pineMuted uppercase block mt-0.5">
+                        SOLAR ARCHITECTURE
+                    </span>
+                </div>
+            </a>
+
+            <!-- Quick Section Links (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold text-pineMuted">
+                <a href="#hero-blueprint" class="hover:text-pine transition-colors">Roof Blueprint</a>
+                <a href="#configurator" class="hover:text-pine transition-colors">Subsidy Configurator</a>
+                <a href="#sec-systems" class="hover:text-pine transition-colors">Solar Systems</a>
+                <a href="#sec-components" class="hover:text-pine transition-colors">Storage & Hardware</a>
+                <a href="#timeline" class="hover:text-pine transition-colors">Process</a>
+            </nav>
+
+            <!-- Right Actions: Subsidy Estimator + Solar Plan Drawer Counter Badge -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <a 
+                    href="#configurator" 
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-terracottaSoft hover:bg-terracotta/15 border border-terracotta/30 text-terracotta text-xs font-bold transition-colors"
+                >
+                    <i class="fa-solid fa-calculator text-[11px]"></i>
+                    <span>Subsidy Estimator</span>
+                </a>
+
+                <button 
+                    onclick="openPlanDrawer('plan')" 
+                    class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-pine hover:bg-pineLight text-porcelain text-xs font-semibold transition-all shadow-2xs"
+                    aria-label="Open Solar Plan Drawer"
+                >
+                    <i class="fa-solid fa-layer-group text-terracotta"></i>
+                    <span>Solar Plan</span>
+                    <span id="navPlanBadge" class="px-1.5 py-0.5 rounded-full bg-terracotta text-white font-mono text-[10px] font-bold leading-none">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Quick Jump Pills -->
+        <div class="lg:hidden max-w-7xl mx-auto mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-mono whitespace-nowrap px-1">
+            <a href="#configurator" class="px-3 py-1 rounded-full bg-terracotta text-white font-semibold shadow-2xs">⚡ Subsidy Estimator</a>
+            <a href="#sec-systems" class="px-3 py-1 rounded-full bg-porcelain border border-sandBorder text-pine">Rooftop Systems</a>
+            <a href="#sec-components" class="px-3 py-1 rounded-full bg-porcelain border border-sandBorder text-pine">Panels & Batteries</a>
+            <a href="#timeline" class="px-3 py-1 rounded-full bg-porcelain border border-sandBorder text-pine">4-Stage Process</a>
+        </div>
+    </header>
+
+    <!-- 3. ASYMMETRIC SPLIT-EDITORIAL HERO WITH INTERACTIVE ROOF-TYPE SELECTOR -->
+    <section id="hero-blueprint" class="pt-6 sm:pt-10 pb-12 sm:pb-16 border-b border-sandBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Left 6 Columns: Bold Serif Headline, Value Proposition & Interactive Roof-Type Tabs -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sageSoft border border-sage/30 text-[11px] font-mono font-semibold text-pine">
+                        <i class="fa-solid fa-leaf text-sage"></i>
+                        <span>BIOPHILIC SOLAR ARCHITECTURE • ZERO ROOF PENETRATION</span>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <h1 class="font-serif font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-pine leading-[1.06] tracking-tight">
+                            Turn Every Roof Into a <span class="italic text-terracotta font-bold">Living Powerhouse.</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-pineMuted max-w-xl leading-relaxed">
+                            Custom-engineered N-Type TOPCon solar structures tailored to your exact roof geometry. Cool your top floor by up to <strong class="text-pine">4°C</strong> while slashing grid electricity bills by <strong class="text-pine">90%</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Roof-Type Selector Tabs -->
+                    <div class="space-y-2.5 pt-1">
+                        <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-pineMuted block">
+                            1. Select Your Roof Architecture to Preview Engineering Blueprint:
+                        </span>
+                        <div class="grid grid-cols-2 gap-2" id="roofTypeTabs">
+                            <button 
+                                onclick="selectHeroRoofType(0)"
+                                class="roof-tab-btn p-3 rounded-2xl bg-pine text-porcelain border border-pine text-left transition-all shadow-xs"
+                            >
+                                <div class="flex items-center justify-between">
+                                    <i class="fa-solid fa-building-columns text-terracotta text-sm"></i>
+                                    <span class="font-mono text-[9px] uppercase opacity-75">TYPE 01</span>
+                                </div>
+                                <span class="font-bold text-xs sm:text-sm block mt-1.5">RCC Flat Terrace</span>
+                            </button>
+
+                            <button 
+                                onclick="selectHeroRoofType(1)"
+                                class="roof-tab-btn p-3 rounded-2xl bg-porcelain hover:bg-limestoneDeep text-pine border border-sandBorder text-left transition-all"
+                            >
+                                <div class="flex items-center justify-between">
+                                    <i class="fa-solid fa-house-chimney text-sage text-sm"></i>
+                                    <span class="font-mono text-[9px] uppercase text-pineMuted">TYPE 02</span>
+                                </div>
+                                <span class="font-bold text-xs sm:text-sm block mt-1.5">Sloped Clay/Metal Roof</span>
+                            </button>
+
+                            <button 
+                                onclick="selectHeroRoofType(2)"
+                                class="roof-tab-btn p-3 rounded-2xl bg-porcelain hover:bg-limestoneDeep text-pine border border-sandBorder text-left transition-all"
+                            >
+                                <div class="flex items-center justify-between">
+                                    <i class="fa-solid fa-archway text-sage text-sm"></i>
+                                    <span class="font-mono text-[9px] uppercase text-pineMuted">TYPE 03</span>
+                                </div>
+                                <span class="font-bold text-xs sm:text-sm block mt-1.5">Elevated Gazebo / Pergola</span>
+                            </button>
+
+                            <button 
+                                onclick="selectHeroRoofType(3)"
+                                class="roof-tab-btn p-3 rounded-2xl bg-porcelain hover:bg-limestoneDeep text-pine border border-sandBorder text-left transition-all"
+                            >
+                                <div class="flex items-center justify-between">
+                                    <i class="fa-solid fa-city text-sage text-sm"></i>
+                                    <span class="font-mono text-[9px] uppercase text-pineMuted">TYPE 04</span>
+                                </div>
+                                <span class="font-bold text-xs sm:text-sm block mt-1.5">Society / Commercial</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Primary & Secondary CTAs -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a 
+                            href="#configurator" 
+                            class="px-6 py-3.5 rounded-full bg-terracotta hover:bg-terracotta/90 text-white font-bold text-xs sm:text-sm tracking-wide shadow-sm transition-all flex items-center gap-2"
+                        >
+                            <span>Configure My Roof & Subsidy</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <button 
+                            onclick="openPlanDrawer('audit')" 
+                            class="px-6 py-3.5 rounded-full bg-porcelain hover:bg-limestoneDeep text-pine border border-sandBorder font-bold text-xs sm:text-sm tracking-wide transition-all"
+                        >
+                            Book Free 3D Roof Audit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right 6 Columns: Dynamic Architectural Solar Blueprint Card -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-3xl bg-porcelain border border-sandBorder p-4 sm:p-6 shadow-md bg-cad-dots relative">
+                        
+                        <!-- Blueprint Header Strip -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-sandBorder">
+                            <div>
+                                <span id="bpCodeTag" class="font-mono text-[10px] font-bold uppercase tracking-widest text-terracotta block">
+                                    CAD SPEC // GR-RCC-01
+                                </span>
+                                <h2 id="bpTitle" class="font-serif font-bold text-lg sm:text-xl text-pine">
+                                    RCC Flat Terrace — Ballasted & Anchor Array
+                                </h2>
+                            </div>
+                            <span id="bpWindBadge" class="px-3 py-1 rounded-full bg-pine text-limestone font-mono text-[10px] font-bold">
+                                165 KM/H CYCLONE RATED
+                            </span>
+                        </div>
+
+                        <!-- Clean Rooftop Visual + Architectural Schematic Overlay -->
+                        <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-pine border border-sandBorder">
+                            <img 
+                                id="bpImage"
+                                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=85" 
+                                alt="RCC Flat Terrace Solar Architectural Layout"
+                                onerror="this.src='https://placehold.co/800x500/13312A/FAF8F3?text=GREENROOF+CAD+BLUEPRINT'"
+                                class="w-full h-full object-cover transition-all duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-pine/80 via-transparent to-transparent"></div>
+
+                            <!-- Architectural CAD Callout Pill on Image -->
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-porcelain/95 backdrop-blur-md border border-sandBorder rounded-xl px-3.5 py-2.5">
+                                <span id="bpNote" class="text-xs font-semibold text-pine">
+                                    Hilti chemical grouting + EPDM waterproof seal preserves 100% slab integrity.
+                                </span>
+                                <span class="font-mono text-[10px] font-bold text-sage shrink-0">
+                                    ✓ ZERO LEAKAGE
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 4 Live Architectural Telemetry Parameters -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 font-mono">
+                            <div class="p-3 rounded-2xl bg-limestone border border-sandBorder">
+                                <span class="text-[9px] uppercase text-pineMuted block">Mounting Type</span>
+                                <span id="bpMountType" class="text-xs font-bold text-pine mt-1 block">HDG Tri-Leg</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-limestone border border-sandBorder">
+                                <span class="text-[9px] uppercase text-pineMuted block">Optimal Tilt</span>
+                                <span id="bpTiltAngle" class="text-xs font-bold text-terracotta mt-1 block">18° South</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-limestone border border-sandBorder">
+                                <span class="text-[9px] uppercase text-pineMuted block">Wind Resistance</span>
+                                <span id="bpWindSpeed" class="text-xs font-bold text-pine mt-1 block">165 km/h</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-sageSoft border border-sage/30">
+                                <span class="text-[9px] uppercase text-pineMuted block">Est. Generation</span>
+                                <span id="bpGenRate" class="text-xs font-bold text-sage mt-1 block">4.4 kWh/kW/d</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE 3-STEP ROOF & BILL CONFIGURATOR STRIP -->
+    <section id="configurator" class="bg-limestoneDeep py-12 sm:py-16 border-b border-sandBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta block mb-1">
+                        ✦ REAL-TIME DISCOM & DBT SUBSIDY ENGINE
+                    </span>
+                    <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-pine">
+                        3-Step Roof & Bill Configurator
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-pineMuted max-w-md">
+                    Configure your state DISCOM, monthly electricity spend, and backup preference to generate an instant custom solar plan.
+                </p>
+            </div>
+
+            <div class="bg-porcelain rounded-3xl border border-sandBorder p-5 sm:p-8 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Left 7 Columns: 3 Interactive Inputs -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Step 1: State / DISCOM Selector -->
+                            <div>
+                                <label for="discomSelect" class="font-mono text-[10px] font-bold uppercase tracking-wider text-pineMuted block mb-2">
+                                    Step 01 • Select State / DISCOM
+                                </label>
+                                <select 
+                                    id="discomSelect" 
+                                    onchange="recalculateSolarPlan()"
+                                    class="w-full bg-limestone border border-sandBorder focus:border-terracotta rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-pine focus:outline-none"
+                                >
+                                    <option value="gujarat" selected>Gujarat — UGVCL / MGVCL / DGVCL / PGVCL / Torrent</option>
+                                    <option value="maharashtra">Maharashtra — MSEDCL / Tata Power / Adani</option>
+                                    <option value="rajasthan">Rajasthan — JVVNL / AVVNL / JDVVNL</option>
+                                    <option value="delhi">Delhi NCR — BSES Rajdhani / Yamuna / Tata DDL</option>
+                                    <option value="karnataka">Karnataka — BESCOM / MESCOM / HESCOM</option>
+                                </select>
+                            </div>
+
+                            <!-- Step 3: Net-Metering vs Hybrid Battery Backup Toggle -->
+                            <div>
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-pineMuted block mb-2">
+                                    Step 03 • System Architecture
+                                </span>
+                                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-limestone border border-sandBorder">
+                                    <button 
+                                        id="modeOnGridBtn"
+                                        onclick="setSystemArchitecture('ongrid')"
+                                        class="py-2.5 px-2 rounded-xl bg-pine text-porcelain font-bold text-xs transition-all"
+                                    >
+                                        Net-Metering
+                                    </button>
+                                    <button 
+                                        id="modeHybridBtn"
+                                        onclick="setSystemArchitecture('hybrid')"
+                                        class="py-2.5 px-2 rounded-xl text-pineMuted hover:text-pine font-bold text-xs transition-all"
+                                    >
+                                        Hybrid Battery
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Monthly Electricity Bill Slider (₹1,500 to ₹30,000) -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-limestone border border-sandBorder space-y-3">
+                            <div class="flex items-center justify-between">
+                                <label for="monthlyBillRange" class="font-mono text-[10px] font-bold uppercase tracking-wider text-pineMuted">
+                                    Step 02 • Average Monthly Electricity Bill
+                                </label>
+                                <span class="px-3.5 py-1 rounded-full bg-terracotta text-white font-mono font-bold text-base sm:text-lg">
+                                    <span id="cfgBillText">₹6,000</span><span class="text-xs font-normal opacity-85">/mo</span>
+                                </span>
+                            </div>
+
+                            <input 
+                                type="range" 
+                                id="monthlyBillRange" 
+                                min="1500" 
+                                max="30000" 
+                                step="500" 
+                                value="6000" 
+                                oninput="recalculateSolarPlan()"
+                            >
+
+                            <div class="flex justify-between font-mono text-[10px] text-pineMuted">
+                                <span>₹1,500</span>
+                                <span>₹10,000</span>
+                                <span>₹20,000</span>
+                                <span>₹30,000</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right 5 Columns: Live Output Card + 'Add Custom Plan to Drawer' Button -->
+                    <div class="lg:col-span-5 rounded-3xl bg-pine text-limestone p-6 space-y-5 border border-pineLight shadow-md">
+                        <div class="flex items-center justify-between border-b border-limestone/15 pb-3">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-terracotta font-bold block">RECOMMENDED CONFIGURATION</span>
+                                <span id="cfgPlanHeadline" class="font-serif font-bold text-2xl sm:text-3xl text-white">5 kW Net-Metering</span>
+                            </div>
+                            <span id="cfgRoofSqft" class="px-3 py-1 rounded-full bg-pineLight font-mono text-xs text-sageSoft">
+                                450 sq.ft
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 font-mono">
+                            <div class="p-3 rounded-2xl bg-pineLight/70 border border-limestone/10">
+                                <span class="text-[9px] uppercase text-limestone/70 block">PM Surya Ghar DBT</span>
+                                <span id="cfgSubsidyVal" class="text-lg font-bold text-terracotta mt-0.5 block">₹78,000</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-pineLight/70 border border-limestone/10">
+                                <span class="text-[9px] uppercase text-limestone/70 block">Net System Cost</span>
+                                <span id="cfgNetCostVal" class="text-lg font-bold text-white mt-0.5 block">₹2,32,000</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-pineLight/70 border border-limestone/10">
+                                <span class="text-[9px] uppercase text-limestone/70 block">25-Yr Savings</span>
+                                <span id="cfgLifetimeVal" class="text-lg font-bold text-sageSoft mt-0.5 block">₹16.5 Lakhs</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-pineLight/70 border border-limestone/10">
+                                <span class="text-[9px] uppercase text-limestone/70 block">CO₂ Trees Offset</span>
+                                <span id="cfgTreesVal" class="text-lg font-bold text-sageSoft mt-0.5 block">215 Trees</span>
+                            </div>
+                        </div>
+
+                        <button 
+                            onclick="addCustomConfiguredPlanToDrawer()"
+                            class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta/90 text-white font-bold text-xs sm:text-sm tracking-wide shadow-sm transition-all flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Add Custom Plan to Drawer</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TWO CURATED PRODUCT & SYSTEM SECTIONS (Desktop 4-Col Grid | Mobile Side-Scroll) -->
+    <main class="space-y-0">
+
+        <!-- ===================================================================
+             SECTION 01: COMPLETE ROOFTOP SOLAR SYSTEMS (4 Turnkey Packages)
+             =================================================================== -->
+        <section id="sec-systems" class="bg-limestone py-14 sm:py-18 border-b border-sandBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex items-end justify-between gap-4 pb-4 mb-6 border-b border-sandBorder">
+                    <div>
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta block mb-1">
+                            ✦ SECTION 01 // TURNKEY EPC + NET METERING
+                        </span>
+                        <h2 class="font-serif font-extrabold text-2xl sm:text-4xl text-pine">
+                            Complete Rooftop Solar Systems
+                        </h2>
+                    </div>
+
+                    <!-- Mobile Horizontal Side-Scroll Arrow Buttons -->
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollHorizontalRow('row-systems', -1)" aria-label="Scroll Left" class="w-9 h-9 rounded-full bg-porcelain border border-sandBorder hover:border-pine flex items-center justify-center text-pine text-xs shadow-2xs">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollHorizontalRow('row-systems', 1)" aria-label="Scroll Right" class="w-9 h-9 rounded-full bg-porcelain border border-sandBorder hover:border-pine flex items-center justify-center text-pine text-xs shadow-2xs">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Strictly Responsive: 4-Col Grid on Desktop (`lg:grid-cols-4`), Smooth Horizontal Side-Scroll on Mobile -->
+                <div id="row-systems" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 02: SMART SOLAR COMPONENTS & STORAGE (4 Individual Hardware Items)
+             =================================================================== -->
+        <section id="sec-components" class="bg-porcelain py-14 sm:py-18 border-b border-sandBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex items-end justify-between gap-4 pb-4 mb-6 border-b border-sandBorder">
+                    <div>
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-sage block mb-1">
+                            ◈ SECTION 02 // ALMM & BIS CERTIFIED HARDWARE
+                        </span>
+                        <h2 class="font-serif font-extrabold text-2xl sm:text-4xl text-pine">
+                            Smart Solar Components & Storage
+                        </h2>
+                    </div>
+
+                    <!-- Mobile Horizontal Side-Scroll Arrow Buttons -->
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollHorizontalRow('row-components', -1)" aria-label="Scroll Left" class="w-9 h-9 rounded-full bg-limestone border border-sandBorder hover:border-pine flex items-center justify-center text-pine text-xs shadow-2xs">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollHorizontalRow('row-components', 1)" aria-label="Scroll Right" class="w-9 h-9 rounded-full bg-limestone border border-sandBorder hover:border-pine flex items-center justify-center text-pine text-xs shadow-2xs">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Strictly Responsive: 4-Col Grid on Desktop (`lg:grid-cols-4`), Smooth Horizontal Side-Scroll on Mobile -->
+                <div id="row-components" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. COMPACT 4-STAGE HORIZONTAL TIMELINE: 'FROM ROOF SCAN TO NET-METER SWITCH-ON' -->
+    <section id="timeline" class="bg-limestone py-14 sm:py-16 border-b border-sandBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                <div>
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta block mb-1">
+                        14-DAY TURNKEY COMMISSIONING
+                    </span>
+                    <h2 class="font-serif font-extrabold text-2xl sm:text-4xl text-pine">
+                        From Roof Scan to Net-Meter Switch-On
+                    </h2>
+                </div>
+                <span class="font-mono text-xs text-pineMuted">Zero Paperwork Hassle • End-to-End DISCOM Liaison</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative">
+                
+                <!-- Stage 01 -->
+                <div class="bg-porcelain rounded-2xl border border-sandBorder p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-terracottaSoft text-terracotta">STAGE 01 • DAY 1</span>
+                            <i class="fa-solid fa-compass-drafting text-pine text-base"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-pine">3D LiDAR Roof Scan</h3>
+                        <p class="text-xs text-pineMuted leading-relaxed mt-1.5">
+                            Sun-path shadow simulation maps parapet walls and water tanks to maximize annual kWh yield.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stage 02 -->
+                <div class="bg-porcelain rounded-2xl border border-sandBorder p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-sageSoft text-sage">STAGE 02 • DAY 3</span>
+                            <i class="fa-solid fa-file-shield text-pine text-base"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-pine">DISCOM & Subsidy Filing</h3>
+                        <p class="text-xs text-pineMuted leading-relaxed mt-1.5">
+                            National Portal registration, technical feasibility approval, and DBT subsidy paperwork handled completely.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stage 03 -->
+                <div class="bg-porcelain rounded-2xl border border-sandBorder p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-terracottaSoft text-terracotta">STAGE 03 • DAY 8</span>
+                            <i class="fa-solid fa-solar-panel text-pine text-base"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-pine">1-Day Clean Installation</h3>
+                        <p class="text-xs text-pineMuted leading-relaxed mt-1.5">
+                            Hot-dip galvanized structures anchored with Hilti chemical sealant and waterproof EPDM pads.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stage 04 -->
+                <div class="bg-porcelain rounded-2xl border border-sandBorder p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-pine text-limestone">STAGE 04 • DAY 14</span>
+                            <i class="fa-solid fa-bolt text-terracotta text-base"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-pine">Net-Meter Switch-On</h3>
+                        <p class="text-xs text-pineMuted leading-relaxed mt-1.5">
+                            Bi-directional meter commissioning, live mobile app telemetry setup, and direct bank subsidy release.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CLEAN DARK PINE FOOTER -->
+    <footer class="bg-pine text-limestone">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            
+            <div class="space-y-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center font-serif font-bold text-sm">G</div>
+                    <span class="font-serif font-bold text-xl tracking-tight text-white">GreenRoof <span class="italic text-terracotta">Energy</span></span>
+                </div>
+                <p class="text-xs text-limestone/75 leading-relaxed">
+                    Biophilic solar architecture and turnkey rooftop EPC specialists. Transforming Indian terraces into cool, self-sustaining clean energy hubs.
+                </p>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pineLight border border-sage/40 font-mono text-[10px] text-sageSoft">
+                    <span>● MNRE & GEDA APPROVED EPC</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif font-bold text-base text-white mb-3.5">Rooftop Solutions</h4>
+                <ul class="space-y-2 text-xs text-limestone/75">
+                    <li><a href="#sec-systems" class="hover:text-terracotta transition-colors">3 kW – 8 kW Residential On-Grid</a></li>
+                    <li><a href="#sec-systems" class="hover:text-terracotta transition-colors">Hybrid Solar + LiFePO4 Storage</a></li>
+                    <li><a href="#hero-blueprint" class="hover:text-terracotta transition-colors">Elevated Gazebo & Pergola Solar</a></li>
+                    <li><a href="#configurator" class="hover:text-terracotta transition-colors">PM Surya Ghar DBT Calculator</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif font-bold text-base text-white mb-3.5">Regional Design Studios</h4>
+                <ul class="space-y-2 text-xs text-limestone/75">
+                    <li><strong class="text-white">Gandhinagar:</strong> Infocity Road, Kudasan</li>
+                    <li><strong class="text-white">Ahmedabad:</strong> Sindhu Bhavan Road</li>
+                    <li><strong class="text-white">Pune & Mumbai:</strong> Koregaon Park & BKC</li>
+                    <li><strong class="text-white">Bengaluru & Jaipur:</strong> Indiranagar & C-Scheme</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif font-bold text-base text-white mb-3.5">Free 3D Roof Audit</h4>
+                <p class="text-xs text-limestone/75 mb-3">
+                    Get a custom shadow-analysis CAD drawing and exact subsidy quote for your terrace.
+                </p>
+                <button 
+                    onclick="openPlanDrawer('audit')"
+                    class="w-full py-3 rounded-full bg-terracotta hover:bg-terracotta/90 text-white font-bold text-xs tracking-wide transition-colors"
+                >
+                    Schedule Free Site Audit
+                </button>
+            </div>
+
+        </div>
+
+        <div class="border-t border-limestone/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-limestone/60 gap-2">
+                <span>© 2026 GreenRoof Energy India Pvt. Ltd. All Rights Reserved.</span>
+                <span>UGVCL • MGVCL • DGVCL • PGVCL • MSEDCL • BESCOM • BSES</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         INTERACTIVE TECHNICAL SPEC & ROOF FIT MODAL
+         ===================================================================== -->
+    <div id="specModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pine/75 backdrop-blur-xs">
+        <div class="bg-porcelain border border-sandBorder rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeSpecModal()" aria-label="Close Modal" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-limestone hover:bg-sandBorder text-pine flex items-center justify-center text-xs font-mono">
+                ✕
+            </button>
+            <div id="specModalBody" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER 'SOLAR PLAN & FREE SITE AUDIT DRAWER'
+         ===================================================================== -->
+    <div id="drawerBackdrop" onclick="closePlanDrawer()" class="fixed inset-0 z-50 hidden bg-pine/60 backdrop-blur-xs"></div>
+    <aside id="planDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-limestone border-l border-sandBorder transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-5 bg-pine text-porcelain flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-leaf text-terracotta"></i>
+                <h3 class="font-serif font-bold text-xl">Solar Plan & Site Audit</h3>
+            </div>
+            <button onclick="closePlanDrawer()" aria-label="Close Drawer" class="w-8 h-8 rounded-full bg-pineLight hover:bg-terracotta text-white text-xs font-mono transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Drawer Tab Switcher -->
+        <div class="px-5 pt-3 bg-porcelain border-b border-sandBorder flex gap-2">
+            <button 
+                id="tabBtnPlan" 
+                onclick="switchPlanDrawerTab('plan')" 
+                class="flex-1 py-2.5 text-xs font-bold border-b-2 border-terracotta text-pine transition-colors"
+            >
+                Selected Plan (<span id="drawerPlanCount">0</span>)
+            </button>
+            <button 
+                id="tabBtnAudit" 
+                onclick="switchPlanDrawerTab('audit')" 
+                class="flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-pineMuted hover:text-pine transition-colors"
+            >
+                Free Site Audit
+            </button>
+        </div>
+
+        <!-- Tab 1: Selected Systems & Hardware Items -->
+        <div id="drawerPlanView" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <!-- Tab 2: Free Site Audit & WhatsApp Summary Form -->
+        <div id="drawerAuditView" class="hidden flex-1 overflow-y-auto p-5">
+            <div class="rounded-2xl bg-sageSoft border border-sage/30 p-3.5 mb-4 text-xs text-pine">
+                <strong class="font-serif text-sm block mb-0.5">✦ Complimentary 3D Roof & Shadow Audit</strong>
+                Our solar engineer will inspect your terrace load capacity, net-meter feasibility, and lock your PM Surya Ghar subsidy.
+            </div>
+
+            <form onsubmit="submitAuditBooking(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label class="font-mono font-bold text-[10px] uppercase text-pineMuted block mb-1">Homeowner / Society Name *</label>
+                    <input type="text" id="auditName" required placeholder="e.g. Rohan Mehta" class="w-full bg-porcelain border border-sandBorder focus:border-terracotta rounded-xl px-3.5 py-2.5 text-pine focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="font-mono font-bold text-[10px] uppercase text-pineMuted block mb-1">Phone / WhatsApp Number *</label>
+                    <input type="tel" id="auditPhone" required placeholder="+91 98250 XXXXX" class="w-full bg-porcelain border border-sandBorder focus:border-terracotta rounded-xl px-3.5 py-2.5 text-pine focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="font-mono font-bold text-[10px] uppercase text-pineMuted block mb-1">City & Pincode *</label>
+                        <input type="text" id="auditCity" required placeholder="Gandhinagar 382010" class="w-full bg-porcelain border border-sandBorder focus:border-terracotta rounded-xl px-3.5 py-2.5 text-pine focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="font-mono font-bold text-[10px] uppercase text-pineMuted block mb-1">Roof Structure</label>
+                        <select id="auditRoofType" class="w-full bg-porcelain border border-sandBorder focus:border-terracotta rounded-xl px-3.5 py-2.5 text-pine focus:outline-none">
+                            <option>RCC Flat Terrace</option>
+                            <option>Sloped Clay / Metal Roof</option>
+                            <option>Elevated Gazebo / Pergola</option>
+                            <option>Society / Commercial</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-2 space-y-2">
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-pine hover:bg-pineLight text-porcelain font-bold text-xs tracking-wide transition-colors">
+                        Confirm Free Site Audit
+                    </button>
+                    <button type="button" onclick="sendPlanViaWhatsApp()" class="w-full py-3 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Send Plan & Audit Request via WhatsApp</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Drawer Plan Summary Footer -->
+        <div id="drawerPlanFooter" class="p-5 bg-porcelain border-t border-sandBorder space-y-3">
+            <div class="space-y-1 text-xs font-mono">
+                <div class="flex justify-between text-pineMuted">
+                    <span>Estimated Plan Investment</span>
+                    <span id="drawerPlanTotal" class="font-bold text-pine text-base">₹0</span>
+                </div>
+                <span class="text-[10px] text-sage block">✓ Includes 25-Yr Panel Warranty & Net-Metering</span>
+            </div>
+
+            <div class="space-y-2">
+                <button onclick="sendPlanViaWhatsApp()" class="w-full py-3 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Send Formatted Summary via WhatsApp</span>
+                </button>
+                <button onclick="switchPlanDrawerTab('audit')" class="w-full py-3 rounded-full bg-terracotta hover:bg-terracotta/90 text-white font-bold text-xs transition-colors">
+                    Enter City/Pincode & Book Free Audit
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="greenToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-pine text-porcelain border border-terracotta px-4 py-3 rounded-full shadow-xl text-xs font-mono">
+        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+        <span id="greenToastMsg">Added to Solar Plan</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT BIOPHILIC SOLAR ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. HERO INTERACTIVE ROOF-TYPE BLUEPRINT DATA
+        const roofBlueprints = [
+            {
+                code: 'CAD SPEC // GR-RCC-01',
+                title: 'RCC Flat Terrace — Ballasted & Anchor Array',
+                mount: 'HDG Tri-Leg 80μm',
+                tilt: '18° True South',
+                wind: '165 km/h Rated',
+                gen: '4.4 kWh/kW/day',
+                note: 'Hilti chemical grouting + EPDM waterproof seal preserves 100% slab integrity.',
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=85'
+            },
+            {
+                code: 'CAD SPEC // GR-SLP-02',
+                title: 'Sloped Clay / Metal Roof — Flush Rail System',
+                mount: 'Anodized Al-6005 Rail',
+                tilt: 'Flush Pitch (12°–24°)',
+                wind: '180 km/h Aerodynamic',
+                gen: '4.2 kWh/kW/day',
+                note: 'Standing-seam clamps & terracotta tile hooks blend seamlessly with pitched roofs.',
+                image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=85'
+            },
+            {
+                code: 'CAD SPEC // GR-PRG-03',
+                title: 'Elevated Gazebo / Pergola — Walk-Under Canopy',
+                mount: '9ft High-Rise Pergola',
+                tilt: '15° Bifacial Gain',
+                wind: '160 km/h Gusseted',
+                gen: '4.7 kWh/kW/day',
+                note: 'Reclaim 100% of your terrace for evening gatherings while cooling your home by 4°C.',
+                image: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1000&q=85'
+            },
+            {
+                code: 'CAD SPEC // GR-COM-04',
+                title: 'Society / Commercial Grid — High-Density East-West',
+                mount: 'Dual-Tilt Matrix',
+                tilt: '10° East-West Wing',
+                wind: '170 km/h Certified',
+                gen: '4.5 kWh/kW/day',
+                note: 'Powers common lifts, water pumps & EV bays with 40% accelerated depreciation benefit.',
+                image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1000&q=85'
+            }
+        ];
+
+        function selectHeroRoofType(index) {
+            const bp = roofBlueprints[index];
+            if (!bp) return;
+
+            document.getElementById('bpCodeTag').textContent = bp.code;
+            document.getElementById('bpTitle').textContent = bp.title;
+            document.getElementById('bpMountType').textContent = bp.mount;
+            document.getElementById('bpTiltAngle').textContent = bp.tilt;
+            document.getElementById('bpWindSpeed').textContent = bp.wind;
+            document.getElementById('bpWindBadge').textContent = bp.wind.toUpperCase();
+            document.getElementById('bpGenRate').textContent = bp.gen;
+            document.getElementById('bpNote').textContent = bp.note;
+
+            const img = document.getElementById('bpImage');
+            img.style.opacity = '0.4';
+            setTimeout(() => {
+                img.src = bp.image;
+                img.style.opacity = '1';
+            }, 140);
+
+            document.querySelectorAll('.roof-tab-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = 'roof-tab-btn p-3 rounded-2xl bg-pine text-porcelain border border-pine text-left transition-all shadow-xs';
+                    btn.querySelector('i').classList.remove('text-sage');
+                    btn.querySelector('i').classList.add('text-terracotta');
+                } else {
+                    btn.className = 'roof-tab-btn p-3 rounded-2xl bg-porcelain hover:bg-limestoneDeep text-pine border border-sandBorder text-left transition-all';
+                    btn.querySelector('i').classList.remove('text-terracotta');
+                    btn.querySelector('i').classList.add('text-sage');
+                }
+            });
+        }
+
+        // 2. CURATED SOLAR SYSTEMS & COMPONENTS CATALOG (2 Sections x 4 Items = 8 Products)
+        const solarCatalog = [
+            // SECTION 01: COMPLETE ROOFTOP SOLAR SYSTEMS
+            {
+                id: 1,
+                section: 'systems',
+                badge: '₹78,000 DBT SUBSIDY',
+                badgeStyle: 'bg-terracotta text-white',
+                specTag: '3 kW • 13 Units/Day',
+                name: '3 kW EcoHome On-Grid',
+                subtitle: 'Ideal for 2–3 BHK Homes (Monthly Bill ₹3k–₹4.5k)',
+                price: 124000,
+                priceNote: 'Net after ₹78,000 PM Surya Ghar Subsidy',
+                warranty: '25-Yr Panel Output • 10-Yr Inverter Warranty',
+                datasheet: [
+                    '6 × 550W N-Type TOPCon Bifacial Modules',
+                    '3 kW Smart Wi-Fi Single-Phase Grid Inverter',
+                    'Hot-Dip Galvanized 80μm Structure (165 km/h Rated)',
+                    'Complete DISCOM Net-Metering & DBT Subsidy Filing'
+                ],
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2,
+                section: 'systems',
+                badge: 'MOST POPULAR',
+                badgeStyle: 'bg-pine text-limestone',
+                specTag: '5 kW • 22 Units/Day',
+                name: '5 kW VillaPro Bifacial',
+                subtitle: 'Ideal for 3–4 BHK Villas + 2 Inverter ACs',
+                price: 234000,
+                priceNote: 'Net after ₹78,000 PM Surya Ghar Subsidy',
+                warranty: '30-Yr Bifacial Linear • 5-Yr Free AMC',
+                datasheet: [
+                    '9 × 580W N-Type TOPCon Dual-Glass Bifacial Panels',
+                    '5 kW Dual-MPPT Cloud Telemetry Inverter',
+                    'AC/DC SPD Surge Protection & Pure Copper Earthing',
+                    'Complimentary 5-Year Preventive Maintenance & Wash Kit'
+                ],
+                image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 3,
+                section: 'systems',
+                badge: '24/7 LFP BACKUP',
+                badgeStyle: 'bg-sage text-white',
+                specTag: '8 kW + 5.12 kWh LFP',
+                name: '8 kW Hybrid PowerVault with LFP Battery',
+                subtitle: 'Zero Power Cuts + Bi-Directional Grid Export',
+                price: 468000,
+                priceNote: 'Includes 5.12 kWh LiFePO4 Wall Battery',
+                warranty: '25-Yr Panel • 10-Yr LFP Battery (6,000 Cycles)',
+                datasheet: [
+                    '14 × 580W N-Type TOPCon Bifacial Modules',
+                    '8 kW 3-Phase Hybrid Inverter (<10ms UPS Switchover)',
+                    '5.12 kWh Wall-Mount LiFePO4 Lithium Battery',
+                    'Runs ACs, Refrigerators & Wi-Fi Seamlessly During Outages'
+                ],
+                image: 'https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 4,
+                section: 'systems',
+                badge: 'SOCIETY & COMMERCIAL',
+                badgeStyle: 'bg-pine text-limestone',
+                specTag: '15 kW • 65 Units/Day',
+                name: '15 kW Commercial / Society Grid',
+                subtitle: 'Common Lifts, Water Pumps, EV Bays & Offices',
+                price: 765000,
+                priceNote: 'Eligible for 40% Accelerated Tax Depreciation',
+                warranty: '25-Yr Panel • 10-Yr 3-Phase String Inverter',
+                datasheet: [
+                    '26 × 580W N-Type TOPCon Bifacial Modules',
+                    '15 kW Three-Phase Smart String Inverter',
+                    'Elevated Walk-Under Pergola or High-Density Array',
+                    'Dedicated Society RWA / Commercial DISCOM Liaison'
+                ],
+                image: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // SECTION 02: SMART SOLAR COMPONENTS & STORAGE
+            {
+                id: 5,
+                section: 'components',
+                badge: '22.9% EFFICIENCY',
+                badgeStyle: 'bg-terracotta text-white',
+                specTag: '580 Wp • Dual-Glass',
+                name: 'N-Type TOPCon 580W Bifacial Panel',
+                subtitle: 'ALMM & BIS Approved • Ultra-Low Degradation',
+                price: 17500,
+                priceNote: 'Per Module (Incl. 12% Solar GST)',
+                warranty: '30-Year Linear Power Performance Warranty',
+                datasheet: [
+                    '144 Half-Cut M10 N-Type TOPCon Monocrystalline Cells',
+                    'Up to 15% Extra Rear-Side Albedo Bifacial Harvest',
+                    'Superior Low-Light Morning & Cloudy Weather Yield',
+                    '2400 Pa Cyclone Wind Load & Anti-PID Certified'
+                ],
+                image: 'https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 6,
+                section: 'components',
+                badge: 'IP65 WEATHERPROOF',
+                badgeStyle: 'bg-pine text-limestone',
+                specTag: '5 kW • Dual MPPT',
+                name: 'Smart Wi-Fi Hybrid Inverter 5kW',
+                subtitle: 'Supports On-Grid Net Metering + Battery Bank',
+                price: 76000,
+                priceNote: 'Includes Wi-Fi App Logger & DC Isolator',
+                warranty: '10-Year Comprehensive Manufacturer Warranty',
+                datasheet: [
+                    '98.4% Peak Conversion Efficiency with Dual MPPT Trackers',
+                    'Sub-10ms Automatic UPS Transfer Time for Home Loads',
+                    'IP65 Dust & Heavy Monsoon Die-Cast Aluminum Chassis',
+                    'Real-Time iOS & Android Generation + Grid Export App'
+                ],
+                image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 7,
+                section: 'components',
+                badge: '6,000 CYCLES',
+                badgeStyle: 'bg-sage text-white',
+                specTag: '5.12 kWh • 51.2V',
+                name: 'LiFePO4 Wall-Mount Battery 5.12 kWh',
+                subtitle: 'Automotive-Grade Prismatic Lithium Iron Phosphate',
+                price: 119500,
+                priceNote: 'Wall-Mount Architectural Enclosure',
+                warranty: '10-Year Replacement Warranty (80% DoD)',
+                datasheet: [
+                    'Thermal-Runaway Safe LiFePO4 Prismatic Cell Architecture',
+                    'Built-in Smart BMS with CAN/RS485 Inverter Sync',
+                    'Slim Architectural Wall-Mount Design for Utility Rooms',
+                    'Scalable up to 8 Units (40.96 kWh) in Parallel'
+                ],
+                image: 'https://images.unsplash.com/photo-1548613053-22087dd8edb8?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 8,
+                section: 'components',
+                badge: 'WALK-UNDER SHADE',
+                badgeStyle: 'bg-terracotta text-white',
+                specTag: '9ft High • 80μm HDG',
+                name: 'Elevated Pergola Galvanized Mounting Kit',
+                subtitle: 'Hot-Dip Galvanized Steel + SS304 Fasteners',
+                price: 34500,
+                priceNote: 'Complete 3kW–5kW Elevated Canopy Kit',
+                warranty: '25-Year Structural Anti-Corrosion Guarantee',
+                datasheet: [
+                    '9-Foot Clear Headroom Walk-Under Terrace Canopy Design',
+                    '80+ Micron Hot-Dip Galvanized Structural Sections',
+                    'Hilti Chemical Anchor Fasteners + Waterproof EPDM Pads',
+                    'Engineered for 165 km/h Coastal & Cyclonic Wind Zones'
+                ],
+                image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // 3. STATE MANAGEMENT
+        let solarPlanCart = [];
+        let selectedArchitecture = 'ongrid'; // 'ongrid' | 'hybrid'
+        let latestConfiguredPlan = null;
+
+        function formatINR(num) {
+            return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        function getCleanSolarFallback(title) {
+            return `https://placehold.co/600x420/13312A/FAF8F3?text=${encodeURIComponent(title)}`;
+        }
+
+        // 4. INTERACTIVE 3-STEP ROOF & BILL CONFIGURATOR LOGIC
+        function setSystemArchitecture(mode) {
+            selectedArchitecture = mode;
+            const onBtn = document.getElementById('modeOnGridBtn');
+            const hyBtn = document.getElementById('modeHybridBtn');
+
+            if (mode === 'ongrid') {
+                onBtn.className = 'py-2.5 px-2 rounded-xl bg-pine text-porcelain font-bold text-xs transition-all';
+                hyBtn.className = 'py-2.5 px-2 rounded-xl text-pineMuted hover:text-pine font-bold text-xs transition-all';
+            } else {
+                hyBtn.className = 'py-2.5 px-2 rounded-xl bg-pine text-porcelain font-bold text-xs transition-all';
+                onBtn.className = 'py-2.5 px-2 rounded-xl text-pineMuted hover:text-pine font-bold text-xs transition-all';
+            }
+            recalculateSolarPlan();
+        }
+
+        function recalculateSolarPlan() {
+            const discomEl = document.getElementById('discomSelect');
+            const discomCode = discomEl.value;
+            const discomLabel = discomEl.options[discomEl.selectedIndex].text.split('—')[0].trim();
+            const monthlyBill = parseInt(document.getElementById('monthlyBillRange').value, 10);
+
+            // State tariff factor (Maharashtra/Karnataka slightly higher tariff -> slightly smaller kW needed)
+            const tariffDivisor = (discomCode === 'maharashtra' || discomCode === 'karnataka') ? 1300 : 1200;
+            const recKw = Math.max(1, Math.min(25, Math.round(monthlyBill / tariffDivisor)));
+            const roofSqft = recKw * 90;
+
+            // Gross EPC rate per kW
+            const baseRatePerKw = recKw <= 3 ? 67000 : recKw <= 6 ? 62500 : 58000;
+            const hybridAdder = selectedArchitecture === 'hybrid' ? 115000 : 0; // Includes 5.12kWh LFP + Hybrid Inverter
+            const grossCost = (recKw * baseRatePerKw) + hybridAdder;
+
+            // PM Surya Ghar Muft Bijli Yojana DBT Subsidy
+            let subsidy = 0;
+            if (recKw === 1) subsidy = 30000;
+            else if (recKw === 2) subsidy = 60000;
+            else subsidy = 78000;
+
+            const netCost = Math.max(0, grossCost - subsidy);
+            const annualSavings = Math.round(monthlyBill * 12 * 0.92);
+            const lifetimeLakhs = ((annualSavings * 25) / 100000).toFixed(1);
+            const treesOffset = recKw * 43; // ~43 mature trees offset per kW over lifecycle
+
+            const archText = selectedArchitecture === 'ongrid' ? 'Net-Metering' : 'Hybrid + LFP Battery';
+
+            // Update UI
+            document.getElementById('cfgBillText').textContent = formatINR(monthlyBill);
+            document.getElementById('cfgPlanHeadline').textContent = `${recKw} kW ${archText}`;
+            document.getElementById('cfgRoofSqft').textContent = `${roofSqft} sq.ft`;
+            document.getElementById('cfgSubsidyVal').textContent = formatINR(subsidy);
+            document.getElementById('cfgNetCostVal').textContent = formatINR(netCost);
+            document.getElementById('cfgLifetimeVal').textContent = `₹${lifetimeLakhs} Lakhs`;
+            document.getElementById('cfgTreesVal').textContent = `${treesOffset} Trees`;
+
+            latestConfiguredPlan = {
+                id: `custom-${recKw}-${selectedArchitecture}`,
+                name: `${recKw} kW Custom ${archText} (${discomLabel})`,
+                specTag: `${recKw} kW • ${roofSqft} sq.ft • DBT ${formatINR(subsidy)}`,
+                price: netCost,
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80',
+                qty: 1
+            };
+        }
+
+        function addCustomConfiguredPlanToDrawer() {
+            if (!latestConfiguredPlan) recalculateSolarPlan();
+            const existingIdx = solarPlanCart.findIndex(item => item.id === latestConfiguredPlan.id);
+            if (existingIdx > -1) {
+                solarPlanCart[existingIdx].qty += 1;
+            } else {
+                solarPlanCart.push({ ...latestConfiguredPlan });
+            }
+            syncPlanDrawer();
+            openPlanDrawer('plan');
+            showGreenToast(`${latestConfiguredPlan.name} added to Solar Plan`);
+        }
+
+        // 5. RENDER CURATED PRODUCT & SYSTEM SECTIONS (Desktop 4-Col | Mobile Side-Scroll)
+        function createCatalogCard(item) {
+            const ctaLabel = item.section === 'systems' ? 'Select System' : 'Add Hardware';
+
+            return `
+            <article 
+                onclick="openSpecModal(${item.id})"
+                class="w-[245px] sm:w-[270px] lg:w-auto shrink-0 snap-start bg-porcelain border border-sandBorder hover:border-terracotta rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer shadow-2xs hover:shadow-md transition-all duration-200 group"
+            >
+                <div>
+                    <!-- Rooftop / Component Image -->
+                    <div class="relative aspect-[4/3] bg-pine overflow-hidden border-b border-sandBorder">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.name}" 
+                            loading="lazy"
+                            onerror="this.src='${getCleanSolarFallback(item.name)}'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-1">
+                            <span class="px-2.5 py-1 rounded-full ${item.badgeStyle} font-mono text-[9px] font-bold uppercase tracking-wider shadow-2xs">
+                                ${item.badge}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-4 pb-3">
+                        <span class="font-mono text-[10px] font-bold text-sage block mb-1">
+                            ⚡ ${item.specTag}
+                        </span>
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-pine leading-snug line-clamp-1 group-hover:text-terracotta transition-colors">
+                            ${item.name}
+                        </h3>
+                        <p class="text-[11px] text-pineMuted mt-1 line-clamp-2">
+                            ${item.subtitle}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Price + Dual Action Buttons -->
+                <div class="p-4 pt-2.5 border-t border-sandBorder/70 space-y-2.5">
+                    <div>
+                        <span class="font-mono font-bold text-lg text-pine block leading-none">${formatINR(item.price)}</span>
+                        <span class="text-[10px] text-pineMuted mt-1 block">${item.priceNote}</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5" onclick="event.stopPropagation()">
+                        <button 
+                            onclick="openSpecModal(${item.id})"
+                            class="py-2 rounded-full bg-limestone hover:bg-sandBorder text-pine font-bold text-[11px] transition-colors"
+                        >
+                            Datasheet
+                        </button>
+                        <button 
+                            onclick="addCatalogItemToPlan(${item.id})"
+                            class="py-2 rounded-full bg-pine hover:bg-terracotta text-porcelain font-bold text-[11px] transition-colors"
+                        >
+                            ${ctaLabel}
+                        </button>
+                    </div>
+                </div>
+            </article>
+            `;
+        }
+
+        function renderBothCatalogSections() {
+            const sysRow = document.getElementById('row-systems');
+            const compRow = document.getElementById('row-components');
+
+            sysRow.innerHTML = solarCatalog
+                .filter(i => i.section === 'systems')
+                .map(i => createCatalogCard(i))
+                .join('');
+
+            compRow.innerHTML = solarCatalog
+                .filter(i => i.section === 'components')
+                .map(i => createCatalogCard(i))
+                .join('');
+        }
+
+        function scrollHorizontalRow(rowId, direction) {
+            const row = document.getElementById(rowId);
+            if (!row) return;
+            row.scrollBy({ left: direction * row.clientWidth * 0.82, behavior: 'smooth' });
+        }
+
+        // 6. INTERACTIVE TECHNICAL SPEC & ROOF FIT MODAL
+        function openSpecModal(itemId) {
+            const item = solarCatalog.find(i => i.id === itemId);
+            if (!item) return;
+
+            const modal = document.getElementById('specModal');
+            const body = document.getElementById('specModalBody');
+
+            body.innerHTML = `
+                <div class="bg-limestone p-5 flex flex-col justify-between border-b md:border-b-0 md:border-r border-sandBorder">
+                    <div class="rounded-2xl overflow-hidden bg-pine aspect-[4/3] border border-sandBorder">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.name}" 
+                            onerror="this.src='${getCleanSolarFallback(item.name)}'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="mt-4 p-3.5 rounded-2xl bg-porcelain border border-sandBorder space-y-1.5">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta block">
+                            Warranty & Certification
+                        </span>
+                        <p class="text-xs font-semibold text-pine">${item.warranty}</p>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full ${item.badgeStyle} font-mono text-[10px] font-bold uppercase">
+                            ${item.badge}
+                        </span>
+                        <h3 class="font-serif font-extrabold text-xl sm:text-2xl text-pine mt-2 leading-tight">
+                            ${item.name}
+                        </h3>
+                        <p class="text-xs text-pineMuted mt-1">${item.subtitle}</p>
+
+                        <div class="mt-3 pb-3 border-b border-sandBorder">
+                            <span class="font-mono font-bold text-2xl text-pine">${formatINR(item.price)}</span>
+                            <span class="text-[11px] text-sage font-semibold block">${item.priceNote}</span>
+                        </div>
+
+                        <div class="mt-3.5">
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-pineMuted block mb-2">
+                                Technical Datasheet Specifications
+                            </span>
+                            <ul class="space-y-2 text-xs text-pine/90">
+                                ${item.datasheet.map(line => `
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-terracotta mt-0.5 shrink-0"></i>
+                                        <span>${line}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="addCatalogItemToPlan(${item.id}); closeSpecModal();"
+                        class="w-full py-3.5 rounded-full bg-pine hover:bg-terracotta text-porcelain font-bold text-xs tracking-wide transition-colors flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add to Solar Plan — ${formatINR(item.price)}</span>
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSpecModal() {
+            const modal = document.getElementById('specModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. SLIDE-OVER 'SOLAR PLAN & FREE SITE AUDIT DRAWER'
+        let currentDrawerTab = 'plan';
+
+        function addCatalogItemToPlan(itemId) {
+            const item = solarCatalog.find(i => i.id === itemId);
+            if (!item) return;
+
+            const existingIdx = solarPlanCart.findIndex(p => p.id === item.id);
+            if (existingIdx > -1) {
+                solarPlanCart[existingIdx].qty += 1;
+            } else {
+                solarPlanCart.push({
+                    id: item.id,
+                    name: item.name,
+                    specTag: item.specTag,
+                    price: item.price,
+                    image: item.image,
+                    qty: 1
+                });
+            }
+
+            syncPlanDrawer();
+            showGreenToast(`${item.name} added to Solar Plan`);
+        }
+
+        function changePlanQty(index, delta) {
+            solarPlanCart[index].qty += delta;
+            if (solarPlanCart[index].qty <= 0) {
+                solarPlanCart.splice(index, 1);
+            }
+            syncPlanDrawer();
+        }
+
+        function removePlanItem(index) {
+            solarPlanCart.splice(index, 1);
+            syncPlanDrawer();
+        }
+
+        function switchPlanDrawerTab(tab) {
+            currentDrawerTab = tab;
+            const planBtn = document.getElementById('tabBtnPlan');
+            const auditBtn = document.getElementById('tabBtnAudit');
+            const planView = document.getElementById('drawerPlanView');
+            const auditView = document.getElementById('drawerAuditView');
+            const footer = document.getElementById('drawerPlanFooter');
+
+            if (tab === 'plan') {
+                planBtn.className = 'flex-1 py-2.5 text-xs font-bold border-b-2 border-terracotta text-pine transition-colors';
+                auditBtn.className = 'flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-pineMuted hover:text-pine transition-colors';
+                planView.classList.remove('hidden');
+                auditView.classList.add('hidden');
+                if (solarPlanCart.length > 0) footer.classList.remove('hidden');
+            } else {
+                auditBtn.className = 'flex-1 py-2.5 text-xs font-bold border-b-2 border-terracotta text-pine transition-colors';
+                planBtn.className = 'flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-pineMuted hover:text-pine transition-colors';
+                auditView.classList.remove('hidden');
+                planView.classList.add('hidden');
+                footer.classList.add('hidden');
+            }
+        }
+
+        function syncPlanDrawer() {
+            const totalQty = solarPlanCart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('navPlanBadge').textContent = totalQty;
+            document.getElementById('drawerPlanCount').textContent = totalQty;
+
+            const planView = document.getElementById('drawerPlanView');
+            const footer = document.getElementById('drawerPlanFooter');
+
+            if (solarPlanCart.length === 0) {
+                footer.classList.add('hidden');
+                planView.innerHTML = `
+                    <div class="py-14 px-4 text-center">
+                        <div class="w-12 h-12 rounded-full bg-porcelain border border-sandBorder flex items-center justify-center text-terracotta mx-auto mb-3">
+                            <i class="fa-solid fa-solar-panel"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-xl text-pine">Your Solar Plan is Empty</h4>
+                        <p class="text-xs text-pineMuted mt-1 max-w-xs mx-auto">
+                            Configure a custom kW system above or add turnkey rooftop packages & LiFePO4 storage.
+                        </p>
+                        <button onclick="switchPlanDrawerTab('audit')" class="mt-5 px-5 py-2.5 rounded-full bg-terracotta text-white font-bold text-xs">
+                            Book Free 3D Site Audit
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentDrawerTab === 'plan') footer.classList.remove('hidden');
+            const totalAmount = solarPlanCart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            document.getElementById('drawerPlanTotal').textContent = formatINR(totalAmount);
+
+            planView.innerHTML = solarPlanCart.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-porcelain border border-sandBorder flex items-center gap-3">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-sandBorder shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h5 class="font-serif font-bold text-sm text-pine truncate">${item.name}</h5>
+                            <button onclick="removePlanItem(${idx})" aria-label="Remove item" class="text-pineMuted hover:text-terracotta text-xs">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <span class="font-mono text-[10px] text-sage font-semibold block mt-0.5">${item.specTag}</span>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-mono font-bold text-xs text-pine">${formatINR(item.price * item.qty)}</span>
+                            <div class="flex items-center bg-limestone border border-sandBorder rounded-full overflow-hidden font-mono text-xs">
+                                <button onclick="changePlanQty(${idx}, -1)" class="px-2.5 py-0.5 hover:bg-sandBorder">-</button>
+                                <span class="px-2 py-0.5 font-semibold">${item.qty}</span>
+                                <button onclick="changePlanQty(${idx}, 1)" class="px-2.5 py-0.5 hover:bg-sandBorder">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openPlanDrawer(tab = 'plan') {
+            switchPlanDrawerTab(tab);
+            document.getElementById('drawerBackdrop').classList.remove('hidden');
+            document.getElementById('planDrawer').classList.remove('translate-x-full');
+        }
+
+        function closePlanDrawer() {
+            document.getElementById('drawerBackdrop').classList.add('hidden');
+            document.getElementById('planDrawer').classList.add('translate-x-full');
+        }
+
+        function submitAuditBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('auditName').value;
+            const city = document.getElementById('auditCity').value;
+            e.target.reset();
+            closePlanDrawer();
+            showGreenToast(`3D Roof Audit booked for ${name} (${city})! Engineer will contact you shortly.`);
+        }
+
+        function sendPlanViaWhatsApp() {
+            const name = document.getElementById('auditName')?.value.trim();
+            const city = document.getElementById('auditCity')?.value.trim();
+            const roof = document.getElementById('auditRoofType')?.value || 'RCC Flat Terrace';
+
+            let msg = `🌿 *GREENROOF ENERGY — SOLAR PLAN & ROOF AUDIT* 🌿\n\n`;
+            if (name) msg += `*Name:* ${name}\n`;
+            if (city) msg += `*City / Pincode:* ${city}\n`;
+            msg += `*Roof Architecture:* ${roof}\n\n`;
+
+            if (solarPlanCart.length > 0) {
+                const total = solarPlanCart.reduce((sum, i) => sum + i.price * i.qty, 0);
+                msg += `*Selected Solar Plan:*\n`;
+                solarPlanCart.forEach((item, idx) => {
+                    msg += `${idx + 1}. *${item.name}* (${item.specTag}) × ${item.qty} — ${formatINR(item.price * item.qty)}\n`;
+                });
+                msg += `\n*Total Estimated Cost:* *${formatINR(total)}*\n`;
+            } else if (latestConfiguredPlan) {
+                msg += `*Configured Plan:* ${latestConfiguredPlan.name} (${formatINR(latestConfiguredPlan.price)})\n`;
+            }
+
+            msg += `\nKindly schedule my complimentary 3D shadow-analysis roof survey & PM Surya Ghar subsidy check.`;
+            window.open(`https://wa.me/919825082400?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showGreenToast(msg) {
+            const toast = document.getElementById('greenToast');
+            document.getElementById('greenToastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3400);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSpecModal();
+                closePlanDrawer();
+            }
+        });
+
+        // Initialize Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            selectHeroRoofType(0);
+            recalculateSolarPlan();
+            renderBothCatalogSections();
+            syncPlanDrawer();
+        });
+    </script>
+</body>
+</html>

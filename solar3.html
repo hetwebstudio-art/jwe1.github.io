@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helio Power Co. — Powering a Cleaner Future</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pure: '#FFFFFF',
+                        alabaster: '#F6F7F6',
+                        forest: '#082917',
+                        forestHover: '#0D3B22',
+                        lime: '#7CE938',
+                        limeHover: '#6CD62B',
+                        cream: '#FAF5E8',
+                        charcoal: '#111827',
+                        coolgray: '#64748B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean hidden scrollbars for mobile horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle smooth image zoom on hover */
+        .img-zoom {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.04);
+        }
+    </style>
+</head>
+<body class="bg-pure text-charcoal font-sans antialiased selection:bg-lime selection:text-forest overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. FULL-BLEED ROUNDED HERO BANNER (Outer White Margin + rounded-3xl)
+         ===================================================================== -->
+    <div id="home" class="p-3 sm:p-5 lg:p-6">
+        <section class="relative max-w-[1380px] mx-auto rounded-3xl overflow-hidden bg-forest min-h-[580px] sm:min-h-[650px] lg:min-h-[710px] flex flex-col justify-between shadow-xl">
+            
+            <!-- Atmospheric Wind Turbines + Solar Field Background Image -->
+            <img 
+                src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1800&q=85" 
+                alt="Wind turbines and solar panel field at sunrise" 
+                onerror="this.src='https://placehold.co/1600x900/082917/7CE938?text=HELIO+POWER+CO.'"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+            >
+            <!-- Dark Blue-Teal / Forest Emerald Atmospheric Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-br from-[#071E26]/85 via-[#082917]/65 to-[#06180E]/80"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05180E]/90 via-transparent to-[#071D26]/55"></div>
+
+            <!-- Transparent Glass Top Navigation Bar Inside Hero -->
+            <header class="relative z-20 px-5 sm:px-9 pt-5 sm:pt-7">
+                <div class="flex items-center justify-between gap-4">
+                    
+                    <!-- Left Brand Mark + Helio Power Co. -->
+                    <a href="#home" class="flex items-center gap-2.5 text-pure group shrink-0">
+                        <div class="w-9 h-9 rounded-xl bg-lime/20 backdrop-blur-md border border-lime/50 flex items-center justify-center text-lime group-hover:bg-lime group-hover:text-forest transition-colors">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-tight">
+                            Helio Power Co.
+                        </span>
+                    </a>
+
+                    <!-- Center Navigation Links (Desktop) -->
+                    <nav class="hidden md:flex items-center gap-7 lg:gap-9 px-6 py-2.5 rounded-full bg-pure/10 backdrop-blur-md border border-pure/15 text-xs font-medium text-pure/90">
+                        <a href="#home" class="text-lime font-semibold">Home</a>
+                        <a href="#about" class="hover:text-lime transition-colors">About</a>
+                        <a href="#services" class="hover:text-lime transition-colors">Services</a>
+                        <a href="#projects" class="hover:text-lime transition-colors">Projects</a>
+                        <a href="#milestones" class="hover:text-lime transition-colors">Insights</a>
+                    </nav>
+
+                    <!-- Right "Get In Touch" Pill Button + Mobile Menu Trigger -->
+                    <div class="flex items-center gap-2.5">
+                        <button 
+                            onclick="openConsultModal('Utility-Scale')"
+                            class="px-4 sm:px-5 py-2.5 rounded-full bg-pure hover:bg-lime text-forest font-display font-bold text-xs tracking-wide transition-colors shadow-sm"
+                        >
+                            Get In Touch
+                        </button>
+                        <button 
+                            onclick="toggleMobileNav()"
+                            aria-label="Toggle Menu"
+                            class="md:hidden w-9 h-9 rounded-full bg-pure/15 backdrop-blur-md border border-pure/20 text-pure flex items-center justify-center text-xs"
+                        >
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Dropdown Menu -->
+                <div id="mobileNavPanel" class="hidden md:hidden mt-3 p-4 rounded-2xl bg-forest/95 backdrop-blur-xl border border-pure/15 text-pure text-xs font-medium space-y-2.5">
+                    <a href="#home" onclick="toggleMobileNav()" class="block py-1 text-lime font-semibold">Home</a>
+                    <a href="#about" onclick="toggleMobileNav()" class="block py-1 hover:text-lime">About</a>
+                    <a href="#services" onclick="toggleMobileNav()" class="block py-1 hover:text-lime">Services</a>
+                    <a href="#projects" onclick="toggleMobileNav()" class="block py-1 hover:text-lime">Projects</a>
+                    <a href="#milestones" onclick="toggleMobileNav()" class="block py-1 hover:text-lime">Insights</a>
+                </div>
+            </header>
+
+            <!-- Hero Center-Left Headline, Subtext & Dual Pill CTAs -->
+            <div class="relative z-10 px-5 sm:px-9 lg:px-14 my-auto py-10 sm:py-14">
+                <div class="max-w-2xl space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pure/12 backdrop-blur-md border border-pure/20 text-[11px] font-medium text-lime">
+                        <span class="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span>
+                        <span>Utility-Scale Solar & Hybrid Clean Energy Infrastructure</span>
+                    </span>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[62px] text-pure leading-[1.05] tracking-tight">
+                        Powering a<br>
+                        Cleaner Future
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-pure/80 max-w-lg leading-relaxed">
+                        We engineer high-yield solar parks, onshore wind farms, and grid-scale battery storage systems that accelerate industrial decarbonization across India.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button 
+                            onclick="openConsultModal('Commercial')"
+                            class="px-6 py-3 rounded-full bg-lime hover:bg-limeHover text-forest font-display font-bold text-xs sm:text-sm transition-all shadow-md"
+                        >
+                            Get Started
+                        </button>
+                        <a 
+                            href="#services"
+                            class="px-6 py-3 rounded-full bg-pure hover:bg-alabaster text-forest font-display font-bold text-xs sm:text-sm transition-all shadow-md"
+                        >
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Bottom Bar: Left Trust Badge & Right Floating Glass Telemetry Preview Card -->
+            <div class="relative z-10 px-5 sm:px-9 lg:px-14 pb-6 sm:pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                
+                <!-- Bottom-Left Trust Badge -->
+                <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-forest/75 backdrop-blur-md border border-pure/15 text-pure max-w-fit">
+                    <div class="flex -space-x-2">
+                        <span class="w-6 h-6 rounded-full bg-lime text-forest font-display font-bold text-[10px] flex items-center justify-center border border-forest">S</span>
+                        <span class="w-6 h-6 rounded-full bg-cream text-forest font-display font-bold text-[10px] flex items-center justify-center border border-forest">V</span>
+                        <span class="w-6 h-6 rounded-full bg-pure text-forest font-display font-bold text-[10px] flex items-center justify-center border border-forest">A</span>
+                    </div>
+                    <span class="text-xs text-pure/90 font-medium">
+                        Trusted by <strong class="text-lime">120+</strong> Industrial & Utility Partners
+                    </span>
+                </div>
+
+                <!-- Bottom-Right Floating Glass Preview Widget -->
+                <a 
+                    href="#milestones"
+                    class="group flex items-center gap-3.5 p-2.5 pr-4 rounded-2xl bg-pure/92 backdrop-blur-xl border border-pure shadow-lg max-w-xs hover:scale-[1.02] transition-transform"
+                >
+                    <div class="w-16 h-14 rounded-xl overflow-hidden shrink-0 bg-forest">
+                        <img 
+                            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=300&q=80" 
+                            alt="Solar and wind grid preview"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-coolgray flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lime"></span> 825 MW LIVE
+                        </span>
+                        <span class="font-display font-bold text-xs text-charcoal block truncate mt-0.5 group-hover:text-forest">
+                            Explore Live Grid Telemetry
+                        </span>
+                        <span class="text-[11px] text-forest font-semibold inline-flex items-center gap-1 mt-0.5">
+                            View Metrics <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </span>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+    </div>
+
+    <!-- =====================================================================
+         2. PARTNER & CERTIFICATION LOGO STRIP (8 Monochrome Clean-Energy Marks)
+         ===================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 border-b border-gray-100">
+        <div class="flex items-center justify-between gap-6 sm:gap-8 overflow-x-auto no-scrollbar py-2 text-coolgray/75">
+            <div class="flex items-center gap-2 shrink-0 hover:text-charcoal transition-colors">
+                <i class="fa-solid fa-solar-panel text-sm"></i>
+                <span class="font-display font-bold text-sm tracking-tight">SolisGrid</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 hover:text-charcoal transition-colors">
+                <i class="fa-solid fa-bolt text-sm"></i>
+                <span class="font-display font-bold text-sm tracking-tight">VoltEdge</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 hover:text-charcoal transition-colors">
+                <i class="fa-solid fa-wind text-sm"></i>
+                <span class="font-display font-bold text-sm tracking-tight">AeroWatt</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 hover:text-charcoal transition-colors">
+                <i class="fa-solid fa-leaf text-sm"></i>
+                <span class="font-display font-bold text-sm tracking-tight">EcoCore</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 hover:text-charcoal transition-colors">
+                <i class="fa-solid fa-sun text-sm"></i>
+                <span class="font-display font-bold text-sm tracking-tight">SunPeak</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 hover:text-charcoal transition-colors">
+                <i class="fa-solid fa-globe text-sm"></i>
+                <span class="font-display font-bold text-sm tracking-tight">TerraVolt</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 hover:text-charcoal transition-colors">
+                <i class="fa-solid fa-wave-square text-sm"></i>
+                <span class="font-display font-bold text-sm tracking-tight">HydroSync</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 hover:text-charcoal transition-colors">
+                <i class="fa-solid fa-plug-circle-bolt text-sm"></i>
+                <span class="font-display font-bold text-sm tracking-tight">PowerNode</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SECTION 1 — "Empowering a Cleaner, Smarter Future" (Bento Mission & Vision)
+         ===================================================================== -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
+        
+        <!-- Top Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-alabaster border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-coolgray mb-2.5">
+                    ABOUT US
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-charcoal leading-[1.12] tracking-tight">
+                    Empowering a Cleaner,<br>
+                    Smarter Future
+                </h2>
+            </div>
+
+            <button 
+                onclick="openConsultModal('Commercial')"
+                class="self-start sm:self-end px-5 py-2.5 rounded-full bg-lime hover:bg-limeHover text-forest font-display font-bold text-xs tracking-wide transition-colors shadow-2xs"
+            >
+                Learn More
+            </button>
+        </div>
+
+        <!-- Upper Asymmetric 2-Column Bento Strip (Golden-Hour Photo + Split Capacity Stat Card) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            
+            <!-- Left 5 Cols: Golden-Hour Wind/Solar Landscape Photo -->
+            <div class="lg:col-span-5 rounded-3xl overflow-hidden bg-alabaster aspect-[16/10] lg:aspect-auto lg:min-h-[250px] group">
+                <img 
+                    src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=900&q=85" 
+                    alt="Golden hour wind turbines on green ridge" 
+                    onerror="this.src='https://placehold.co/700x450/082917/7CE938?text=CLEAN+GENERATION'"
+                    class="w-full h-full object-cover img-zoom"
+                >
+            </div>
+
+            <!-- Right 7 Cols: Split Card (Left Wind Turbine Photo + Right Warm Cream #FAF5E8 Stat Box with < > Carousel) -->
+            <div class="lg:col-span-7 rounded-3xl overflow-hidden bg-cream border border-[#EFE6D2] grid grid-cols-1 sm:grid-cols-12">
+                <div class="sm:col-span-5 aspect-[16/10] sm:aspect-auto overflow-hidden">
+                    <img 
+                        id="bentoStatImage"
+                        src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=700&q=85" 
+                        alt="Wind turbine tower against warm sky" 
+                        onerror="this.src='https://placehold.co/500x500/FAF5E8/082917?text=35,200+MW'"
+                        class="w-full h-full object-cover transition-opacity duration-300"
+                    >
+                </div>
+
+                <div class="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span id="bentoStatTag" class="text-[11px] font-semibold uppercase tracking-wider text-coolgray">
+                            Clean Grid Milestone
+                        </span>
+                        <!-- Interactive < > Carousel Arrows -->
+                        <div class="flex items-center gap-1.5">
+                            <button 
+                                onclick="cycleBentoStat(-1)" 
+                                aria-label="Previous Metric"
+                                class="w-7 h-7 rounded-full bg-pure hover:bg-forest text-charcoal hover:text-pure border border-gray-200 flex items-center justify-center text-[10px] transition-colors"
+                            >
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button 
+                                onclick="cycleBentoStat(1)" 
+                                aria-label="Next Metric"
+                                class="w-7 h-7 rounded-full bg-pure hover:bg-forest text-charcoal hover:text-pure border border-gray-200 flex items-center justify-center text-[10px] transition-colors"
+                            >
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="my-4">
+                        <span id="bentoStatNumber" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-charcoal tracking-tight block">
+                            35,200+
+                        </span>
+                        <span id="bentoStatLabel" class="text-xs font-semibold text-forest mt-1 block">
+                            MWh Clean Energy Delivered Annually
+                        </span>
+                    </div>
+
+                    <p id="bentoStatDesc" class="text-xs text-coolgray leading-relaxed">
+                        Across utility-scale solar fields and hybrid wind corridors, cutting industrial carbon emissions with 99.4% grid reliability.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Lower 5-Tile Mission & Vision Bento Grid (Matching Reference Right-Top Layout) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+            
+            <!-- Left Stack (4 Cols): "Our Mission" Card + Sunrise Turbine Photo -->
+            <div class="md:col-span-4 flex flex-col gap-5">
+                <div class="rounded-3xl bg-alabaster border border-gray-200/80 p-6 flex-1 flex flex-col justify-between">
+                    <div class="w-10 h-10 rounded-xl bg-lime/25 text-forest flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-seedling text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-charcoal">Our Mission</h3>
+                        <p class="text-xs text-coolgray leading-relaxed mt-1.5">
+                            To make bankable, zero-emission solar and hybrid power accessible for every factory, commercial campus, and homeowner.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl overflow-hidden aspect-[16/10] bg-alabaster group">
+                    <img 
+                        src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=700&q=85" 
+                        alt="Solar array at golden sunrise" 
+                        class="w-full h-full object-cover img-zoom"
+                    >
+                </div>
+            </div>
+
+            <!-- Center Tall Feature Photo (4 Cols): Green Hillside Renewable Landscape -->
+            <div class="md:col-span-4 rounded-3xl overflow-hidden min-h-[280px] bg-forest relative group">
+                <img 
+                    src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=85" 
+                    alt="Lush green hillside solar and wind renewable energy park" 
+                    class="w-full h-full object-cover img-zoom"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5 text-pure">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-lime block">100% RENEWABLE EPC</span>
+                    <p class="font-display font-bold text-sm mt-0.5">
+                        Integrated Solar + Wind + LFP Microgrids
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Stack (4 Cols): Aerial Wind Photo + "Our Vision" Card -->
+            <div class="md:col-span-4 flex flex-col gap-5">
+                <div class="rounded-3xl overflow-hidden aspect-[16/10] bg-alabaster group">
+                    <img 
+                        src="https://images.unsplash.com/photo-1548613053-22087dd8edb8?auto=format&fit=crop&w=700&q=85" 
+                        alt="Offshore and coastal wind turbines at sunset" 
+                        class="w-full h-full object-cover img-zoom"
+                    >
+                </div>
+
+                <div class="rounded-3xl bg-alabaster border border-gray-200/80 p-6 flex-1 flex flex-col justify-between">
+                    <div class="w-10 h-10 rounded-xl bg-lime/25 text-forest flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-eye text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-charcoal">Our Vision</h3>
+                        <p class="text-xs text-coolgray leading-relaxed mt-1.5">
+                            A self-sustaining, AI-balanced clean power grid where every rooftop and industrial park generates surplus green energy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================================
+         4. SECTION 2 — "Clean, commercial-ready energy services" (Interactive Tabs)
+         ===================================================================== -->
+    <section id="services" class="px-3 sm:px-5 lg:px-6 py-4">
+        <div class="max-w-[1380px] mx-auto rounded-3xl bg-alabaster border border-gray-200/70 px-4 sm:px-8 lg:px-14 py-14 sm:py-20">
+            
+            <!-- Centered Eyebrow & Heading -->
+            <div class="text-center max-w-xl mx-auto mb-10 sm:mb-14">
+                <span class="inline-block px-3 py-1 rounded-full bg-pure border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-coolgray mb-2.5">
+                    SERVICES
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal leading-tight tracking-tight">
+                    Clean, commercial-ready<br>
+                    energy services
+                </h2>
+            </div>
+
+            <!-- Two-Column Interactive Tabbed Showcase -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center max-w-6xl mx-auto">
+                
+                <!-- Left 5 Columns: Vertical List of 5 Interactive Service Tabs -->
+                <div class="lg:col-span-5 divide-y divide-gray-200/90" id="serviceTabList">
+                    <!-- Populated & updated dynamically by JS -->
+                </div>
+
+                <!-- Right 7 Columns: Vibrant Electric Lime (#7CE938) Dynamic Feature Card -->
+                <div class="lg:col-span-7">
+                    <div id="serviceFeatureCard" class="rounded-3xl bg-lime p-5 sm:p-7 shadow-lg grid grid-cols-1 sm:grid-cols-12 gap-6 items-center transition-all duration-300">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SECTION 3 — "Showcasing Real Clean Energy Impact" (4 Dark Forest Cards)
+         ===================================================================== -->
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-22">
+        
+        <!-- Centered Eyebrow & Heading + Mobile Swipe Controls -->
+        <div class="flex flex-col items-center text-center mb-10 sm:mb-12 relative">
+            <span class="inline-block px-3 py-1 rounded-full bg-alabaster border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-coolgray mb-2.5">
+                PROJECTS
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal leading-tight tracking-tight">
+                Showcasing Real Clean<br>
+                Energy Impact
+            </h2>
+
+            <!-- Mobile Side-Scroll Arrow Buttons -->
+            <div class="flex lg:hidden items-center gap-2 mt-4">
+                <button onclick="scrollProjectsRow(-1)" aria-label="Scroll Left" class="w-9 h-9 rounded-full bg-alabaster border border-gray-200 hover:bg-forest hover:text-pure flex items-center justify-center text-charcoal text-xs transition-colors">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="scrollProjectsRow(1)" aria-label="Scroll Right" class="w-9 h-9 rounded-full bg-alabaster border border-gray-200 hover:bg-forest hover:text-pure flex items-center justify-center text-charcoal text-xs transition-colors">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Responsive Grid: 4 Columns on Desktop (`lg:grid-cols-4`), Horizontal Side-Scroll on Mobile -->
+        <div id="projectsGrid" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+            <!-- Populated via JS -->
+        </div>
+
+    </section>
+
+    <!-- =====================================================================
+         6. SECTION 4 — "A Journey Towards a Cleaner Tomorrow" (5-Card Photo Fan + 2x2 Cream Metrics)
+         ===================================================================== -->
+    <section id="milestones" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        
+        <div class="text-center max-w-xl mx-auto mb-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-alabaster border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-coolgray mb-2.5">
+                MILESTONES
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal leading-tight tracking-tight">
+                A Journey Towards a<br>
+                Cleaner Tomorrow
+            </h2>
+        </div>
+
+        <!-- 5-Card Overlapping / Angled Panoramic Photo Strip -->
+        <div class="flex items-center justify-center gap-2 sm:gap-3.5 max-w-4xl mx-auto mb-8 sm:mb-10 px-2 overflow-hidden">
+            <div class="w-1/5 aspect-[4/3] rounded-2xl overflow-hidden shadow-md -rotate-3 translate-y-2 bg-alabaster border-2 border-pure">
+                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=400&q=80" alt="Wind turbine array" class="w-full h-full object-cover">
+            </div>
+            <div class="w-1/5 aspect-[4/3] rounded-2xl overflow-hidden shadow-md -rotate-1 translate-y-1 bg-alabaster border-2 border-pure">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=400&q=80" alt="Utility solar farm" class="w-full h-full object-cover">
+            </div>
+            <div class="w-1/4 aspect-[4/3] rounded-2xl overflow-hidden shadow-xl z-10 scale-105 bg-forest border-2 border-pure">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=500&q=85" alt="Solar engineering flagship site" class="w-full h-full object-cover">
+            </div>
+            <div class="w-1/5 aspect-[4/3] rounded-2xl overflow-hidden shadow-md rotate-1 translate-y-1 bg-alabaster border-2 border-pure">
+                <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=400&q=80" alt="Bifacial solar panels" class="w-full h-full object-cover">
+            </div>
+            <div class="w-1/5 aspect-[4/3] rounded-2xl overflow-hidden shadow-md rotate-3 translate-y-2 bg-alabaster border-2 border-pure">
+                <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=400&q=80" alt="Clean aerial energy park" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <!-- Large Warm Cream (#FAF5E8) Rounded-3xl 2x2 Metrics Block with Hairline Dividers -->
+        <div class="max-w-4xl mx-auto rounded-3xl bg-cream border border-[#EFE6D2] overflow-hidden shadow-2xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2">
+                
+                <!-- Metric 1 -->
+                <div class="p-8 sm:p-11 border-b sm:border-r border-[#E6DEC8]">
+                    <span class="font-display font-extrabold text-4xl sm:text-5xl text-charcoal tracking-tight block">
+                        92%
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-coolgray mt-2 block">
+                        Client Energy Cost Reduction
+                    </span>
+                </div>
+
+                <!-- Metric 2 -->
+                <div class="p-8 sm:p-11 border-b border-[#E6DEC8]">
+                    <span class="font-display font-extrabold text-4xl sm:text-5xl text-charcoal tracking-tight block">
+                        32+
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-coolgray mt-2 block">
+                        Utility & Industrial Solar Parks
+                    </span>
+                </div>
+
+                <!-- Metric 3 -->
+                <div class="p-8 sm:p-11 border-b sm:border-b-0 sm:border-r border-[#E6DEC8]">
+                    <span class="font-display font-extrabold text-4xl sm:text-5xl text-charcoal tracking-tight block">
+                        825+
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-coolgray mt-2 block">
+                        Megawatts Deployed Across India
+                    </span>
+                </div>
+
+                <!-- Metric 4 -->
+                <div class="p-8 sm:p-11">
+                    <span class="font-display font-extrabold text-4xl sm:text-5xl text-charcoal tracking-tight block">
+                        $22M+
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-coolgray mt-2 block">
+                        Clean Infrastructure Capital
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- =====================================================================
+         7. SECTION 5 — "Why Clients Trust Our Solutions" (Alternating Zig-Zag Rows)
+         ===================================================================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-16 sm:space-y-24">
+        
+        <div class="text-center max-w-xl mx-auto">
+            <span class="inline-block px-3 py-1 rounded-full bg-alabaster border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-coolgray mb-2.5">
+                WHY CHOOSE US
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal leading-tight tracking-tight">
+                Why Clients Trust<br>
+                Our Solutions
+            </h2>
+        </div>
+
+        <!-- ROW 1: Framed Photo Left | Structured Checklist + Lime CTA Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6">
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-forest shadow-md group">
+                    <img 
+                        src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=900&q=85" 
+                        alt="Smart Scalable Wind and Solar Infrastructure" 
+                        class="w-full h-full object-cover img-zoom"
+                    >
+                    <!-- Thin White Inner Frame Overlay matching reference -->
+                    <div class="absolute inset-5 sm:inset-7 rounded-2xl border border-pure/75 pointer-events-none"></div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-charcoal">
+                    Smart, Scalable Clean Energy
+                </h3>
+                <p class="text-xs sm:text-sm text-coolgray leading-relaxed">
+                    Designed to expand effortlessly alongside your facility’s growing megawatt demand without halting daily factory or commercial grid operations.
+                </p>
+
+                <!-- 3 Subtle Gray Pill Checklist Rows -->
+                <div class="space-y-2.5 pt-1">
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-alabaster border border-gray-200/70 text-xs font-semibold text-charcoal">
+                        <span class="w-5 h-5 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>Modular MW Expansion</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-alabaster border border-gray-200/70 text-xs font-semibold text-charcoal">
+                        <span class="w-5 h-5 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>AI Load Forecasting</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-alabaster border border-gray-200/70 text-xs font-semibold text-charcoal">
+                        <span class="w-5 h-5 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>Zero-Downtime Switchover</span>
+                    </div>
+                </div>
+
+                <div class="pt-1">
+                    <button 
+                        onclick="openConsultModal('Utility-Scale')"
+                        class="px-5 py-2.5 rounded-full bg-lime hover:bg-limeHover text-forest font-display font-bold text-xs tracking-wide transition-colors"
+                    >
+                        Explore Tech
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: Structured Checklist + Lime CTA Left | Framed Photo Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-5 order-2 lg:order-1">
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-charcoal">
+                    Guaranteed Quality & Uptime
+                </h3>
+                <p class="text-xs sm:text-sm text-coolgray leading-relaxed">
+                    Every installation utilizes ALMM & IEC-certified N-Type TOPCon bifacial modules paired with industrial string inverters engineered for extreme heat.
+                </p>
+
+                <div class="space-y-2.5 pt-1">
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-alabaster border border-gray-200/70 text-xs font-semibold text-charcoal">
+                        <span class="w-5 h-5 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>Tier-1 N-Type Modules</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-alabaster border border-gray-200/70 text-xs font-semibold text-charcoal">
+                        <span class="w-5 h-5 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>99.4% Inverter Availability</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-alabaster border border-gray-200/70 text-xs font-semibold text-charcoal">
+                        <span class="w-5 h-5 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>25-Year Linear Output</span>
+                    </div>
+                </div>
+
+                <div class="pt-1">
+                    <button 
+                        onclick="openConsultModal('Commercial')"
+                        class="px-5 py-2.5 rounded-full bg-lime hover:bg-limeHover text-forest font-display font-bold text-xs tracking-wide transition-colors"
+                    >
+                        View Standards
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 order-1 lg:order-2">
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-forest shadow-md group">
+                    <img 
+                        src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" 
+                        alt="High efficiency solar modules and aerial clean grid" 
+                        class="w-full h-full object-cover img-zoom"
+                    >
+                    <div class="absolute inset-5 sm:inset-7 rounded-2xl border border-pure/75 pointer-events-none"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 3: Framed Skyward Clean Energy Photo Left | Structured Checklist + Lime CTA Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6">
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-forest shadow-md group">
+                    <img 
+                        src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85" 
+                        alt="Skyward wind turbine blade and predictive grid monitoring" 
+                        class="w-full h-full object-cover img-zoom"
+                    >
+                    <div class="absolute inset-5 sm:inset-7 rounded-2xl border border-pure/75 pointer-events-none"></div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-charcoal">
+                    24/7 Predictive Grid Support
+                </h3>
+                <p class="text-xs sm:text-sm text-coolgray leading-relaxed">
+                    Our centralized Network Operations Center continuously monitors string-level telemetry and dispatches rapid field engineers before anomalies impact yield.
+                </p>
+
+                <div class="space-y-2.5 pt-1">
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-alabaster border border-gray-200/70 text-xs font-semibold text-charcoal">
+                        <span class="w-5 h-5 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>Real-Time SCADA NOC</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-alabaster border border-gray-200/70 text-xs font-semibold text-charcoal">
+                        <span class="w-5 h-5 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>Drone Thermal Inspections</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-alabaster border border-gray-200/70 text-xs font-semibold text-charcoal">
+                        <span class="w-5 h-5 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>4-Hour On-Site SLA</span>
+                    </div>
+                </div>
+
+                <div class="pt-1">
+                    <button 
+                        onclick="openConsultModal('Utility-Scale')"
+                        class="px-5 py-2.5 rounded-full bg-lime hover:bg-limeHover text-forest font-display font-bold text-xs tracking-wide transition-colors"
+                    >
+                        Talk to Engineers
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- =====================================================================
+         8. MINIMALIST DARK FOREST GREEN (#082917) FOOTER
+         ===================================================================== -->
+    <footer class="bg-forest text-pure">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            
+            <!-- Brand Info -->
+            <div class="space-y-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-lime text-forest flex items-center justify-center font-display font-extrabold text-sm">
+                        H
+                    </div>
+                    <span class="font-display font-bold text-lg tracking-tight">Helio Power Co.</span>
+                </div>
+                <p class="text-xs text-pure/75 leading-relaxed">
+                    Engineering utility-scale solar farms, hybrid wind corridors, and grid-scale battery storage infrastructure for a net-zero tomorrow.
+                </p>
+                <span class="inline-flex items-center gap-1.5 text-[11px] text-lime font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-lime"></span> MNRE & ISO 14001 Certified EPC
+                </span>
+            </div>
+
+            <!-- Solutions -->
+            <div>
+                <h4 class="font-display font-bold text-sm text-pure mb-3.5">Clean Energy Services</h4>
+                <ul class="space-y-2 text-xs text-pure/75">
+                    <li><a href="#services" onclick="selectServiceTab(0)" class="hover:text-lime transition-colors">Solar Power Infrastructure</a></li>
+                    <li><a href="#services" onclick="selectServiceTab(1)" class="hover:text-lime transition-colors">Onshore Wind Power</a></li>
+                    <li><a href="#services" onclick="selectServiceTab(2)" class="hover:text-lime transition-colors">Hybrid Solar + Wind Systems</a></li>
+                    <li><a href="#services" onclick="selectServiceTab(3)" class="hover:text-lime transition-colors">Grid-Scale BESS Storage</a></li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-display font-bold text-sm text-pure mb-3.5">Company</h4>
+                <ul class="space-y-2 text-xs text-pure/75">
+                    <li><a href="#about" class="hover:text-lime transition-colors">Mission & Vision</a></li>
+                    <li><a href="#projects" class="hover:text-lime transition-colors">Featured Impact Projects</a></li>
+                    <li><a href="#milestones" class="hover:text-lime transition-colors">825+ MW Track Record</a></li>
+                    <li><button onclick="openConsultModal('Residential')" class="hover:text-lime transition-colors">Request Site Assessment</button></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter Input -->
+            <div>
+                <h4 class="font-display font-bold text-sm text-pure mb-3.5">Clean Grid Briefings</h4>
+                <p class="text-xs text-pure/75 mb-3">
+                    Receive quarterly insights on tariff savings, PM Surya Ghar subsidies, and grid storage.
+                </p>
+                <form onsubmit="handleNewsletterSignup(event)" class="flex gap-2">
+                    <input 
+                        type="email" 
+                        required 
+                        placeholder="Enter work email" 
+                        class="flex-1 bg-pure/10 border border-pure/20 focus:border-lime rounded-full px-4 py-2 text-xs text-pure placeholder-pure/50 focus:outline-none"
+                    >
+                    <button type="submit" class="px-4 py-2 rounded-full bg-lime hover:bg-limeHover text-forest font-display font-bold text-xs transition-colors shrink-0">
+                        Join
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="border-t border-pure/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-pure/60 gap-2">
+                <span>© 2026 Helio Power Co. All rights reserved.</span>
+                <span>Gandhinagar • Ahmedabad • Mumbai • Bengaluru • New Delhi</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         PROJECT CASE STUDY MODAL (Opens when clicking "Learn More" on Projects)
+         ===================================================================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-xs">
+        <div class="bg-pure rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden relative max-h-[90vh] overflow-y-auto border border-gray-200">
+            <button onclick="closeProjectModal()" aria-label="Close Case Study" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-forest text-pure hover:bg-lime hover:text-forest flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+            <div id="projectModalBody">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         INTERACTIVE SITE ASSESSMENT & CONSULTATION MODAL ("Get In Touch" / "Get Started")
+         ===================================================================== -->
+    <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-xs">
+        <div class="bg-pure rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-gray-200">
+            <button onclick="closeConsultModal()" aria-label="Close Consultation Modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-alabaster hover:bg-forest text-charcoal hover:text-pure flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-lime/25 text-forest text-[10px] font-bold uppercase tracking-widest mb-2">
+                FREE SITE ASSESSMENT
+            </span>
+            <h3 class="font-display font-extrabold text-2xl text-charcoal">
+                Start Your Clean Energy Transition
+            </h3>
+            <p class="text-xs text-coolgray mt-1">
+                Select your deployment scale and share your city to receive a custom 3D solar/hybrid engineering proposal.
+            </p>
+
+            <form onsubmit="submitConsultForm(event)" class="mt-5 space-y-4 text-xs">
+                <!-- Segment Selector Pills -->
+                <div>
+                    <label class="font-semibold text-charcoal block mb-1.5">Project Segment</label>
+                    <div class="grid grid-cols-3 gap-2" id="segmentPills">
+                        <button type="button" onclick="selectConsultSegment('Residential', this)" class="seg-pill py-2.5 px-2 rounded-xl bg-alabaster border border-gray-200 font-display font-bold text-charcoal transition-all">
+                            Residential
+                        </button>
+                        <button type="button" onclick="selectConsultSegment('Commercial', this)" class="seg-pill py-2.5 px-2 rounded-xl bg-forest text-pure border border-forest font-display font-bold transition-all">
+                            Commercial
+                        </button>
+                        <button type="button" onclick="selectConsultSegment('Utility-Scale', this)" class="seg-pill py-2.5 px-2 rounded-xl bg-alabaster border border-gray-200 font-display font-bold text-charcoal transition-all">
+                            Utility-Scale
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-semibold text-charcoal block mb-1">Full Name *</label>
+                        <input type="text" id="consultName" required placeholder="e.g. Rohan Mehta" class="w-full bg-alabaster border border-gray-200 focus:border-forest rounded-xl px-3.5 py-2.5 text-charcoal focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="font-semibold text-charcoal block mb-1">Phone / WhatsApp *</label>
+                        <input type="tel" id="consultPhone" required placeholder="+91 98250 XXXXX" class="w-full bg-alabaster border border-gray-200 focus:border-forest rounded-xl px-3.5 py-2.5 text-charcoal focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-semibold text-charcoal block mb-1">City / Industrial Zone *</label>
+                        <input type="text" id="consultCity" required placeholder="e.g. Gandhinagar / Sanand" class="w-full bg-alabaster border border-gray-200 focus:border-forest rounded-xl px-3.5 py-2.5 text-charcoal focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="font-semibold text-charcoal block mb-1">Target Capacity (kW / MW)</label>
+                        <input type="text" id="consultCapacity" placeholder="e.g. 10 kW or 2 MW" class="w-full bg-alabaster border border-gray-200 focus:border-forest rounded-xl px-3.5 py-2.5 text-charcoal focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                    <button type="submit" class="flex-1 py-3 rounded-full bg-lime hover:bg-limeHover text-forest font-display font-bold text-xs tracking-wide transition-colors">
+                        Request Engineering Proposal
+                    </button>
+                    <button type="button" onclick="sendConsultWhatsApp()" class="py-3 px-5 rounded-full bg-forest hover:bg-forestHover text-pure font-display font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lime text-sm"></i>
+                        <span>WhatsApp Desk</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CLEAN TOAST NOTIFICATION -->
+    <div id="helioToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-forest text-pure border border-lime/50 px-4 py-3 rounded-full shadow-xl text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-lime"></span>
+        <span id="helioToastMsg">Request received</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT INTERACTIVE ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. ABOUT SECTION BENTO CAROUSEL DATA (< > Arrows)
+        const bentoMetrics = [
+            {
+                tag: 'Clean Grid Milestone',
+                number: '35,200+',
+                label: 'MWh Clean Energy Delivered Annually',
+                desc: 'Across utility-scale solar fields and hybrid wind corridors, cutting industrial carbon emissions with 99.4% grid reliability.',
+                image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                tag: 'Carbon Abatement',
+                number: '28,400 T',
+                label: 'Metric Tons of CO₂ Offset Every Year',
+                desc: 'Equivalent to planting over 1.3 million mature trees across Gujarat, Maharashtra, and Rajasthan industrial belts.',
+                image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                tag: 'Enterprise Trust',
+                number: '120+',
+                label: 'Industrial & Utility Off-Take Partners',
+                desc: 'Long-term open-access PPAs and captive rooftop plants engineered for textile, pharma, and logistics leaders.',
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=85'
+            }
+        ];
+
+        let currentBentoIdx = 0;
+
+        function cycleBentoStat(dir) {
+            currentBentoIdx = (currentBentoIdx + dir + bentoMetrics.length) % bentoMetrics.length;
+            const m = bentoMetrics[currentBentoIdx];
+            document.getElementById('bentoStatTag').textContent = m.tag;
+            document.getElementById('bentoStatNumber').textContent = m.number;
+            document.getElementById('bentoStatLabel').textContent = m.label;
+            document.getElementById('bentoStatDesc').textContent = m.desc;
+
+            const img = document.getElementById('bentoStatImage');
+            img.style.opacity = '0.35';
+            setTimeout(() => {
+                img.src = m.image;
+                img.style.opacity = '1';
+            }, 150);
+        }
+
+        // 2. SECTION 2 — 5 INTERACTIVE COMMERCIAL ENERGY SERVICES
+        const energyServices = [
+            {
+                id: 0,
+                name: 'Solar Power',
+                icon: 'fa-solar-panel',
+                title: 'High-Efficiency Solar Arrays',
+                description: 'Turnkey utility-scale ground-mount farms and industrial rooftop plants built with N-Type TOPCon bifacial modules and single-axis solar trackers.',
+                tags: ['Utility Scale', 'Bifacial Panels', 'Net Metering', '25-Yr Warranty', 'SCADA Monitored'],
+                segment: 'Utility-Scale',
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 1,
+                name: 'Wind Power',
+                icon: 'fa-wind',
+                title: 'Onshore Wind Turbine Corridors',
+                description: 'High-hub-height wind turbine generators sited using LiDAR wind-resource mapping to maximize evening and monsoon power generation.',
+                tags: ['3.2 MW Turbines', 'LiDAR Siting', 'Open Access PPA', 'Low-Wind Blades'],
+                segment: 'Utility-Scale',
+                image: 'https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 2,
+                name: 'Hybrid Systems',
+                icon: 'fa-arrows-spin',
+                title: 'Solar + Wind Round-the-Clock Hybrid',
+                description: 'Co-located solar and wind generation profiles delivering up to 82% capacity utilization factor and flat, predictable round-the-clock green power.',
+                tags: ['82% CUF Yield', 'Single Evacuation', 'Peak Shaving', 'AI Dispatch'],
+                segment: 'Commercial',
+                image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 3,
+                name: 'Grid Storage',
+                icon: 'fa-battery-full',
+                title: 'Liquid-Cooled LiFePO4 BESS Containers',
+                description: 'Modular megawatt-hour lithium iron phosphate battery banks providing sub-10ms blackout protection, frequency regulation, and solar time-shifting.',
+                tags: ['MWh Scale', '6,000+ Cycles', 'Liquid Cooled', 'Sub-10ms UPS'],
+                segment: 'Commercial',
+                image: 'https://images.unsplash.com/photo-1548613053-22087dd8edb8?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 4,
+                name: 'Energy Audits',
+                icon: 'fa-chart-line',
+                title: '3D Drone Thermography & Load Audits',
+                description: 'Comprehensive power-factor optimization, harmonic filtering, and aerial infrared panel diagnostics to unlock hidden kWh yield across existing assets.',
+                tags: ['IR Drone Scan', 'Power Factor 0.99', 'DISCOM Liaison', 'ROI Blueprint'],
+                segment: 'Commercial',
+                image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=85'
+            }
+        ];
+
+        let activeServiceIdx = 0;
+
+        function selectServiceTab(index) {
+            activeServiceIdx = index;
+            renderServicesSection();
+        }
+
+        function renderServicesSection() {
+            const tabList = document.getElementById('serviceTabList');
+            const featureCard = document.getElementById('serviceFeatureCard');
+            const active = energyServices[activeServiceIdx];
+
+            // Render Left 5 Tabs
+            tabList.innerHTML = energyServices.map((srv, idx) => {
+                const isActive = idx === activeServiceIdx;
+                return `
+                    <button 
+                        onclick="selectServiceTab(${idx})"
+                        class="w-full py-4 px-3 flex items-center justify-between text-left transition-colors group ${isActive ? 'text-charcoal' : 'text-coolgray hover:text-charcoal'}"
+                    >
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-9 h-9 rounded-xl flex items-center justify-center text-xs transition-all ${
+                                isActive 
+                                ? 'bg-lime text-forest shadow-2xs font-bold' 
+                                : 'bg-pure border border-gray-200 text-coolgray group-hover:border-forest'
+                            }">
+                                <i class="fa-solid ${srv.icon}"></i>
+                            </span>
+                            <span class="font-display ${isActive ? 'font-extrabold text-base sm:text-lg' : 'font-semibold text-sm sm:text-base'}">
+                                ${srv.name}
+                            </span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform ${isActive ? 'text-forest translate-x-0.5' : 'text-gray-300 group-hover:text-charcoal'}"></i>
+                    </button>
+                `;
+            }).join('');
+
+            // Render Right Vibrant Electric Lime (#7CE938) Feature Card
+            featureCard.innerHTML = `
+                <div class="sm:col-span-5 aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden bg-forest shadow-sm">
+                    <img 
+                        src="${active.image}" 
+                        alt="${active.title}" 
+                        onerror="this.src='https://placehold.co/500x500/082917/7CE938?text=${encodeURIComponent(active.name)}'"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+
+                <div class="sm:col-span-7 flex flex-col justify-between space-y-4 text-forest">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-forest/75 block mb-1">
+                            0${active.id + 1} // ${active.name.toUpperCase()}
+                        </span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl leading-snug">
+                            ${active.title}
+                        </h3>
+                        <p class="text-xs sm:text-[13px] text-forest/85 leading-relaxed mt-2">
+                            ${active.description}
+                        </p>
+                    </div>
+
+                    <!-- White Pill Feature Tags -->
+                    <div class="flex flex-wrap gap-1.5">
+                        ${active.tags.map(tag => `
+                            <span class="px-3 py-1 rounded-full bg-pure text-forest font-semibold text-[11px] shadow-2xs">
+                                ${tag}
+                            </span>
+                        `).join('')}
+                    </div>
+
+                    <div class="pt-1">
+                        <button 
+                            onclick="openConsultModal('${active.segment}')"
+                            class="px-5 py-2.5 rounded-full bg-forest hover:bg-forestHover text-pure font-display font-bold text-xs tracking-wide transition-colors inline-flex items-center gap-2"
+                        >
+                            <span>Learn More</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-lime"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 3. SECTION 3 — 4 DARK FOREST EMERALD (#082917) IMPACT PROJECT CARDS
+        const impactProjects = [
+            {
+                id: 1,
+                title: 'SolisVista 50MW',
+                location: 'Charanka Solar Park, Gujarat',
+                capacity: '50 MW DC / 42 MW AC',
+                co2Offset: '68,500 Tons / Year',
+                summary: 'Single-axis tracker solar farm powering 45,000 homes and regional manufacturing hubs with 25-year PPA stability.',
+                highlights: [
+                    '91,000 N-Type TOPCon 550Wp Bifacial Modules',
+                    'Automated dry-robotic module cleaning system',
+                    'Connected to 220 kV GETCO Grid Substation'
+                ],
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 2,
+                title: 'WindPeak Residences',
+                location: 'Baner & Koregaon, Pune',
+                capacity: '4.8 MW Distributed Rooftop',
+                co2Offset: '6,100 Tons / Year',
+                summary: 'Architectural rooftop solar + micro-wind community achieving 94% net-zero daytime self-sufficiency across 320 villas.',
+                highlights: [
+                    'Flush-mounted black-frame architectural solar tiles',
+                    'Individual home smart net-metering & app telemetry',
+                    'PM Surya Ghar DBT subsidy processed for 320 families'
+                ],
+                image: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 3,
+                title: 'SunVault Storage Hub',
+                location: 'Sanand GIDC, Ahmedabad',
+                capacity: '20 MWh LFP Battery Bank',
+                co2Offset: '14,200 Tons / Year',
+                summary: 'Grid-scale containerized LiFePO4 battery storage eliminating diesel generators for automotive component plants.',
+                highlights: [
+                    'Liquid-cooled 20-ft containerized LFP battery racks',
+                    'Sub-10 millisecond seamless islanding during grid dips',
+                    'AI peak-tariff arbitrage saving ₹3.4 Cr annually'
+                ],
+                image: 'https://images.unsplash.com/photo-1548613053-22087dd8edb8?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 4,
+                title: 'ChargePoint Metro',
+                location: 'NH-48 Corridor, Mumbai–Surat',
+                capacity: '3.6 MW Solar Canopy + 48 Chargers',
+                co2Offset: '5,400 Tons / Year',
+                summary: 'High-speed 240 kW DC EV supercharging plazas shaded by bifacial solar canopies for zero-emission highway transit.',
+                highlights: [
+                    '48 ultra-fast CCS2 DC chargers powered directly by solar',
+                    'Integrated 2.5 MWh buffer battery for night charging',
+                    '18-minute 20%–80% fleet turnaround time'
+                ],
+                image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=700&q=85'
+            }
+        ];
+
+        function renderImpactProjects() {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = impactProjects.map(proj => `
+                <article 
+                    onclick="openProjectModal(${proj.id})"
+                    class="w-[260px] sm:w-[290px] lg:w-auto shrink-0 snap-start rounded-3xl bg-forest text-pure p-5 flex flex-col justify-between text-center cursor-pointer shadow-lg hover:-translate-y-1 transition-all duration-200 group"
+                >
+                    <div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-pure mb-3.5 group-hover:text-lime transition-colors">
+                            ${proj.title}
+                        </h3>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-forestHover mb-4">
+                            <img 
+                                src="${proj.image}" 
+                                alt="${proj.title}" 
+                                loading="lazy"
+                                onerror="this.src='https://placehold.co/500x375/0D3B22/7CE938?text=${encodeURIComponent(proj.title)}'"
+                                class="w-full h-full object-cover img-zoom"
+                            >
+                        </div>
+
+                        <p class="text-xs text-pure/75 leading-relaxed line-clamp-3 px-1">
+                            ${proj.summary}
+                        </p>
+                    </div>
+
+                    <div class="pt-5">
+                        <button 
+                            onclick="event.stopPropagation(); openProjectModal(${proj.id})"
+                            class="px-5 py-2 rounded-full bg-pure hover:bg-lime text-forest font-display font-bold text-xs transition-colors"
+                        >
+                            Learn More
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function scrollProjectsRow(dir) {
+            const grid = document.getElementById('projectsGrid');
+            if (!grid) return;
+            grid.scrollBy({ left: dir * grid.clientWidth * 0.8, behavior: 'smooth' });
+        }
+
+        // 4. PROJECT CASE STUDY MODAL
+        function openProjectModal(projectId) {
+            const proj = impactProjects.find(p => p.id === projectId);
+            if (!proj) return;
+
+            const modal = document.getElementById('projectModal');
+            const body = document.getElementById('projectModalBody');
+
+            body.innerHTML = `
+                <div class="aspect-[16/9] bg-forest relative">
+                    <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/25 to-transparent"></div>
+                    <div class="absolute bottom-4 left-6 right-6 text-pure">
+                        <span class="px-3 py-1 rounded-full bg-lime text-forest font-display font-bold text-[10px] uppercase">
+                            COMMISSIONED CASE STUDY
+                        </span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1.5">${proj.title}</h3>
+                        <p class="text-xs text-pure/80"><i class="fa-solid fa-location-dot text-lime mr-1"></i> ${proj.location}</p>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-cream border border-[#EFE6D2]">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-coolgray block">Installed Capacity</span>
+                            <strong class="font-display font-extrabold text-base sm:text-lg text-charcoal mt-0.5 block">${proj.capacity}</strong>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-alabaster border border-gray-200">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-coolgray block">Annual Carbon Offset</span>
+                            <strong class="font-display font-extrabold text-base sm:text-lg text-forest mt-0.5 block">${proj.co2Offset}</strong>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-coolgray leading-relaxed">
+                        ${proj.summary}
+                    </p>
+
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal block mb-2">
+                            Technical Highlights
+                        </span>
+                        <ul class="space-y-2 text-xs text-charcoal">
+                            ${proj.highlights.map(h => `
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-lime/30 text-forest flex items-center justify-center text-[9px] mt-0.5 shrink-0">
+                                        <i class="fa-solid fa-check"></i>
+                                    </span>
+                                    <span>${h}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="pt-2 flex justify-end gap-2.5">
+                        <button onclick="closeProjectModal(); openConsultModal('Utility-Scale');" class="px-6 py-3 rounded-full bg-lime hover:bg-limeHover text-forest font-display font-bold text-xs">
+                            Deploy Similar Project
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 5. CONSULTATION & SITE ASSESSMENT MODAL
+        let selectedConsultSegment = 'Commercial';
+
+        function openConsultModal(defaultSegment = 'Commercial') {
+            const modal = document.getElementById('consultModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const pills = document.querySelectorAll('.seg-pill');
+            pills.forEach(p => {
+                if (p.textContent.trim() === defaultSegment) {
+                    selectConsultSegment(defaultSegment, p);
+                }
+            });
+        }
+
+        function closeConsultModal() {
+            const modal = document.getElementById('consultModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectConsultSegment(segment, btnEl) {
+            selectedConsultSegment = segment;
+            document.querySelectorAll('.seg-pill').forEach(btn => {
+                btn.className = 'seg-pill py-2.5 px-2 rounded-xl bg-alabaster border border-gray-200 font-display font-bold text-charcoal transition-all';
+            });
+            if (btnEl) {
+                btnEl.className = 'seg-pill py-2.5 px-2 rounded-xl bg-forest text-pure border border-forest font-display font-bold transition-all';
+            }
+        }
+
+        function submitConsultForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('consultName').value;
+            const city = document.getElementById('consultCity').value;
+            e.target.reset();
+            closeConsultModal();
+            showToast(`Thank you, ${name}! Our ${selectedConsultSegment} solar team in ${city} will contact you shortly.`);
+        }
+
+        function sendConsultWhatsApp() {
+            const name = document.getElementById('consultName').value.trim() || 'Prospective Partner';
+            const city = document.getElementById('consultCity').value.trim() || 'India';
+            const cap = document.getElementById('consultCapacity').value.trim() || 'Custom Assessment';
+
+            const msg = `🌱 *HELIO POWER CO. — CLEAN ENERGY INQUIRY*\n\n` +
+                `*Name:* ${name}\n` +
+                `*Segment:* ${selectedConsultSegment}\n` +
+                `*City / Zone:* ${city}\n` +
+                `*Target Capacity:* ${cap}\n\n` +
+                `Please schedule a site assessment & feasibility proposal.`;
+
+            window.open(`https://wa.me/919825091000?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Mobile Nav & Newsletter Helpers
+        function toggleMobileNav() {
+            document.getElementById('mobileNavPanel').classList.toggle('hidden');
+        }
+
+        function handleNewsletterSignup(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Subscribed to Helio Power Co. clean energy briefings!');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('helioToast');
+            document.getElementById('helioToastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3400);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeConsultModal();
+            }
+        });
+
+        // Initialize Page Sections
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServicesSection();
+            renderImpactProjects();
+        });
+    </script>
+</body>
+</html>
