@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN SOLE STREETWEAR — Concrete & Acid Editorial Archive</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne (Display), Inter (Body), JetBrains Mono (Technical Indices) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        stonebase: '#F4F3EF',
+                        obsidian: '#0D0D0D',
+                        concrete: '#D6D4CC',
+                        acid: '#CCFF00',
+                        acidDark: '#B3E600',
+                        cobalt: '#1D4ED8',
+                        blaze: '#FF4D00'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hide scrollbars cleanly while preserving touch horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Infinite Marquee Animation */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 24s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Subtle 3D Tilt & Float for Hero Sneaker */
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px) rotate(-6deg); }
+            50% { transform: translateY(-10px) rotate(-4deg); }
+        }
+        .hero-kicks-float {
+            animation: heroFloat 5s ease-in-out infinite;
+        }
+
+        /* Architectural Grid Background Pattern */
+        .bg-arch-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(13, 13, 13, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(13, 13, 13, 0.045) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-stonebase text-obsidian font-sans antialiased selection:bg-acid selection:text-obsidian">
+
+    <!-- TOP INFINITE MARQUEE TICKER -->
+    <div class="bg-obsidian text-acid border-b border-obsidian overflow-hidden py-2 select-none">
+        <div class="animate-marquee font-mono text-[11px] sm:text-xs font-bold tracking-widest uppercase">
+            <span class="mx-6">URBAN SOLE STREETWEAR // DROP 04 LIVE NOW</span>
+            <span class="mx-6 text-white">✦</span>
+            <span class="mx-6">FREE EXPRESS SHIPPING ABOVE ₹4,999</span>
+            <span class="mx-6 text-white">✦</span>
+            <span class="mx-6">100% AUTHENTICATED KICKS & HEAVYWEIGHT APPAREL</span>
+            <span class="mx-6 text-white">✦</span>
+            <span class="mx-6">PAN-INDIA DISPATCH // COD & UPI VERIFIED</span>
+            <span class="mx-6 text-white">✦</span>
+            <!-- Duplicate track for seamless loop -->
+            <span class="mx-6">URBAN SOLE STREETWEAR // DROP 04 LIVE NOW</span>
+            <span class="mx-6 text-white">✦</span>
+            <span class="mx-6">FREE EXPRESS SHIPPING ABOVE ₹4,999</span>
+            <span class="mx-6 text-white">✦</span>
+            <span class="mx-6">100% AUTHENTICATED KICKS & HEAVYWEIGHT APPAREL</span>
+            <span class="mx-6 text-white">✦</span>
+            <span class="mx-6">PAN-INDIA DISPATCH // COD & UPI VERIFIED</span>
+            <span class="mx-6 text-white">✦</span>
+        </div>
+    </div>
+
+    <!-- ARCHITECTURAL STICKY HEADER -->
+    <header class="sticky top-0 z-40 bg-stonebase/95 backdrop-blur-md border-b border-concrete">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Brutalist Brand Monogram & Wordmark -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 bg-obsidian text-acid border border-obsidian flex items-center justify-center font-display font-extrabold text-xl tracking-tighter group-hover:bg-acid group-hover:text-obsidian transition-colors">
+                        US
+                    </div>
+                    <div class="leading-none">
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight block uppercase">
+                            URBAN SOLE
+                        </span>
+                        <span class="font-mono text-[10px] tracking-[0.22em] text-neutral-600 uppercase block mt-0.5">
+                            STREETWEAR ARCHIVE
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Architectural Section Index Links (Desktop) -->
+                <nav class="hidden lg:flex items-center border border-concrete bg-white/70 divide-x divide-concrete font-mono text-xs font-bold">
+                    <a href="#sec-01" class="px-4 py-2.5 hover:bg-acid transition-colors flex items-center gap-1.5">
+                        <span class="text-neutral-400">01</span> HYPE DROPS
+                    </a>
+                    <a href="#sec-02" class="px-4 py-2.5 hover:bg-acid transition-colors flex items-center gap-1.5">
+                        <span class="text-neutral-400">02</span> STREET ROTATION
+                    </a>
+                    <a href="#sec-03" class="px-4 py-2.5 hover:bg-acid transition-colors flex items-center gap-1.5">
+                        <span class="text-neutral-400">03</span> TECH & TRAIL
+                    </a>
+                    <a href="#sec-04" class="px-4 py-2.5 hover:bg-acid transition-colors flex items-center gap-1.5">
+                        <span class="text-neutral-400">04</span> STREET GEAR
+                    </a>
+                </nav>
+
+                <!-- Action Controls: Search Trigger + Bag Drawer -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button 
+                        onclick="toggleSearchOverlay(true)" 
+                        class="flex items-center gap-2 border border-obsidian bg-white hover:bg-acid px-3.5 py-2.5 text-xs font-mono font-bold uppercase transition-colors"
+                        aria-label="Search Catalog"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span class="hidden sm:inline">Search [16]</span>
+                    </button>
+
+                    <button 
+                        onclick="toggleCart(true)" 
+                        class="flex items-center gap-2.5 bg-obsidian text-white hover:bg-acid hover:text-obsidian border border-obsidian px-4 py-2.5 text-xs font-mono font-bold uppercase transition-colors"
+                    >
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="hidden sm:inline">Bag</span>
+                        <span id="headerCartCount" class="bg-acid text-obsidian px-1.5 py-0.5 text-[11px] font-extrabold">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile / Tablet Quick Jump Section Strip -->
+        <div class="lg:hidden border-t border-concrete bg-white/80 overflow-x-auto no-scrollbar">
+            <div class="flex items-center divide-x divide-concrete font-mono text-[11px] font-bold whitespace-nowrap">
+                <a href="#sec-01" class="px-4 py-2.5 active:bg-acid"><span class="text-neutral-400 mr-1">01</span>HYPE DROPS</a>
+                <a href="#sec-02" class="px-4 py-2.5 active:bg-acid"><span class="text-neutral-400 mr-1">02</span>ROTATION</a>
+                <a href="#sec-03" class="px-4 py-2.5 active:bg-acid"><span class="text-neutral-400 mr-1">03</span>TECH & TRAIL</a>
+                <a href="#sec-04" class="px-4 py-2.5 active:bg-acid"><span class="text-neutral-400 mr-1">04</span>STREET GEAR</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ASYMMETRIC SPLIT EDITORIAL HERO SECTION -->
+    <section class="border-b border-concrete bg-arch-grid relative overflow-hidden">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Left 7 Columns: Editorial Typography & Manifesto -->
+            <div class="lg:col-span-7 p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-concrete flex flex-col justify-between space-y-8">
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2.5 border border-obsidian bg-white px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
+                        <span class="w-2 h-2 bg-blaze inline-block"></span>
+                        <span>ARCHIVE SERIES // VOL. 04 — MUMBAI • DELHI • BLR</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-6xl xl:text-7xl tracking-tight leading-[0.98] uppercase">
+                        BUILT FOR <br>
+                        <span class="bg-acid px-2 inline-block transform -skew-x-3 border border-obsidian">CONCRETE.</span><br>
+                        ENGINEERED FOR <br>
+                        THE STREETS.
+                    </h1>
+
+                    <p class="text-neutral-700 text-base sm:text-lg max-w-xl leading-relaxed">
+                        Raw architectural silhouettes, numbered collaborator releases, and heavyweight 480 GSM streetwear essentials curated for India’s underground sneaker culture.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#sec-01" class="px-7 py-4 bg-obsidian text-acid hover:bg-acid hover:text-obsidian border border-obsidian font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex items-center gap-3 shadow-[4px_4px_0px_#0D0D0D]">
+                            <span>Explore All 4 Drops</span>
+                            <i class="fa-solid fa-arrow-down-right"></i>
+                        </a>
+                        <a href="#lookbook-manifesto" class="px-7 py-4 bg-white text-obsidian hover:bg-stonebase border border-obsidian font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all">
+                            Editorial Lookbook
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Architectural Stats Matrix -->
+                <div class="grid grid-cols-3 border border-obsidian bg-white divide-x divide-obsidian">
+                    <div class="p-3.5 sm:p-5">
+                        <span class="font-mono text-[10px] sm:text-xs text-neutral-500 uppercase block">VERIFICATION</span>
+                        <span class="font-display font-extrabold text-base sm:text-xl mt-1 block">100% LEGIT</span>
+                    </div>
+                    <div class="p-3.5 sm:p-5">
+                        <span class="font-mono text-[10px] sm:text-xs text-neutral-500 uppercase block">LOGISTICS</span>
+                        <span class="font-display font-extrabold text-base sm:text-xl mt-1 block">48H DISPATCH</span>
+                    </div>
+                    <div class="p-3.5 sm:p-5">
+                        <span class="font-mono text-[10px] sm:text-xs text-neutral-500 uppercase block">PRODUCTION</span>
+                        <span class="font-display font-extrabold text-base sm:text-xl mt-1 block">BATCH RUNS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 5 Columns: Featured Floating 3D-Feel Sneaker Showcase Card -->
+            <div class="lg:col-span-5 p-6 sm:p-10 lg:p-12 bg-obsidian text-white flex flex-col justify-between relative overflow-hidden">
+                <!-- Technical Grid Lines Overlay -->
+                <div class="flex items-center justify-between font-mono text-xs border-b border-white/15 pb-4">
+                    <span class="bg-acid text-obsidian px-2.5 py-0.5 font-bold uppercase">LIVE DROP #01</span>
+                    <span class="text-neutral-400">SERIAL: US-2026-X9</span>
+                </div>
+
+                <!-- Sneaker Showcase Visual -->
+                <div class="my-8 relative flex flex-col items-center justify-center">
+                    <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-acid/15 blur-3xl absolute"></div>
+                    <div class="relative w-full aspect-[4/3] border border-white/20 bg-neutral-900 overflow-hidden group cursor-pointer" onclick="openQuickView(101)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" 
+                            alt="Urban Sole Volt Proto-01" 
+                            onerror="this.src='https://placehold.co/800x600/171717/CCFF00?text=URBAN+SOLE+PROTO+01'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute bottom-3 left-3 bg-obsidian/90 border border-white/20 px-3 py-1 font-mono text-[11px] text-acid">
+                            CRIMSON / CARBON EDITION
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Drop Quick Action -->
+                <div class="border-t border-white/15 pt-5 flex items-center justify-between gap-4">
+                    <div>
+                        <span class="font-mono text-[11px] text-neutral-400 uppercase block">FEATURED SILHOUETTE</span>
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">APEX VOLT PROTO-01</h2>
+                        <span class="font-mono text-acid font-bold text-base">₹8,499 <span class="text-neutral-500 line-through text-xs ml-1">₹11,999</span></span>
+                    </div>
+                    <button 
+                        onclick="openQuickView(101)" 
+                        class="bg-acid text-obsidian hover:bg-white font-mono text-xs font-bold uppercase px-5 py-3.5 transition-colors shrink-0"
+                    >
+                        Inspect Pair →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN 4-SECTION PRODUCT ARCHITECTURE -->
+    <main class="max-w-[1440px] mx-auto">
+
+        <!-- =====================================================================
+             SECTION 01: LIMITED HYPE DROPS
+             ===================================================================== -->
+        <section id="sec-01" class="border-b border-concrete py-12 sm:py-16 px-4 sm:px-6 lg:px-10">
+            <!-- Section Architectural Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-obsidian">
+                <div>
+                    <div class="flex items-center gap-2.5 font-mono text-xs font-bold uppercase mb-2">
+                        <span class="bg-obsidian text-acid px-2 py-0.5">SEC // 01</span>
+                        <span class="text-blaze flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-blaze animate-ping"></span>
+                            NUMBERED BATCHES • LOW STOCK
+                        </span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+                        LIMITED HYPE DROPS
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between md:justify-end gap-4">
+                    <p class="font-mono text-xs text-neutral-600 max-w-xs">
+                        High-heat collaborator silhouettes & sculpted chunky soles. Strictly 300 pairs per colorway.
+                    </p>
+                    <!-- Mobile Side-Scroll Controls -->
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollSection('grid-sec-01', -1)" aria-label="Scroll Left" class="w-9 h-9 border border-obsidian bg-white active:bg-acid flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button onclick="scrollSection('grid-sec-01', 1)" aria-label="Scroll Right" class="w-9 h-9 border border-obsidian bg-white active:bg-acid flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Swipe Hint -->
+            <div class="flex lg:hidden items-center justify-between font-mono text-[11px] text-neutral-500 uppercase mb-3">
+                <span>[ SWIPE HORIZONTALLY → 04 ITEMS ]</span>
+                <span class="text-obsidian font-bold">DROP 01</span>
+            </div>
+
+            <!-- Responsive Container: Mobile Horizontal Scroll -> Desktop 4-Column Grid -->
+            <div id="grid-sec-01" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 02: DAILY STREET ROTATION
+             ===================================================================== -->
+        <section id="sec-02" class="border-b border-concrete py-12 sm:py-16 px-4 sm:px-6 lg:px-10 bg-white/50">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-obsidian">
+                <div>
+                    <div class="flex items-center gap-2.5 font-mono text-xs font-bold uppercase mb-2">
+                        <span class="bg-acid text-obsidian border border-obsidian px-2 py-0.5">SEC // 02</span>
+                        <span class="text-neutral-600">CORE ARCHIVE • ALL-DAY WEAR</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+                        DAILY STREET ROTATION
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between md:justify-end gap-4">
+                    <p class="font-mono text-xs text-neutral-600 max-w-xs">
+                        Versatile low-tops, skate-inspired vulcanized classics, and clean concrete beaters.
+                    </p>
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollSection('grid-sec-02', -1)" aria-label="Scroll Left" class="w-9 h-9 border border-obsidian bg-white active:bg-acid flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button onclick="scrollSection('grid-sec-02', 1)" aria-label="Scroll Right" class="w-9 h-9 border border-obsidian bg-white active:bg-acid flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex lg:hidden items-center justify-between font-mono text-[11px] text-neutral-500 uppercase mb-3">
+                <span>[ SWIPE HORIZONTALLY → 04 ITEMS ]</span>
+                <span class="text-obsidian font-bold">ROTATION 02</span>
+            </div>
+
+            <div id="grid-sec-02" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             BENTO EDITORIAL LOOKBOOK / CULTURE BANNER (Between Sec 02 & 03)
+             ===================================================================== -->
+        <section id="lookbook-manifesto" class="border-b border-concrete bg-obsidian text-white">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-5 p-8 sm:p-12 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/15">
+                    <div class="space-y-4">
+                        <span class="font-mono text-xs text-acid uppercase tracking-widest block">// EDITORIAL MANIFESTO 2026</span>
+                        <h3 class="font-display font-extrabold text-3xl sm:text-4xl uppercase leading-tight">
+                            CONCRETE IS OUR RUNWAY.
+                        </h3>
+                        <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+                            From monsoon-ready technical trail runners to heavyweight boxy hoodies, every piece in Urban Sole is tested on raw city pavement before it earns a serial tag.
+                        </p>
+                    </div>
+                    <div class="pt-8 flex items-center gap-4">
+                        <a href="#sec-03" class="bg-acid text-obsidian px-5 py-3 font-mono text-xs font-bold uppercase hover:bg-white transition-colors">
+                            Shop Gorpcore Tech →
+                        </a>
+                        <span class="font-mono text-xs text-neutral-400">EST. 2022 • IN</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+                    <div class="relative aspect-[16/10] sm:aspect-auto overflow-hidden group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80" 
+                            alt="Streetwear Footwear Detail" 
+                            onerror="this.src='https://placehold.co/600x400/1c1c1c/CCFF00?text=URBAN+SOLE+LAB'"
+                            class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute bottom-4 left-4 bg-obsidian/90 border border-white/20 px-3 py-1.5 font-mono text-[11px]">
+                            FIG 01. TACTICAL OUTSOLE LAB
+                        </div>
+                    </div>
+                    <div class="relative aspect-[16/10] sm:aspect-auto overflow-hidden group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80" 
+                            alt="Heavyweight Streetwear Apparel" 
+                            onerror="this.src='https://placehold.co/600x400/1c1c1c/CCFF00?text=480+GSM+ARCHIVE'"
+                            class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute bottom-4 left-4 bg-obsidian/90 border border-white/20 px-3 py-1.5 font-mono text-[11px] text-acid">
+                            FIG 02. 480 GSM HEAVYWEIGHT FLEECE
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 03: TECH & TRAIL RUNNERS
+             ===================================================================== -->
+        <section id="sec-03" class="border-b border-concrete py-12 sm:py-16 px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-obsidian">
+                <div>
+                    <div class="flex items-center gap-2.5 font-mono text-xs font-bold uppercase mb-2">
+                        <span class="bg-cobalt text-white px-2 py-0.5">SEC // 03</span>
+                        <span class="text-neutral-600">GORPCORE & PERFORMANCE • WEATHER-SHIELD</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+                        TECH & TRAIL RUNNERS
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between md:justify-end gap-4">
+                    <p class="font-mono text-xs text-neutral-600 max-w-xs">
+                        Futuristic breathable mesh runners, lugged Vibram-style grip, and utility toggle lacing.
+                    </p>
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollSection('grid-sec-03', -1)" aria-label="Scroll Left" class="w-9 h-9 border border-obsidian bg-white active:bg-acid flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button onclick="scrollSection('grid-sec-03', 1)" aria-label="Scroll Right" class="w-9 h-9 border border-obsidian bg-white active:bg-acid flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex lg:hidden items-center justify-between font-mono text-[11px] text-neutral-500 uppercase mb-3">
+                <span>[ SWIPE HORIZONTALLY → 04 ITEMS ]</span>
+                <span class="text-obsidian font-bold">TECH 03</span>
+            </div>
+
+            <div id="grid-sec-03" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 04: ESSENTIALS & STREET GEAR
+             ===================================================================== -->
+        <section id="sec-04" class="border-b border-concrete py-12 sm:py-16 px-4 sm:px-6 lg:px-10 bg-white/50">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-obsidian">
+                <div>
+                    <div class="flex items-center gap-2.5 font-mono text-xs font-bold uppercase mb-2">
+                        <span class="bg-obsidian text-white px-2 py-0.5">SEC // 04</span>
+                        <span class="text-neutral-600">APPAREL & ACCESSORIES • COMPLETE THE FIT</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+                        ESSENTIALS & STREET GEAR
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between md:justify-end gap-4">
+                    <p class="font-mono text-xs text-neutral-600 max-w-xs">
+                        Boxy 480 GSM graphic hoodies, tactical cargo trousers, ribbed crew socks & sneaker care.
+                    </p>
+                    <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                        <button onclick="scrollSection('grid-sec-04', -1)" aria-label="Scroll Left" class="w-9 h-9 border border-obsidian bg-white active:bg-acid flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button onclick="scrollSection('grid-sec-04', 1)" aria-label="Scroll Right" class="w-9 h-9 border border-obsidian bg-white active:bg-acid flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex lg:hidden items-center justify-between font-mono text-[11px] text-neutral-500 uppercase mb-3">
+                <span>[ SWIPE HORIZONTALLY → 04 ITEMS ]</span>
+                <span class="text-obsidian font-bold">GEAR 04</span>
+            </div>
+
+            <div id="grid-sec-04" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BRUTALIST NEWSLETTER & FOOTER -->
+    <footer class="bg-obsidian text-white">
+        <!-- Drop Alert Signup Bar -->
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 border-b border-white/15">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-2">
+                    <span class="font-mono text-xs text-acid uppercase tracking-widest">// PRIORITY DROP LIST</span>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-4xl uppercase">
+                        GET EARLY ACCESS TO SECRET RESTOCKS.
+                    </h3>
+                </div>
+                <div class="lg:col-span-6">
+                    <form onsubmit="handleNewsletterSignup(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input 
+                            type="email" 
+                            required 
+                            placeholder="ENTER YOUR EMAIL ADDRESS..." 
+                            class="flex-1 bg-neutral-900 border border-white/25 px-4 py-3.5 font-mono text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-acid"
+                        >
+                        <button type="submit" class="bg-acid text-obsidian hover:bg-white px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors shrink-0">
+                            Join Archive +
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Multi-Column Footer Directory -->
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-white/15">
+            <div class="space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 bg-acid text-obsidian flex items-center justify-center font-display font-extrabold text-base">US</div>
+                    <span class="font-display font-extrabold text-lg uppercase">URBAN SOLE</span>
+                </div>
+                <p class="text-neutral-400 text-xs font-mono leading-relaxed">
+                    Architectural footwear & heavy streetwear engineered for concrete jungles. Flagship hubs in Bandra (Mumbai), Hauz Khas (Delhi) & Indiranagar (Bengaluru).
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-mono text-xs font-bold text-acid uppercase mb-4">01 // ARCHIVE INDEX</h4>
+                <ul class="space-y-2 font-mono text-xs text-neutral-400">
+                    <li><a href="#sec-01" class="hover:text-white">01. Limited Hype Drops</a></li>
+                    <li><a href="#sec-02" class="hover:text-white">02. Daily Street Rotation</a></li>
+                    <li><a href="#sec-03" class="hover:text-white">03. Tech & Trail Runners</a></li>
+                    <li><a href="#sec-04" class="hover:text-white">04. Essentials & Street Gear</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-mono text-xs font-bold text-acid uppercase mb-4">02 // CLIENT DISPATCH</h4>
+                <ul class="space-y-2 font-mono text-xs text-neutral-400">
+                    <li><a href="#sec-01" class="hover:text-white">UK Size Conversion Chart</a></li>
+                    <li><a href="#sec-01" class="hover:text-white">7-Day Size Swap Guarantee</a></li>
+                    <li><a href="#sec-01" class="hover:text-white">Legit-Check & Tag Verification</a></li>
+                    <li><a href="#sec-01" class="hover:text-white">Pan-India Express Tracking</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-mono text-xs font-bold text-acid uppercase mb-4">03 // CONNECT</h4>
+                <div class="flex items-center gap-2.5">
+                    <a href="#" aria-label="Instagram" class="w-10 h-10 border border-white/20 hover:border-acid hover:bg-acid hover:text-obsidian flex items-center justify-center transition-colors">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" aria-label="X Twitter" class="w-10 h-10 border border-white/20 hover:border-acid hover:bg-acid hover:text-obsidian flex items-center justify-center transition-colors">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="w-10 h-10 border border-white/20 hover:border-acid hover:bg-acid hover:text-obsidian flex items-center justify-center transition-colors">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+                <p class="font-mono text-[11px] text-neutral-500 mt-4">
+                    SUPPORT: DISPATCH@URBANSOLE.IN
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between font-mono text-[11px] text-neutral-500 gap-3">
+            <span>© 2026 URBAN SOLE STREETWEAR INDIA. ALL RIGHTS RESERVED.</span>
+            <span>UPI // RUPAY // VISA // MASTERCARD // COD</span>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         LIVE SEARCH OVERLAY MODAL (Searches across all 16 products)
+         ===================================================================== -->
+    <div id="searchOverlay" class="fixed inset-0 z-50 hidden bg-obsidian/80 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto">
+        <div class="max-w-4xl mx-auto bg-stonebase border-2 border-obsidian shadow-[8px_8px_0px_#CCFF00]">
+            <div class="p-4 sm:p-6 border-b border-obsidian flex items-center gap-3 bg-white">
+                <i class="fa-solid fa-magnifying-glass text-obsidian"></i>
+                <input 
+                    type="text" 
+                    id="liveSearchInput" 
+                    onkeyup="performLiveSearch(this.value)"
+                    placeholder="TYPE MODEL, COLORWAY, OR GEAR (E.G., VOLT, CARGO, TRAIL, HOODIE)..." 
+                    class="w-full font-mono text-xs sm:text-sm font-bold uppercase focus:outline-none bg-transparent"
+                >
+                <button onclick="toggleSearchOverlay(false)" class="px-3 py-1.5 bg-obsidian text-white hover:bg-acid hover:text-obsidian font-mono text-xs font-bold uppercase">
+                    ESC [X]
+                </button>
+            </div>
+            <div id="searchResultsGrid" class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[65vh] overflow-y-auto">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         QUICK VIEW PRODUCT MODAL
+         ===================================================================== -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-xs">
+        <div class="bg-stonebase border-2 border-obsidian max-w-3xl w-full shadow-[10px_10px_0px_#CCFF00] relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeQuickView()" aria-label="Close modal" class="absolute top-3 right-3 z-10 w-10 h-10 bg-obsidian text-white hover:bg-acid hover:text-obsidian font-mono font-bold flex items-center justify-center transition-colors">
+                ✕
+            </button>
+            <div id="quickViewBody" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER SHOPPING BAG DRAWER (With Free Shipping Bar & WhatsApp Checkout)
+         ===================================================================== -->
+    <div id="cartBackdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-obsidian/60 backdrop-blur-xs"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-stonebase border-l-2 border-obsidian transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Drawer Header -->
+        <div class="p-5 bg-obsidian text-white flex items-center justify-between border-b border-obsidian">
+            <div class="flex items-center gap-2.5">
+                <span class="bg-acid text-obsidian px-2 py-0.5 font-mono text-xs font-extrabold">BAG</span>
+                <h3 class="font-display font-extrabold text-lg uppercase tracking-tight">YOUR ARCHIVE BAG</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="w-8 h-8 border border-white/25 hover:bg-acid hover:text-obsidian flex items-center justify-center font-mono text-xs">
+                ✕
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress Bar (₹4,999 Threshold) -->
+        <div class="p-4 bg-white border-b border-concrete">
+            <div class="flex justify-between font-mono text-[11px] font-bold uppercase mb-1.5">
+                <span id="shippingProgressText">ADD ₹4,999 FOR FREE EXPRESS SHIPPING</span>
+                <span id="shippingPercentText" class="text-obsidian">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-stonebase border border-obsidian overflow-hidden">
+                <div id="shippingProgressBar" class="h-full bg-acid transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 space-y-3">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Cart Footer Summary & WhatsApp Checkout -->
+        <div id="cartDrawerFooter" class="p-5 bg-white border-t-2 border-obsidian space-y-4">
+            <div class="space-y-1.5 font-mono text-xs">
+                <div class="flex justify-between text-neutral-600">
+                    <span>SHIPPING FEE</span>
+                    <span id="cartShippingFee" class="font-bold text-obsidian">₹199</span>
+                </div>
+                <div class="flex justify-between font-display font-extrabold text-xl text-obsidian pt-2 border-t border-concrete">
+                    <span>TOTAL</span>
+                    <span id="cartTotalAmount">₹0</span>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <button onclick="checkoutViaWhatsApp()" class="w-full py-3.5 bg-[#25D366] hover:bg-[#1ebe5d] text-obsidian border border-obsidian font-mono text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[3px_3px_0px_#0D0D0D] transition-all">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Checkout via WhatsApp</span>
+                </button>
+                <button onclick="processStandardOrder()" class="w-full py-3.5 bg-obsidian hover:bg-acid text-white hover:text-obsidian border border-obsidian font-mono text-xs font-extrabold uppercase tracking-wider transition-colors">
+                    Instant UPI / COD Checkout →
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- TOAST FEEDBACK BANNER -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-obsidian text-white border-2 border-acid px-5 py-3.5 shadow-[6px_6px_0px_#0D0D0D] font-mono text-xs font-bold uppercase">
+        <span class="w-2.5 h-2.5 bg-acid inline-block"></span>
+        <span id="toastText">ITEM ADDED TO BAG</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT APPLICATION LOGIC
+         ===================================================================== -->
+    <script>
+        // 1. COMPLETE 16-PRODUCT ARCHIVE ACROSS 4 DEDICATED SECTIONS
+        const catalog = [
+            // SECTION 01: LIMITED HYPE DROPS (4 Items)
+            {
+                id: 101,
+                section: 'sec-01',
+                badge: 'DROP #01 • 42/300 LEFT',
+                badgeColor: 'bg-blaze text-white',
+                name: 'Apex Volt Proto-01',
+                colorway: 'Crimson Red / Obsidian Carbon',
+                price: 8499,
+                originalPrice: 11999,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                description: 'Numbered inaugural drop featuring exposed nitrogen heel pods, ballistic ripstop panels, and aggressive sculpted rubber sidewalls.',
+                image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 102,
+                section: 'sec-01',
+                badge: 'COLLAB EDITION',
+                badgeColor: 'bg-acid text-obsidian',
+                name: 'Concrete Dunk High ’99',
+                colorway: 'Chicago Red / Chalk White',
+                price: 9299,
+                originalPrice: 12499,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                description: 'Heavy tumbled leather high-top built with double-stitched overlays, custom woven tongue label, and vintage off-white midsole.',
+                image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 103,
+                section: 'sec-01',
+                badge: 'LIMITED BATCH',
+                badgeColor: 'bg-obsidian text-acid',
+                name: 'Cyber Chunky Runner',
+                colorway: 'Volt Neon / Asphalt Grey',
+                price: 7999,
+                originalPrice: 10499,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9'],
+                description: 'Multi-layered dad-shoe architecture with reflective 3M piping and dual-density EVA shock absorption.',
+                image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 104,
+                section: 'sec-01',
+                badge: 'ARCHIVE VAULT',
+                badgeColor: 'bg-blaze text-white',
+                name: 'Phantom Shadow Mid',
+                colorway: 'Stealth Black / Acid Trim',
+                price: 8899,
+                originalPrice: 11499,
+                sizes: ['UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                description: 'Monochromatic suede and nubuck mid-top engineered for nocturnal street sessions with tonal debossed branding.',
+                image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // SECTION 02: DAILY STREET ROTATION (4 Items)
+            {
+                id: 201,
+                section: 'sec-02',
+                badge: 'BESTSELLER',
+                badgeColor: 'bg-acid text-obsidian',
+                name: 'Monolith Court Low',
+                colorway: 'Triple White / Raw Gum',
+                price: 4799,
+                originalPrice: 6299,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                description: 'Minimalist court silhouette crafted with crease-resistant vegan leather and high-abrasion gum rubber cupsole.',
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 202,
+                section: 'sec-02',
+                badge: 'SKATE CLASSIC',
+                badgeColor: 'bg-obsidian text-white',
+                name: 'Bandra Skate Vulcan',
+                colorway: 'Obsidian Canvas / Milk White',
+                price: 4299,
+                originalPrice: 5499,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                description: '14oz heavy duck canvas upper with reinforced ollie suede toe-cap and waffle-grip vulcanized outsole.',
+                image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 203,
+                section: 'sec-02',
+                badge: 'EVERYDAY FLEX',
+                badgeColor: 'bg-acid text-obsidian',
+                name: 'Metro Terrace ’84',
+                colorway: 'Sandstone Suede / Off-White',
+                price: 5199,
+                originalPrice: 6799,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                description: 'Retro indoor terrace trainer featuring soft brushed suede T-toe overlay and memory-foam sockliner.',
+                image: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 204,
+                section: 'sec-02',
+                badge: 'CLEAN ROTATION',
+                badgeColor: 'bg-obsidian text-white',
+                name: 'CloudKnit Slip Trainer',
+                colorway: 'Glacier Grey / Bone',
+                price: 4499,
+                originalPrice: 5999,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                description: 'Featherweight engineered knit upper with elastic heel pull-tab for effortless daily commute comfort.',
+                image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // SECTION 03: TECH & TRAIL RUNNERS (4 Items)
+            {
+                id: 301,
+                section: 'sec-03',
+                badge: 'GORE-SHIELD TECH',
+                badgeColor: 'bg-cobalt text-white',
+                name: 'GorpCore Ridge GTX',
+                colorway: 'Slate Blue / Titanium',
+                price: 7499,
+                originalPrice: 9999,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                description: 'Water-repellent membrane runner with quick-pull Kevlar toggle laces and 5mm multi-directional trail lugs.',
+                image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 302,
+                section: 'sec-03',
+                badge: 'CARBON PLATE',
+                badgeColor: 'bg-acid text-obsidian',
+                name: 'Kinetic Aero Stride',
+                colorway: 'Solar Orange / Graphite',
+                price: 6999,
+                originalPrice: 8999,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'],
+                description: 'Open-cell monofilament mesh paired with high-rebound PEBAX foam for explosive forward propulsion.',
+                image: 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 303,
+                section: 'sec-03',
+                badge: 'ALL-WEATHER',
+                badgeColor: 'bg-cobalt text-white',
+                name: 'Tactical Terrain X2',
+                colorway: 'Olive Drab / Matte Black',
+                price: 6799,
+                originalPrice: 8799,
+                sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+                description: 'Abrasion-resistant Cordura mudguard and rock-plate protection built for monsoon streets and rocky trails.',
+                image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 304,
+                section: 'sec-03',
+                badge: 'NIGHT REFLECTIVE',
+                badgeColor: 'bg-obsidian text-acid',
+                name: 'Pulse Vapor Mesh',
+                colorway: 'Silver Chrome / Cobalt',
+                price: 6299,
+                originalPrice: 8299,
+                sizes: ['UK 6', 'UK 7', 'UK 8', 'UK 9'],
+                description: 'Y2K technical runner aesthetic with metallic synthetic cages and plush heel crash-pad.',
+                image: 'https://images.unsplash.com/photo-1562183241-b937e95585b6?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // SECTION 04: ESSENTIALS & STREET GEAR (4 Items)
+            {
+                id: 401,
+                section: 'sec-04',
+                badge: '480 GSM HEAVYWEIGHT',
+                badgeColor: 'bg-obsidian text-acid',
+                name: 'Brutalist Boxy Hoodie',
+                colorway: 'Washed Charcoal / Acid Print',
+                price: 3499,
+                originalPrice: 4499,
+                sizes: ['S', 'M', 'L', 'XL'],
+                description: 'Drop-shoulder oversized hoodie cut from 480 GSM French terry cotton with puff-print architectural back graphic.',
+                image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 402,
+                section: 'sec-04',
+                badge: 'UTILITY FIT',
+                badgeColor: 'bg-acid text-obsidian',
+                name: '6-Pocket Parachute Cargo',
+                colorway: 'Raw Concrete / Black Hardware',
+                price: 3899,
+                originalPrice: 4999,
+                sizes: ['S', 'M', 'L', 'XL'],
+                description: 'Articulated knee pleats, adjustable bungee ankle cuffs, and gusseted bellows pockets to stack cleanly over sneakers.',
+                image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 403,
+                section: 'sec-04',
+                badge: '3-PACK BUNDLE',
+                badgeColor: 'bg-obsidian text-white',
+                name: 'Ribbed Archive Crew Socks',
+                colorway: 'Chalk / Volt / Obsidian',
+                price: 999,
+                originalPrice: 1499,
+                sizes: ['FREE SIZE'],
+                description: 'Combed cotton athletic crew socks with cushioned footbed and jacquard Urban Sole logo around the cuff.',
+                image: 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 404,
+                section: 'sec-04',
+                badge: 'TACTICAL CARRY',
+                badgeColor: 'bg-acid text-obsidian',
+                name: 'Cordura Crossbody Rig Bag',
+                colorway: 'Ballistic Black / Volt Buckle',
+                price: 2199,
+                originalPrice: 2999,
+                sizes: ['ONE SIZE'],
+                description: 'Waterproof 1000D Cordura chest & shoulder sling with quick-release Fidlock magnetic buckle and sneaker-care pocket.',
+                image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // 2. APPLICATION STATE
+        let cart = [];
+        let selectedCardSizes = {};
+
+        // Default to UK 8 (or M / FREE SIZE for gear)
+        catalog.forEach(item => {
+            if (item.sizes.includes('UK 8')) selectedCardSizes[item.id] = 'UK 8';
+            else if (item.sizes.includes('M')) selectedCardSizes[item.id] = 'M';
+            else selectedCardSizes[item.id] = item.sizes[0];
+        });
+
+        function formatRupees(num) {
+            return '₹' + num.toLocaleString('en-IN');
+        }
+
+        // 3. RENDER ALL 4 SECTIONS INDEPENDENTLY
+        function renderAllSections() {
+            const sections = ['sec-01', 'sec-02', 'sec-03', 'sec-04'];
+            sections.forEach(secId => {
+                const container = document.getElementById(`grid-${secId}`);
+                const items = catalog.filter(p => p.section === secId);
+                container.innerHTML = items.map(product => createProductCardHTML(product)).join('');
+            });
+        }
+
+        function createProductCardHTML(product) {
+            const activeSize = selectedCardSizes[product.id];
+            return `
+            <article class="min-w-[78%] sm:min-w-[46%] lg:min-w-0 snap-start bg-white border border-obsidian flex flex-col justify-between group hover:shadow-[6px_6px_0px_#0D0D0D] transition-all duration-200">
+                <div>
+                    <!-- Top Technical Tag Bar -->
+                    <div class="px-3.5 py-2 border-b border-concrete flex items-center justify-between font-mono text-[10px] font-bold uppercase">
+                        <span class="${product.badgeColor} px-2 py-0.5">${product.badge}</span>
+                        <span class="text-neutral-500">#${product.id}</span>
+                    </div>
+
+                    <!-- Product Image Frame -->
+                    <div class="relative aspect-[4/3] bg-stonebase overflow-hidden border-b border-concrete cursor-pointer" onclick="openQuickView(${product.id})">
+                        <img 
+                            src="${product.image}" 
+                            alt="${product.name}" 
+                            loading="lazy"
+                            onerror="this.src='https://placehold.co/600x450/F4F3EF/0D0D0D?text=${encodeURIComponent(product.name)}'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <button 
+                            onclick="event.stopPropagation(); openQuickView(${product.id})"
+                            class="absolute bottom-3 right-3 bg-obsidian text-white hover:bg-acid hover:text-obsidian border border-obsidian px-3 py-1.5 font-mono text-[10px] font-bold uppercase transition-colors"
+                        >
+                            Quick View
+                        </button>
+                    </div>
+
+                    <!-- Title, Colorway & Interactive Size Pills -->
+                    <div class="p-4">
+                        <h3 onclick="openQuickView(${product.id})" class="font-display font-extrabold text-lg uppercase tracking-tight leading-snug cursor-pointer hover:underline">
+                            ${product.name}
+                        </h3>
+                        <p class="font-mono text-[11px] text-neutral-500 mt-0.5 line-clamp-1">${product.colorway}</p>
+
+                        <!-- Size Pills -->
+                        <div class="mt-3.5">
+                            <span class="font-mono text-[10px] text-neutral-500 uppercase block mb-1.5">SELECT SIZE:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${product.sizes.map(sz => `
+                                    <button 
+                                        onclick="setCardSize(${product.id}, '${sz}')"
+                                        class="px-2 py-1 font-mono text-[11px] font-bold border transition-colors ${
+                                            activeSize === sz 
+                                            ? 'bg-obsidian text-acid border-obsidian' 
+                                            : 'bg-stonebase text-obsidian border-concrete hover:border-obsidian'
+                                        }"
+                                    >
+                                        ${sz.replace('UK ', '')}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price & Instant Add to Bag Footer -->
+                <div class="p-4 pt-3 border-t border-concrete bg-stonebase/40 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="font-display font-extrabold text-lg block leading-none">${formatRupees(product.price)}</span>
+                        <span class="font-mono text-[11px] text-neutral-400 line-through">${formatRupees(product.originalPrice)}</span>
+                    </div>
+
+                    <button 
+                        onclick="addItemToCart(${product.id}, '${activeSize}')"
+                        class="bg-acid hover:bg-obsidian text-obsidian hover:text-acid border border-obsidian px-4 py-2.5 font-mono text-xs font-extrabold uppercase transition-colors"
+                    >
+                        + Add to Bag
+                    </button>
+                </div>
+            </article>
+            `;
+        }
+
+        function setCardSize(productId, size) {
+            selectedCardSizes[productId] = size;
+            renderAllSections();
+        }
+
+        // Mobile Horizontal Scroll Arrow Control per Section
+        function scrollSection(containerId, direction) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            const distance = el.clientWidth * 0.82;
+            el.scrollBy({ left: direction * distance, behavior: 'smooth' });
+        }
+
+        // 4. QUICK VIEW MODAL
+        let currentModalSize = '';
+
+        function openQuickView(productId) {
+            const item = catalog.find(p => p.id === productId);
+            if (!item) return;
+
+            currentModalSize = selectedCardSizes[item.id] || item.sizes[0];
+            const modal = document.getElementById('quickViewModal');
+            const body = document.getElementById('quickViewBody');
+
+            function renderModal() {
+                body.innerHTML = `
+                    <div class="bg-white border-b md:border-b-0 md:border-r border-obsidian p-6 flex flex-col justify-between">
+                        <span class="font-mono text-[11px] font-bold uppercase ${item.badgeColor} px-2.5 py-1 self-start">${item.badge}</span>
+                        <div class="my-4 aspect-[4/3] overflow-hidden border border-concrete bg-stonebase">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.name}" 
+                                onerror="this.src='https://placehold.co/600x450/F4F3EF/0D0D0D?text=${encodeURIComponent(item.name)}'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="font-mono text-[11px] text-neutral-500 flex justify-between">
+                            <span>ARCHIVE ID: #${item.id}</span>
+                            <span>100% VERIFIED AUTHENTIC</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div>
+                            <span class="font-mono text-xs text-neutral-500 uppercase">${item.colorway}</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase mt-1 leading-tight">${item.name}</h2>
+
+                            <div class="flex items-baseline gap-3 mt-3 pb-4 border-b border-concrete">
+                                <span class="font-display font-extrabold text-3xl">${formatRupees(item.price)}</span>
+                                <span class="font-mono text-sm text-neutral-400 line-through">${formatRupees(item.originalPrice)}</span>
+                            </div>
+
+                            <p class="text-sm text-neutral-700 mt-4 leading-relaxed">
+                                ${item.description}
+                            </p>
+
+                            <!-- Size Selection Grid -->
+                            <div class="mt-5">
+                                <span class="font-mono text-xs font-bold uppercase block mb-2">CHOOSE SIZE (${item.sizes[0].startsWith('UK') ? 'UK SIZING' : 'FIT'})</span>
+                                <div class="grid grid-cols-3 gap-2">
+                                    ${item.sizes.map(sz => `
+                                        <button 
+                                            onclick="changeModalSize('${sz}')"
+                                            class="py-2.5 font-mono text-xs font-bold border transition-colors ${
+                                                currentModalSize === sz 
+                                                ? 'bg-obsidian text-acid border-obsidian' 
+                                                : 'bg-white text-obsidian border-obsidian hover:bg-acid'
+                                            }"
+                                        >
+                                            ${sz}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2">
+                            <button 
+                                onclick="addItemToCart(${item.id}, currentModalSize); closeQuickView();"
+                                class="w-full py-4 bg-acid hover:bg-obsidian text-obsidian hover:text-acid border border-obsidian font-mono text-xs font-extrabold uppercase tracking-wider transition-colors"
+                            >
+                                + Add to Bag — ${formatRupees(item.price)}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.changeModalSize = function(sz) {
+                currentModalSize = sz;
+                selectedCardSizes[item.id] = sz;
+                renderModal();
+                renderAllSections();
+            };
+
+            renderModal();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 5. LIVE SEARCH OVERLAY (Filters across all 16 items)
+        function toggleSearchOverlay(open) {
+            const overlay = document.getElementById('searchOverlay');
+            const input = document.getElementById('liveSearchInput');
+            if (open) {
+                overlay.classList.remove('hidden');
+                input.value = '';
+                performLiveSearch('');
+                setTimeout(() => input.focus(), 50);
+            } else {
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function performLiveSearch(query) {
+            const grid = document.getElementById('searchResultsGrid');
+            const q = query.trim().toLowerCase();
+            const matches = catalog.filter(item => 
+                item.name.toLowerCase().includes(q) || 
+                item.colorway.toLowerCase().includes(q) || 
+                item.badge.toLowerCase().includes(q) ||
+                item.description.toLowerCase().includes(q)
+            );
+
+            if (matches.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-10 text-center font-mono text-xs text-neutral-500 uppercase">NO ARCHIVE ITEMS FOUND FOR "${query}"</div>`;
+                return;
+            }
+
+            grid.innerHTML = matches.map(item => `
+                <div class="flex gap-3 bg-white border border-obsidian p-3 items-center justify-between">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="toggleSearchOverlay(false); openQuickView(${item.id});">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover border border-concrete shrink-0">
+                        <div>
+                            <span class="font-mono text-[10px] text-neutral-500 uppercase block">${item.section.toUpperCase()}</span>
+                            <h4 class="font-display font-extrabold text-sm uppercase">${item.name}</h4>
+                            <span class="font-mono text-xs font-bold">${formatRupees(item.price)}</span>
+                        </div>
+                    </div>
+                    <button 
+                        onclick="addItemToCart(${item.id}, '${selectedCardSizes[item.id]}')" 
+                        class="bg-acid hover:bg-obsidian text-obsidian hover:text-acid border border-obsidian px-3 py-2 font-mono text-[11px] font-bold uppercase shrink-0"
+                    >
+                        + Add
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // 6. SHOPPING BAG DRAWER & FREE SHIPPING PROGRESS BAR (₹4,999 Threshold)
+        function addItemToCart(productId, size) {
+            const product = catalog.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(c => c.id === productId && c.size === size);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            updateCartDrawer();
+            showToast(`${product.name} [${size}] ADDED TO BAG`);
+        }
+
+        function updateBagQty(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartDrawer();
+        }
+
+        function removeBagItem(index) {
+            cart.splice(index, 1);
+            updateCartDrawer();
+        }
+
+        function updateCartDrawer() {
+            const headerCount = document.getElementById('headerCartCount');
+            const itemsList = document.getElementById('cartItemsList');
+            const footer = document.getElementById('cartDrawerFooter');
+            const totalAmountEl = document.getElementById('cartTotalAmount');
+            const shippingFeeEl = document.getElementById('cartShippingFee');
+            const progressText = document.getElementById('shippingProgressText');
+            const percentText = document.getElementById('shippingPercentText');
+            const progressBar = document.getElementById('shippingProgressBar');
+
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const threshold = 4999;
+
+            headerCount.textContent = totalQty;
+
+            // Update Free Shipping Bar
+            const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+            progressBar.style.width = pct + '%';
+            percentText.textContent = pct + '%';
+
+            if (subtotal >= threshold) {
+                progressText.textContent = 'UNLOCKED: FREE EXPRESS PAN-INDIA SHIPPING!';
+                shippingFeeEl.textContent = 'FREE';
+            } else {
+                const remaining = threshold - subtotal;
+                progressText.textContent = `ADD ${formatRupees(remaining)} MORE FOR FREE SHIPPING`;
+                shippingFeeEl.textContent = subtotal === 0 ? '₹0' : '₹199';
+            }
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                itemsList.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16 px-4">
+                        <div class="w-14 h-14 border border-obsidian bg-white flex items-center justify-center font-mono text-xl mb-4">00</div>
+                        <h4 class="font-display font-extrabold text-xl uppercase">YOUR BAG IS EMPTY</h4>
+                        <p class="font-mono text-xs text-neutral-500 mt-2">EXPLORE DROPS 01–04 TO BUILD YOUR ROTATION.</p>
+                        <button onclick="toggleCart(false)" class="mt-6 px-6 py-3 bg-obsidian text-acid font-mono text-xs font-bold uppercase">
+                            Return to Archive
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            const shippingCost = subtotal >= threshold ? 0 : 199;
+            totalAmountEl.textContent = formatRupees(subtotal + shippingCost);
+
+            itemsList.innerHTML = cart.map((item, index) => `
+                <div class="bg-white border border-obsidian p-3 flex gap-3">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover border border-concrete shrink-0">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <h5 class="font-display font-extrabold text-sm uppercase leading-tight">${item.name}</h5>
+                                <span class="font-mono text-[11px] bg-stonebase border border-concrete px-1.5 py-0.5 inline-block mt-1">SIZE: ${item.size}</span>
+                            </div>
+                            <button onclick="removeBagItem(${index})" aria-label="Remove item" class="text-neutral-400 hover:text-blaze font-mono text-xs">
+                                [DEL]
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-3">
+                            <span class="font-mono text-xs font-bold">${formatRupees(item.price * item.qty)}</span>
+                            <div class="flex items-center border border-obsidian bg-stonebase font-mono text-xs font-bold">
+                                <button onclick="updateBagQty(${index}, -1)" class="px-2.5 py-1 hover:bg-acid">-</button>
+                                <span class="px-2.5 py-1 bg-white border-x border-obsidian">${item.qty}</span>
+                                <button onclick="updateBagQty(${index}, 1)" class="px-2.5 py-1 hover:bg-acid">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const backdrop = document.getElementById('cartBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // 7. WHATSAPP & STANDARD CHECKOUT HANDLERS
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) return;
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const shipping = subtotal >= 4999 ? 0 : 199;
+            const finalTotal = subtotal + shipping;
+
+            let msg = `⚡ *URBAN SOLE STREETWEAR — NEW ORDER* ⚡\n\n`;
+            cart.forEach((item, idx) => {
+                msg += `${idx + 1}. *${item.name}* [${item.size}] x${item.qty} — ${formatRupees(item.price * item.qty)}\n`;
+            });
+            msg += `\n*Shipping:* ${shipping === 0 ? 'FREE EXPRESS' : formatRupees(shipping)}`;
+            msg += `\n*Total Payable:* ${formatRupees(finalTotal)}\n\nPlease confirm dispatch & UPI/COD link.`;
+
+            window.open(`https://wa.me/919999999999?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function processStandardOrder() {
+            if (cart.length === 0) return;
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const finalTotal = subtotal + (subtotal >= 4999 ? 0 : 199);
+            cart = [];
+            updateCartDrawer();
+            toggleCart(false);
+            showToast(`ORDER CONFIRMED (${formatRupees(finalTotal)}) — DISPATCHING VIA EXPRESS COURIER`);
+        }
+
+        function handleNewsletterSignup(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('WELCOME TO URBAN SOLE ARCHIVE — CODE: SOLE500 UNLOCKED');
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const text = document.getElementById('toastText');
+            text.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3400);
+        }
+
+        // Close overlays on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                toggleSearchOverlay(false);
+                closeQuickView();
+                toggleCart(false);
+            }
+        });
+
+        // Boot Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAllSections();
+            updateCartDrawer();
+        });
+    </script>
+</body>
+</html>
