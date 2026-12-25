@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Crust Artisan — Bakery &amp; Café | Handcrafted Cakes &amp; Sourdough</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        script: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        espresso: '#3E2723',
+                        mocha: '#2B1B17',
+                        oat: '#FAF5F0',
+                        oatDeep: '#F2E7DC',
+                        almond: '#C89B7B',
+                        almondText: '#8D6E63',
+                        starGold: '#EAB308',
+                        borderWarm: '#EAE0D5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean invisible scrollbars for mobile horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Warm Creamy Oat Hero Backdrop */
+        .bg-oat-hero {
+            background: linear-gradient(120deg, #FAF5F0 0%, #F7EFE7 52%, #EFE2D5 100%);
+        }
+
+        /* Warm Taupe-Cream Split Promo Card Gradient */
+        .bg-taupe-promo {
+            background: linear-gradient(135deg, #EAD9CA 0%, #F5ECE3 58%, #FAF5F0 100%);
+        }
+
+        /* Smooth image hover scale */
+        .crust-zoom {
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .crust-zoom {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-white text-espresso font-sans antialiased selection:bg-espresso selection:text-oat overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. TOP ANNOUNCEMENT BAR (#3E2723)
+         ===================================================================== -->
+    <div class="bg-espresso text-oat/95 text-[11px] sm:text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Left Tagline -->
+            <div class="mx-auto sm:mx-0 font-medium tracking-wide">
+                <span>Freshly Baked ✧ Happier Days ✧ Made With Love ♡</span>
+            </div>
+
+            <!-- Right Socials, Track Order & Phone -->
+            <div class="hidden sm:flex items-center gap-4 text-[11px]">
+                <div class="flex items-center gap-3 pr-3 border-r border-oat/20">
+                    <a href="#footer" aria-label="Facebook" class="hover:text-almond transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#footer" aria-label="Instagram" class="hover:text-almond transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#footer" aria-label="Pinterest" class="hover:text-almond transition-colors"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="#footer" aria-label="YouTube" class="hover:text-almond transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+
+                <button onclick="openTrackOrderModal()" class="flex items-center gap-1.5 hover:text-almond transition-colors font-medium">
+                    <i class="fa-solid fa-box-open text-[10px] text-almond"></i>
+                    <span>Track Order</span>
+                </button>
+
+                <span class="text-oat/30">|</span>
+
+                <a href="tel:+919825041290" class="flex items-center gap-1.5 hover:text-almond transition-colors font-medium">
+                    <i class="fa-solid fa-phone text-[10px] text-almond"></i>
+                    <span>+91 98250 41290</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. STICKY NAVIGATION HEADER (#FFFFFF)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-borderWarm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[78px] gap-4">
+                
+                <!-- Left: Custom Line-Art Chef Hat SVG + 'Golden Crust' Serif Wordmark + 'BAKERY & CAFÉ' -->
+                <a href="#" class="flex flex-col items-center shrink-0 group">
+                    <!-- Line-art Chef Hat SVG -->
+                    <svg class="w-7 h-5 text-espresso group-hover:text-almondText transition-colors mb-0.5" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 17V13.5C6.2 13.2 4 11 4 8.2C4 5.2 6.5 2.8 9.6 3C11 1.4 13.4 0.8 15.8 1.4C17.2 1.8 18.8 1.8 20.2 1.4C22.6 0.8 25 1.4 26.4 3C29.5 2.8 32 5.2 32 8.2C32 11 29.8 13.2 27 13.5V17"/>
+                        <rect x="8.5" y="17" width="19" height="4.5" rx="1.5"/>
+                    </svg>
+                    <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-espresso leading-none">
+                        Golden Crust
+                    </span>
+                    <span class="text-[8px] sm:text-[9px] tracking-[0.28em] text-almondText font-semibold uppercase mt-1">
+                        BAKERY &amp; CAFÉ
+                    </span>
+                </a>
+
+                <!-- Center Nav Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-espresso/85">
+                    <a href="#" class="font-bold text-espresso border-b-2 border-espresso pb-0.5">Home</a>
+                    <a href="#about-section" class="hover:text-almondText transition-colors">About Us</a>
+
+                    <!-- Our Products Dropdown -->
+                    <div class="relative group py-3">
+                        <button class="flex items-center gap-1 hover:text-almondText transition-colors">
+                            <span>Our Products</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-almondText"></i>
+                        </button>
+                        <div class="absolute left-0 top-full w-52 bg-white border border-borderWarm rounded-xl shadow-lg py-2 hidden group-hover:block z-50">
+                            <button onclick="filterProductsByCategory('All')" class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-oat transition-colors">All Artisan Bakes</button>
+                            <button onclick="filterProductsByCategory('Cakes')" class="w-full text-left px-4 py-2 text-xs hover:bg-oat transition-colors">Celebration Cakes</button>
+                            <button onclick="filterProductsByCategory('Cupcakes')" class="w-full text-left px-4 py-2 text-xs hover:bg-oat transition-colors">Gourmet Cupcakes</button>
+                            <button onclick="filterProductsByCategory('Pastries')" class="w-full text-left px-4 py-2 text-xs hover:bg-oat transition-colors">Flaky Pastries</button>
+                            <button onclick="filterProductsByCategory('Bread')" class="w-full text-left px-4 py-2 text-xs hover:bg-oat transition-colors">Sourdough Bread</button>
+                            <button onclick="filterProductsByCategory('Cookies')" class="w-full text-left px-4 py-2 text-xs hover:bg-oat transition-colors">Artisanal Cookies</button>
+                        </div>
+                    </div>
+
+                    <button onclick="openCustomCakeModal('Birthday Celebration')" class="hover:text-almondText transition-colors">
+                        Custom Orders
+                    </button>
+                    <a href="#sweet-journey" class="hover:text-almondText transition-colors">Blog</a>
+                    <a href="#footer" class="hover:text-almondText transition-colors">Contact Us</a>
+                </nav>
+
+                <!-- Right Actions: Search Toggle, Track Order/Account, Shopping Bag Badge, 'Contact Us' Pill -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button 
+                        onclick="toggleSearchInput()" 
+                        aria-label="Search Bakery Menu"
+                        class="w-9 h-9 rounded-full hover:bg-oat flex items-center justify-center text-espresso transition-colors"
+                    >
+                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    </button>
+
+                    <button 
+                        onclick="openTrackOrderModal()" 
+                        aria-label="Account and Track Order"
+                        title="Track Order"
+                        class="hidden sm:flex w-9 h-9 rounded-full hover:bg-oat items-center justify-center text-espresso transition-colors"
+                    >
+                        <i class="fa-regular fa-user text-sm"></i>
+                    </button>
+
+                    <button 
+                        onclick="toggleBagDrawer(true)" 
+                        aria-label="Open Shopping Bag"
+                        class="relative w-9 h-9 rounded-full hover:bg-oat flex items-center justify-center text-espresso transition-colors"
+                    >
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        <span id="navBagCount" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-espresso text-oat text-[10px] font-bold flex items-center justify-center leading-none">
+                            0
+                        </span>
+                    </button>
+
+                    <a 
+                        href="#footer" 
+                        class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-espresso hover:bg-mocha text-oat font-semibold text-xs tracking-wide transition-colors shadow-2xs"
+                    >
+                        Contact Us
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button 
+                        onclick="toggleMobileMenu()" 
+                        aria-label="Toggle Menu"
+                        class="lg:hidden w-9 h-9 rounded-full hover:bg-oat flex items-center justify-center text-espresso"
+                    >
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Collapsible Live Search Bar -->
+            <div id="searchBarContainer" class="hidden pb-3">
+                <div class="max-w-lg mx-auto relative">
+                    <i class="fa-solid fa-magnifying-glass text-xs text-almondText absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="bakerySearchInput"
+                        oninput="handleBakerySearch(this.value)"
+                        placeholder="Search Truffle Cake, Red Velvet, Sourdough, Croissant..." 
+                        class="w-full bg-oat border border-borderWarm focus:border-espresso rounded-full pl-10 pr-9 py-2 text-xs text-espresso placeholder-almondText focus:outline-none"
+                    >
+                    <button onclick="clearBakerySearch()" aria-label="Clear Search" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-almondText hover:text-espresso text-xs">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer Menu -->
+            <div id="mobileMenuPanel" class="hidden lg:hidden pb-4 pt-2 border-t border-borderWarm text-xs font-medium space-y-2.5">
+                <a href="#" onclick="toggleMobileMenu()" class="block py-1 font-bold text-espresso">Home</a>
+                <a href="#about-section" onclick="toggleMobileMenu()" class="block py-1 text-espresso/80 hover:text-espresso">About Us</a>
+                <a href="#bestsellers-section" onclick="filterProductsByCategory('All'); toggleMobileMenu();" class="block py-1 text-espresso/80 hover:text-espresso">Our Products</a>
+                <button onclick="toggleMobileMenu(); openCustomCakeModal('Birthday Celebration');" class="block py-1 text-espresso/80 hover:text-espresso">Custom Orders</button>
+                <button onclick="toggleMobileMenu(); openTrackOrderModal();" class="block py-1 text-espresso/80 hover:text-espresso">Track Order</button>
+                <a href="#footer" onclick="toggleMobileMenu()" class="block py-1 font-semibold text-almondText">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. WARM CREAM HERO SECTION (#FAF5F0)
+         ===================================================================== -->
+    <section class="bg-oat-hero border-b border-borderWarm overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Left 6 Columns: Eyebrow, Serif Headline, Subtitle, Dual Buttons & 4 Trust Micro-Badges -->
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-almondText block">
+                        — FRESHLY BAKED HAPPINESS —
+                    </span>
+
+                    <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-[58px] text-espresso leading-[1.08] tracking-tight">
+                        Life is Sweeter<br>
+                        with Cake <span class="text-almond font-normal">♡</span>
+                    </h1>
+
+                    <p class="text-xs sm:text-sm lg:text-[15px] text-espresso/75 max-w-md leading-relaxed">
+                        Delicious cakes, pastries, and baked treats made with the finest ingredients, just for you.
+                    </p>
+
+                    <!-- Dual Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a 
+                            href="#bestsellers-section" 
+                            class="px-6 py-3 rounded-lg bg-espresso hover:bg-mocha text-oat font-semibold text-xs sm:text-sm tracking-wide shadow-xs transition-all inline-flex items-center gap-2"
+                        >
+                            <span>Order Now</span>
+                            <span>→</span>
+                        </a>
+                        <a 
+                            href="#category-strip" 
+                            class="px-6 py-3 rounded-lg bg-white/80 hover:bg-white text-espresso border border-espresso/30 font-semibold text-xs sm:text-sm tracking-wide transition-all"
+                        >
+                            Explore Our Menu
+                        </a>
+                    </div>
+
+                    <!-- 4 Inline Trust Micro-Badges with Crisp Line Icons -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-borderWarm/80">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full border border-espresso/25 bg-white/70 flex items-center justify-center text-espresso shrink-0">
+                                <i class="fa-solid fa-leaf text-xs"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-espresso leading-tight">100% Fresh<br>Ingredients</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full border border-espresso/25 bg-white/70 flex items-center justify-center text-espresso shrink-0">
+                                <i class="fa-solid fa-cake-candles text-xs"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-espresso leading-tight">Custom<br>Cakes</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full border border-espresso/25 bg-white/70 flex items-center justify-center text-espresso shrink-0">
+                                <i class="fa-solid fa-truck-fast text-xs"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-espresso leading-tight">Fast &amp; Safe<br>Delivery</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full border border-espresso/25 bg-white/70 flex items-center justify-center text-espresso shrink-0">
+                                <i class="fa-regular fa-heart text-xs"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-espresso leading-tight">Made<br>With Love</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 6 Columns: Chocolate Drip Berry Cake on Pedestal + Handwritten Annotations -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-oatDeep shadow-lg border-4 border-white/80">
+                        <img 
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEeENj0XmfJkQ3fb1h5zxLicDjzmb_FBWwKJVWM085LgmUcqwg_n0fH8Yl&s=10"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-tr from-espresso/20 via-transparent to-espresso/25"></div>
+
+                        <!-- Top-Right Handwritten Caveat Script Annotation -->
+                        <div class="absolute top-4 right-5 text-right pointer-events-none select-none -rotate-3">
+                            <p class="font-script text-white text-2xl sm:text-3xl leading-[0.95] drop-shadow-md">
+                                Good Food<br>
+                                Brings<br>
+                                Good<br>
+                                Mood ♡
+                            </p>
+                        </div>
+
+                        <!-- Bottom-Right Floating Cream Circular Badge -->
+                        <div class="absolute bottom-4 right-4 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-oat/95 backdrop-blur-xs border-2 border-almond/50 shadow-lg flex flex-col items-center justify-center text-center p-2 -rotate-6">
+                            <span class="font-serif font-bold text-xs sm:text-sm text-espresso leading-tight">
+                                Cakes<br>for Every
+                            </span>
+                            <span class="font-script text-almondText text-base sm:text-lg leading-none mt-0.5">
+                                Occasion ♡
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. 6-CARD CATEGORY STRIP (Desktop 6-Col Grid | Mobile Horizontal Side-Scroll)
+         ===================================================================== -->
+    <section id="category-strip" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex overflow-x-auto snap-x snap-mandatory gap-3.5 sm:gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0">
+            
+            <!-- 1. Cakes -->
+            <button 
+                onclick="filterProductsByCategory('Cakes')" 
+                class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start rounded-2xl bg-white border border-borderWarm hover:border-almond overflow-hidden text-center shadow-2xs hover:shadow-md transition-all group"
+            >
+                <div class="aspect-[4/3] bg-oat overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80" alt="Celebration Cakes" class="w-full h-full object-cover crust-zoom">
+                </div>
+                <div class="p-3">
+                    <h3 class="font-serif font-bold text-sm text-espresso group-hover:text-almondText transition-colors">Cakes</h3>
+                    <p class="text-[10px] text-almondText mt-0.5">For all celebrations</p>
+                </div>
+            </button>
+
+            <!-- 2. Cupcakes -->
+            <button 
+                onclick="filterProductsByCategory('Cupcakes')" 
+                class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start rounded-2xl bg-white border border-borderWarm hover:border-almond overflow-hidden text-center shadow-2xs hover:shadow-md transition-all group"
+            >
+                <div class="aspect-[4/3] bg-oat overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=500&q=80" alt="Cupcakes" class="w-full h-full object-cover crust-zoom">
+                </div>
+                <div class="p-3">
+                    <h3 class="font-serif font-bold text-sm text-espresso group-hover:text-almondText transition-colors">Cupcakes</h3>
+                    <p class="text-[10px] text-almondText mt-0.5">Small bites, big happiness</p>
+                </div>
+            </button>
+
+            <!-- 3. Pastries -->
+            <button 
+                onclick="filterProductsByCategory('Pastries')" 
+                class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start rounded-2xl bg-white border border-borderWarm hover:border-almond overflow-hidden text-center shadow-2xs hover:shadow-md transition-all group"
+            >
+                <div class="aspect-[4/3] bg-oat overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80" alt="Pastries" class="w-full h-full object-cover crust-zoom">
+                </div>
+                <div class="p-3">
+                    <h3 class="font-serif font-bold text-sm text-espresso group-hover:text-almondText transition-colors">Pastries</h3>
+                    <p class="text-[10px] text-almondText mt-0.5">Layers of joy</p>
+                </div>
+            </button>
+
+            <!-- 4. Bread -->
+            <button 
+                onclick="filterProductsByCategory('Bread')" 
+                class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start rounded-2xl bg-white border border-borderWarm hover:border-almond overflow-hidden text-center shadow-2xs hover:shadow-md transition-all group"
+            >
+                <div class="aspect-[4/3] bg-oat overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80" alt="Artisan Sourdough Bread" class="w-full h-full object-cover crust-zoom">
+                </div>
+                <div class="p-3">
+                    <h3 class="font-serif font-bold text-sm text-espresso group-hover:text-almondText transition-colors">Bread</h3>
+                    <p class="text-[10px] text-almondText mt-0.5">Freshly baked daily</p>
+                </div>
+            </button>
+
+            <!-- 5. Cookies -->
+            <button 
+                onclick="filterProductsByCategory('Cookies')" 
+                class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start rounded-2xl bg-white border border-borderWarm hover:border-almond overflow-hidden text-center shadow-2xs hover:shadow-md transition-all group"
+            >
+                <div class="aspect-[4/3] bg-oat overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80" alt="Artisanal Cookies" class="w-full h-full object-cover crust-zoom">
+                </div>
+                <div class="p-3">
+                    <h3 class="font-serif font-bold text-sm text-espresso group-hover:text-almondText transition-colors">Cookies</h3>
+                    <p class="text-[10px] text-almondText mt-0.5">Little treats, big smiles</p>
+                </div>
+            </button>
+
+            <!-- 6. Custom Orders (Opens Custom Cake Modal) -->
+            <button 
+                onclick="openCustomCakeModal('Custom Celebration Cake')" 
+                class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start rounded-2xl bg-white border border-borderWarm hover:border-espresso overflow-hidden text-center shadow-2xs hover:shadow-md transition-all group"
+            >
+                <div class="aspect-[4/3] bg-oat overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=500&q=80" alt="Custom Orders" class="w-full h-full object-cover crust-zoom">
+                </div>
+                <div class="p-3">
+                    <h3 class="font-serif font-bold text-sm text-espresso group-hover:text-almondText transition-colors">Custom Orders</h3>
+                    <p class="text-[10px] text-almondText mt-0.5">Your ideas, our creations</p>
+                </div>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SPLIT PROMO BANNER (~36%) + 'OUR BESTSELLERS' SHOWCASE (~64%)
+         ===================================================================== -->
+    <section id="bestsellers-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Left ~36% (4.5 -> 5 Cols on Desktop): 'Make Every Occasion Special' Warm Taupe-Cream Card -->
+            <div class="lg:col-span-5 bg-taupe-promo rounded-2xl border border-borderWarm p-5 sm:p-6 flex flex-col sm:flex-row lg:flex-row items-center gap-5 relative overflow-hidden shadow-2xs">
+                <!-- Left Dark Chocolate Cake Photo -->
+                <div class="w-full sm:w-44 lg:w-44 aspect-[4/4.3] rounded-xl overflow-hidden shadow-md border-2 border-white shrink-0 bg-espresso">
+                    <img 
+                        src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=85" 
+                        alt="Custom Dark Chocolate Truffle Celebration Cake" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+
+                <!-- Right Text, CTA & Handwritten Note -->
+                <div class="flex-1 text-center sm:text-left space-y-2.5 z-10">
+                    <h2 class="font-serif font-bold text-2xl sm:text-[26px] text-espresso leading-tight">
+                        Make Every<br>Occasion Special
+                    </h2>
+                    <p class="text-xs text-espresso/75 leading-relaxed">
+                        Custom cakes for birthdays, weddings, anniversaries and more.
+                    </p>
+                    <div class="pt-1">
+                        <button 
+                            onclick="openCustomCakeModal('Birthday Celebration')" 
+                            class="px-4 py-2.5 rounded-full bg-espresso hover:bg-mocha text-oat font-semibold text-[11px] tracking-wide transition-colors inline-flex items-center gap-1.5 shadow-2xs"
+                        >
+                            <span>Order Custom Cake</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                    <p class="font-script text-almondText text-xl leading-none pt-1 -rotate-3">
+                        Celebrate Smiles Always ♡
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right ~64% (7 Cols on Desktop): 'Our Bestsellers' 4-Col Desktop / Mobile Side-Scroll -->
+            <div class="lg:col-span-7 flex flex-col justify-between">
+                
+                <!-- Header Row -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <h2 class="font-serif font-bold text-2xl sm:text-[26px] text-espresso">
+                            Our Bestsellers
+                        </h2>
+                        <span id="activeCategoryPill" class="hidden px-2.5 py-0.5 rounded-full bg-oat border border-borderWarm text-[11px] font-semibold text-almondText">
+                            All
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Mobile Side-Scroll Arrow Controls -->
+                        <div class="flex lg:hidden items-center gap-1">
+                            <button onclick="scrollBestsellersRow(-1)" aria-label="Scroll Left" class="w-7 h-7 rounded-full border border-borderWarm bg-white text-espresso flex items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button onclick="scrollBestsellersRow(1)" aria-label="Scroll Right" class="w-7 h-7 rounded-full border border-borderWarm bg-white text-espresso flex items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <button 
+                            id="viewAllProductsBtn"
+                            onclick="toggleViewAllProducts()"
+                            class="text-xs font-semibold text-espresso hover:text-almondText transition-colors inline-flex items-center gap-1"
+                        >
+                            <span>View All Products</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Cards Container: 4-Col Grid on Desktop (`lg:grid-cols-4`), Horizontal Side-Scroll on Mobile -->
+                <div id="bestsellersCardsGrid" class="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. 4-COLUMN QUALITY ASSURANCE STRIP
+         ===================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div class="border-y border-borderWarm bg-oat/40 rounded-2xl px-5 sm:px-8 py-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-oatDeep border border-borderWarm flex items-center justify-center text-espresso shrink-0">
+                        <i class="fa-solid fa-feather-pointed text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xs sm:text-sm text-espresso">Premium Quality</h3>
+                        <p class="text-[11px] text-almondText mt-0.5">Only the best ingredients</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-oatDeep border border-borderWarm flex items-center justify-center text-espresso shrink-0">
+                        <i class="fa-solid fa-layer-group text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xs sm:text-sm text-espresso">Wide Variety</h3>
+                        <p class="text-[11px] text-almondText mt-0.5">Something for everyone</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-oatDeep border border-borderWarm flex items-center justify-center text-espresso shrink-0">
+                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xs sm:text-sm text-espresso">Secure Ordering</h3>
+                        <p class="text-[11px] text-almondText mt-0.5">Safe &amp; hassle-free</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-oatDeep border border-borderWarm flex items-center justify-center text-espresso shrink-0">
+                        <i class="fa-solid fa-clock-rotate-left text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xs sm:text-sm text-espresso">On-Time Delivery</h3>
+                        <p class="text-[11px] text-almondText mt-0.5">Freshness at your doorstep</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. 'ABOUT GOLDEN CRUST' + CIRCULAR BAKING COLLAGE + TESTIMONIAL CAROUSEL
+         ===================================================================== -->
+    <section id="about-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Left 4 Columns: About Golden Crust Story -->
+            <div class="lg:col-span-4 space-y-4">
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">
+                    About Golden Crust
+                </h2>
+                <p class="text-xs sm:text-[13px] text-espresso/75 leading-relaxed">
+                    At Golden Crust Artisan, we believe every bite tells a story. Our passion for baking goes beyond just ingredients — it’s about creating moments of joy, love, and togetherness. From slow-fermented sourdoughs to Belgian truffle celebration cakes, we bake happiness into everything we make.
+                </p>
+                <div class="pt-1">
+                    <button 
+                        onclick="openCustomCakeModal('Bespoke Tasting Consultation')" 
+                        class="px-5 py-2.5 rounded-full bg-espresso hover:bg-mocha text-oat font-semibold text-xs tracking-wide transition-colors inline-flex items-center gap-2"
+                    >
+                        <span>Learn More About Us</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center 4 Columns: Organic Baking Photo Collage + Handwritten Caveat Script -->
+            <div class="lg:col-span-4 flex items-center justify-center">
+                <div class="relative flex items-center gap-3 bg-oat/70 border border-borderWarm rounded-full px-6 py-4 shadow-2xs">
+                    <div class="text-left pr-1">
+                        <p class="font-script text-espresso text-2xl sm:text-[26px] leading-[1.02] -rotate-3">
+                            Baked<br>
+                            with Love<br>
+                            Always ♡
+                        </p>
+                    </div>
+                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-white shadow-md shrink-0">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=85" 
+                            alt="Artisan baker dusting flour with eggs and whisk" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 4 Columns: 'What Our Customers Say' Interactive Carousel -->
+            <div class="lg:col-span-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-serif font-bold text-xl sm:text-2xl text-espresso">
+                        What Our Customers Say
+                    </h3>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="cycleTestimonial(-1)" aria-label="Previous Review" class="w-7 h-7 rounded-full border border-borderWarm hover:bg-espresso hover:text-oat text-espresso flex items-center justify-center text-[10px] transition-colors">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="cycleTestimonial(1)" aria-label="Next Review" class="w-7 h-7 rounded-full border border-borderWarm hover:bg-espresso hover:text-oat text-espresso flex items-center justify-center text-[10px] transition-colors">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Warm Cream Testimonial Card (#FAF5F0) -->
+                <div class="bg-oat border border-borderWarm rounded-2xl p-5 flex items-start gap-4 shadow-2xs">
+                    <img 
+                        id="testimonialAvatar"
+                        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" 
+                        alt="Customer Portrait" 
+                        class="w-14 h-14 rounded-xl object-cover border-2 border-white shadow-2xs shrink-0"
+                    >
+                    <div class="min-w-0">
+                        <p id="testimonialQuote" class="text-xs text-espresso/85 italic leading-relaxed">
+                            “The cake was not only beautiful but absolutely delicious! Golden Crust made my birthday extra special. Highly recommended!”
+                        </p>
+                        <div class="text-starGold text-xs tracking-tighter mt-2">★★★★★</div>
+                        <strong id="testimonialAuthor" class="font-bold text-xs text-espresso block mt-0.5">
+                            Priya Mehta
+                        </strong>
+                        <span id="testimonialCity" class="text-[10px] text-almondText">
+                            Verified Customer • Patan
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. 'FOLLOW OUR SWEET JOURNEY' (~65%) + 'STAY UPDATED WITH SWEET DEALS' (~35%)
+         ===================================================================== -->
+    <section id="sweet-journey" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Left ~65% (8 Cols): 5 Square Artisan Bakery Photos -->
+            <div class="lg:col-span-8 flex flex-col justify-between">
+                <div class="mb-4">
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">
+                        Follow Our Sweet Journey
+                    </h2>
+                    <p class="text-xs text-almondText mt-0.5">
+                        Tag us <strong class="text-espresso">@goldencrustartisan</strong> for a chance to be featured!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3">
+                    <div onclick="openGalleryLightbox(0)" class="aspect-square rounded-xl overflow-hidden bg-oat cursor-pointer group relative">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80" alt="Berry Layer Cake" class="w-full h-full object-cover crust-zoom">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/25 transition-colors flex items-center justify-center">
+                            <i class="fa-brands fa-instagram text-white opacity-0 group-hover:opacity-100 text-lg transition-opacity"></i>
+                        </div>
+                    </div>
+
+                    <div onclick="openGalleryLightbox(1)" class="aspect-square rounded-xl overflow-hidden bg-oat cursor-pointer group relative">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80" alt="Flaky Butter Croissants" class="w-full h-full object-cover crust-zoom">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/25 transition-colors flex items-center justify-center">
+                            <i class="fa-brands fa-instagram text-white opacity-0 group-hover:opacity-100 text-lg transition-opacity"></i>
+                        </div>
+                    </div>
+
+                    <div onclick="openGalleryLightbox(2)" class="aspect-square rounded-xl overflow-hidden bg-oat cursor-pointer group relative">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80" alt="Artisan Glazed Donuts" class="w-full h-full object-cover crust-zoom">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/25 transition-colors flex items-center justify-center">
+                            <i class="fa-brands fa-instagram text-white opacity-0 group-hover:opacity-100 text-lg transition-opacity"></i>
+                        </div>
+                    </div>
+
+                    <div onclick="openGalleryLightbox(3)" class="aspect-square rounded-xl overflow-hidden bg-oat cursor-pointer group relative">
+                        <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=500&q=80" alt="Warm Cinnamon Rolls" class="w-full h-full object-cover crust-zoom">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/25 transition-colors flex items-center justify-center">
+                            <i class="fa-brands fa-instagram text-white opacity-0 group-hover:opacity-100 text-lg transition-opacity"></i>
+                        </div>
+                    </div>
+
+                    <div onclick="openGalleryLightbox(4)" class="col-span-2 sm:col-span-1 aspect-[2/1] sm:aspect-square rounded-xl overflow-hidden bg-oat cursor-pointer group relative">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=500&q=80" alt="Classic Tiramisu Cup" class="w-full h-full object-cover crust-zoom">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/25 transition-colors flex items-center justify-center">
+                            <i class="fa-brands fa-instagram text-white opacity-0 group-hover:opacity-100 text-lg transition-opacity"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right ~35% (4 Cols): Warm Cream Rounded Card (#FAF5F0) 'Stay Updated with Sweet Deals' -->
+            <div class="lg:col-span-4 bg-oat border border-borderWarm rounded-2xl p-6 flex flex-col justify-between relative shadow-2xs">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-espresso leading-snug">
+                            Stay Updated<br>with Sweet Deals
+                        </h3>
+                        <p class="text-xs text-espresso/75 mt-2 leading-relaxed">
+                            Get exclusive offers, new flavors and special discounts straight to your inbox.
+                        </p>
+                    </div>
+                    <i class="fa-regular fa-paper-plane text-2xl text-almondText/70 -rotate-12 shrink-0"></i>
+                </div>
+
+                <form onsubmit="handleSweetDealsSubscribe(event)" class="mt-5">
+                    <div class="flex items-center bg-white border border-borderWarm focus-within:border-espresso rounded-full p-1 shadow-2xs">
+                        <input 
+                            type="email" 
+                            required 
+                            placeholder="Your Email Address" 
+                            class="flex-1 min-w-0 bg-transparent px-3.5 py-2 text-xs text-espresso placeholder-almondText focus:outline-none"
+                        >
+                        <button type="submit" class="px-4 py-2 rounded-full bg-espresso hover:bg-mocha text-oat font-semibold text-xs transition-colors shrink-0 inline-flex items-center gap-1">
+                            <span>Subscribe</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. DARK ESPRESSO COCOA FOOTER (#3E2723) — NO FLOATING CORNER WATERMARK
+         ===================================================================== -->
+    <footer id="footer" class="bg-espresso text-oat mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6">
+                
+                <!-- Column 1 (3 Cols): Brand Logo, Tagline & 5 Circular Social Buttons -->
+                <div class="lg:col-span-3 space-y-4">
+                    <a href="#" class="inline-flex flex-col items-start group">
+                        <svg class="w-7 h-5 text-oat mb-1 ml-6" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 17V13.5C6.2 13.2 4 11 4 8.2C4 5.2 6.5 2.8 9.6 3C11 1.4 13.4 0.8 15.8 1.4C17.2 1.8 18.8 1.8 20.2 1.4C22.6 0.8 25 1.4 26.4 3C29.5 2.8 32 5.2 32 8.2C32 11 29.8 13.2 27 13.5V17"/>
+                            <rect x="8.5" y="17" width="19" height="4.5" rx="1.5"/>
+                        </svg>
+                        <span class="font-serif font-bold text-2xl text-oat leading-none">
+                            Golden Crust
+                        </span>
+                        <span class="text-[9px] tracking-[0.28em] text-almond font-semibold uppercase mt-1">
+                            BAKERY &amp; CAFÉ
+                        </span>
+                    </a>
+
+                    <p class="text-xs text-oat/80 leading-relaxed">
+                        Baking a Sweeter World, One Bite at a Time. ♡
+                    </p>
+
+                    <!-- 5 Circular Social Buttons -->
+                    <div class="flex items-center gap-2 pt-1">
+                        <a href="#" aria-label="Facebook" class="w-8 h-8 rounded-full border border-oat/25 hover:bg-almond hover:text-espresso flex items-center justify-center text-xs transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full border border-oat/25 hover:bg-almond hover:text-espresso flex items-center justify-center text-xs transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Pinterest" class="w-8 h-8 rounded-full border border-oat/25 hover:bg-almond hover:text-espresso flex items-center justify-center text-xs transition-colors">
+                            <i class="fa-brands fa-pinterest-p"></i>
+                        </a>
+                        <a href="#" aria-label="YouTube" class="w-8 h-8 rounded-full border border-oat/25 hover:bg-almond hover:text-espresso flex items-center justify-center text-xs transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="https://wa.me/919825041290" target="_blank" aria-label="WhatsApp" class="w-8 h-8 rounded-full border border-oat/25 hover:bg-almond hover:text-espresso flex items-center justify-center text-xs transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2 (2 Cols): Quick Links -->
+                <div class="lg:col-span-2">
+                    <h4 class="font-serif font-bold text-base text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-xs text-oat/80">
+                        <li><a href="#" class="hover:text-almond transition-colors">Home</a></li>
+                        <li><a href="#about-section" class="hover:text-almond transition-colors">About Us</a></li>
+                        <li><a href="#bestsellers-section" onclick="filterProductsByCategory('All')" class="hover:text-almond transition-colors">Our Products</a></li>
+                        <li><button onclick="openCustomCakeModal('Birthday Celebration')" class="hover:text-almond transition-colors">Custom Orders</button></li>
+                        <li><a href="#sweet-journey" class="hover:text-almond transition-colors">Blog</a></li>
+                        <li><a href="#footer" class="hover:text-almond transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 (2 Cols): Customer Support -->
+                <div class="lg:col-span-2">
+                    <h4 class="font-serif font-bold text-base text-white mb-4">Customer Support</h4>
+                    <ul class="space-y-2.5 text-xs text-oat/80">
+                        <li><button onclick="openTrackOrderModal()" class="hover:text-almond transition-colors">Track Order</button></li>
+                        <li><a href="#footer" class="hover:text-almond transition-colors">Shipping Policy</a></li>
+                        <li><a href="#footer" class="hover:text-almond transition-colors">Return &amp; Refund</a></li>
+                        <li><a href="#footer" class="hover:text-almond transition-colors">FAQs</a></li>
+                        <li><a href="#footer" class="hover:text-almond transition-colors">Terms &amp; Conditions</a></li>
+                        <li><a href="#footer" class="hover:text-almond transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 (3 Cols): Contact Us (Patan, Gujarat Address & Details) -->
+                <div class="lg:col-span-3">
+                    <h4 class="font-serif font-bold text-base text-white mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-xs text-oat/85">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-almond mt-0.5 shrink-0"></i>
+                            <span>Station Road, Patan,<br>Gujarat 384265</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-almond shrink-0"></i>
+                            <span>+91 98250 41290</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-almond shrink-0"></i>
+                            <span>hello@goldencrustartisan.in</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-clock text-almond shrink-0"></i>
+                            <span>Mon - Sat: 8:00 AM - 9:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right Decorative Column (2 Cols): Handwritten 'Happiness is Homemade ♡' + Cupcake Line-Art SVG -->
+                <div class="lg:col-span-2 flex flex-col items-start lg:items-end justify-center text-left lg:text-right">
+                    <p class="font-script text-almond text-2xl sm:text-3xl leading-tight -rotate-6">
+                        Happiness<br>is Homemade<br>♡
+                    </p>
+                    <!-- Minimalist Cupcake Line-Art SVG -->
+                    <svg class="w-12 h-12 text-oat/70 mt-2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M24 7C24 7 26.5 9.5 26.5 11.2C26.5 12.6 25.4 13.7 24 13.7C22.6 13.7 21.5 12.6 21.5 11.2C21.5 9.5 24 7 24 7Z"/>
+                        <path d="M13 26C13 20 17.5 15 24 15C30.5 15 35 20 35 26"/>
+                        <path d="M11 26H37L33 41H15L11 26Z"/>
+                        <path d="M19 26L20.5 41M29 26L27.5 41M24 26V41"/>
+                    </svg>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div class="border-t border-oat/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between text-[11px] text-oat/75 gap-2">
+                <span>© 2026 Golden Crust Artisan. All Rights Reserved.</span>
+                <span>Made with ♡ for sweet moments.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         INTERACTIVE PRODUCT QUICK-VIEW MODAL
+         ===================================================================== -->
+    <div id="productQuickModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden relative max-h-[92vh] overflow-y-auto border border-borderWarm">
+            <button onclick="closeProductModal()" aria-label="Close Modal" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-oat hover:bg-espresso text-espresso hover:text-oat flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+            <div id="quickModalBody" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CUSTOM CAKE ORDER MODAL
+         ===================================================================== -->
+    <div id="customCakeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border border-borderWarm">
+            <button onclick="closeCustomCakeModal()" aria-label="Close Modal" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-oat hover:bg-espresso text-espresso hover:text-oat flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+
+            <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-almondText">Golden Crust Bespoke Studio</span>
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-espresso mt-1">
+                Order a Custom Cake
+            </h3>
+            <p class="text-xs text-espresso/75 mt-1">
+                Tell us your celebration theme, preferred flavor, and weight—baked fresh in our Patan &amp; Gujarat kitchens.
+            </p>
+
+            <form onsubmit="addCustomCakeToBag(event)" class="mt-4 space-y-3.5 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-bold text-espresso block mb-1">Occasion</label>
+                        <select id="customOccasionSel" class="w-full bg-oat border border-borderWarm focus:border-espresso rounded-lg px-3 py-2 text-espresso focus:outline-none">
+                            <option>Birthday Celebration</option>
+                            <option>Wedding &amp; Engagement</option>
+                            <option>Anniversary Milestone</option>
+                            <option>Baby Shower &amp; Festive</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-espresso block mb-1">Artisan Flavor</label>
+                        <select id="customFlavorSel" class="w-full bg-oat border border-borderWarm focus:border-espresso rounded-lg px-3 py-2 text-espresso focus:outline-none">
+                            <option>Belgian Dark Chocolate Truffle</option>
+                            <option>Classic Red Velvet Cream Cheese</option>
+                            <option>Wild Blueberry Baked Cheesecake</option>
+                            <option>Roasted Hazelnut Praline</option>
+                            <option>Saffron Pistachio Rasmalai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="font-bold text-espresso block mb-1">Weight</label>
+                        <select id="customWeightSel" class="w-full bg-oat border border-borderWarm focus:border-espresso rounded-lg px-3 py-2 text-espresso focus:outline-none">
+                            <option value="1 Kg|1299">1 Kg — ₹1,299</option>
+                            <option value="1.5 Kg|1849">1.5 Kg — ₹1,849</option>
+                            <option value="2 Kg (2-Tier)|2499">2 Kg (2-Tier) — ₹2,499</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-espresso block mb-1">Dietary</label>
+                        <select id="customDietSel" class="w-full bg-oat border border-borderWarm focus:border-espresso rounded-lg px-3 py-2 text-espresso focus:outline-none">
+                            <option>100% Eggless</option>
+                            <option>Classic With Egg</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-espresso block mb-1">Delivery Date</label>
+                        <input type="date" id="customDateInput" required class="w-full bg-oat border border-borderWarm focus:border-espresso rounded-lg px-3 py-2 text-espresso focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="font-bold text-espresso block mb-1">Cake Message &amp; Design Notes</label>
+                    <textarea id="customNotesInput" rows="2" placeholder="e.g., Happy Birthday Priya! Warm floral cream finish..." class="w-full bg-oat border border-borderWarm focus:border-espresso rounded-lg px-3 py-2 text-espresso focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                    <button type="submit" class="flex-1 py-3 rounded-lg bg-espresso hover:bg-mocha text-oat font-semibold text-xs tracking-wide transition-colors">
+                        Add Custom Cake to Bag
+                    </button>
+                    <button type="button" onclick="sendCustomOrderWhatsApp()" class="py-3 px-4 rounded-lg bg-[#25D366] hover:bg-[#1fb858] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>WhatsApp Chef</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TRACK ORDER & GALLERY LIGHTBOX MODALS
+         ===================================================================== -->
+    <div id="trackOrderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-borderWarm">
+            <button onclick="closeTrackOrderModal()" aria-label="Close Modal" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-oat text-espresso flex items-center justify-center text-xs">✕</button>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-almondText">Live Kitchen Dispatch</span>
+            <h3 class="font-serif font-bold text-2xl text-espresso mt-1">Track Your Order</h3>
+            <p class="text-xs text-espresso/75 mt-1">Enter your Golden Crust Order ID (e.g., GC-2026-418) to check real-time status.</p>
+            <form onsubmit="handleTrackOrderSubmit(event)" class="mt-4 space-y-3 text-xs">
+                <input type="text" required placeholder="Order ID (e.g. GC-2026-418)" class="w-full bg-oat border border-borderWarm focus:border-espresso rounded-lg px-3.5 py-2.5 text-espresso focus:outline-none">
+                <button type="submit" class="w-full py-2.5 rounded-lg bg-espresso hover:bg-mocha text-oat font-semibold">
+                    Track Fresh Bake
+                </button>
+            </form>
+            <div id="trackOrderStatusBox" class="hidden mt-4 p-3.5 rounded-xl bg-oat border border-borderWarm text-xs text-espresso"></div>
+        </div>
+    </div>
+
+    <div id="galleryLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl relative">
+            <button onclick="closeGalleryLightbox()" aria-label="Close Preview" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-espresso/80 text-oat flex items-center justify-center text-xs">✕</button>
+            <div id="galleryLightboxBody"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER SHOPPING BAG DRAWER (With Promo Code 'CRUST10' & WhatsApp)
+         ===================================================================== -->
+    <div id="bagBackdrop" onclick="toggleBagDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs"></div>
+    <aside id="bagDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-borderWarm transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-4 sm:p-5 bg-oat border-b border-borderWarm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-espresso"></i>
+                <h3 class="font-serif font-bold text-xl text-espresso">Your Golden Crust Bag</h3>
+            </div>
+            <button onclick="toggleBagDrawer(false)" aria-label="Close Bag" class="w-8 h-8 rounded-full bg-white hover:bg-espresso text-espresso hover:text-oat flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Bag Items Container -->
+        <div id="bagItemsContainer" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Bag Footer: Promo Code 'CRUST10', Totals & WhatsApp / Place Order -->
+        <div id="bagFooter" class="p-4 sm:p-5 bg-oat border-t border-borderWarm space-y-3.5">
+            <!-- Promo Code Input -->
+            <div>
+                <form onsubmit="applyCrustPromo(event)" class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="crustPromoInput" 
+                        placeholder="Promo code (Try CRUST10)" 
+                        class="flex-1 bg-white border border-borderWarm focus:border-espresso rounded-lg px-3 py-2 text-xs uppercase font-semibold focus:outline-none"
+                    >
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-espresso hover:bg-mocha text-oat font-semibold text-xs transition-colors">
+                        Apply
+                    </button>
+                </form>
+                <p id="crustPromoFeedback" class="text-[11px] mt-1 hidden"></p>
+            </div>
+
+            <!-- Totals Breakdown -->
+            <div class="space-y-1 text-xs border-t border-borderWarm pt-2.5">
+                <div class="flex justify-between text-espresso/75">
+                    <span>Subtotal</span>
+                    <span id="bagSubtotalText" class="font-bold text-espresso">₹0</span>
+                </div>
+                <div id="bagDiscountRow" class="hidden justify-between text-almondText font-semibold">
+                    <span>Artisan Privilege (CRUST10 — 10%)</span>
+                    <span id="bagDiscountText">-₹0</span>
+                </div>
+                <div class="flex justify-between text-espresso/75">
+                    <span>Chilled Express Delivery</span>
+                    <span class="text-green-700 font-bold">FREE</span>
+                </div>
+                <div class="flex justify-between font-serif font-bold text-xl text-espresso pt-2 border-t border-borderWarm">
+                    <span>Total Payable</span>
+                    <span id="bagTotalText">₹0</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2 pt-1">
+                <button onclick="orderBagViaWhatsApp()" class="w-full py-3 rounded-lg bg-[#25D366] hover:bg-[#1fb858] text-white font-semibold text-xs tracking-wide flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Order via WhatsApp</span>
+                </button>
+                <button onclick="placeBakeryOrder()" class="w-full py-3 rounded-lg bg-espresso hover:bg-mocha text-oat font-semibold text-xs tracking-wide transition-colors">
+                    Place Order
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- WARM TOAST NOTIFICATION -->
+    <div id="crustToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-espresso text-oat border border-almond px-4 py-3 rounded-xl shadow-xl text-xs font-medium">
+        <i class="fa-solid fa-circle-check text-almond"></i>
+        <span id="crustToastMsg">Added to your Golden Crust Bag</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT ARTISAN BAKERY ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. CURATED 8-ITEM ARTISANAL BAKERY & CAFÉ CATALOG
+        const bakeryCatalog = [
+            // First 4 Items Match Exact Reference Bestsellers
+            {
+                id: 1,
+                category: 'Cakes',
+                name: 'Chocolate Truffle Cake',
+                reviews: 124,
+                price: 899,
+                isCake: true,
+                description: 'Rich 70% dark Belgian couverture chocolate ganache layered over moist Dutch cocoa sponge, crowned with hand-rolled truffles.',
+                image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 2,
+                category: 'Cakes',
+                name: 'Red Velvet Cake',
+                reviews: 96,
+                price: 949,
+                isCake: true,
+                description: 'Velvety crimson sponge layered with silky Madagascar vanilla cream cheese frosting and ruby velvet crumbs.',
+                image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 3,
+                category: 'Cakes',
+                name: 'Blueberry Cheesecake',
+                reviews: 88,
+                price: 1099,
+                isCake: true,
+                description: 'Creamy baked New York style cream-cheese filling on a buttery caramelized biscuit crust, topped with wild blueberry compote.',
+                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 4,
+                category: 'Cupcakes',
+                name: 'Chocolate Cupcakes (Box of 6)',
+                reviews: 112,
+                price: 549,
+                isCake: false,
+                description: 'Six freshly baked Belgian dark chocolate cupcakes swirled with whipped espresso-cocoa buttercream.',
+                image: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=650&q=85'
+            },
+
+            // Additional Category Items (Revealed on Category Click or 'View All Products →')
+            {
+                id: 5,
+                category: 'Pastries',
+                name: 'French Butter Croissants (Pack of 4)',
+                reviews: 79,
+                price: 449,
+                isCake: false,
+                description: '27-layer hand-laminated French cultured butter croissants baked golden and flaky every morning at 7:00 AM.',
+                image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 6,
+                category: 'Bread',
+                name: 'Country Artisanal Sourdough Loaf',
+                reviews: 91,
+                price: 299,
+                isCake: false,
+                description: '36-hour cold-fermented natural wild-yeast sourdough boule with a blistered golden crust and open, airy crumb.',
+                image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 7,
+                category: 'Cookies',
+                name: 'Sea-Salt Dark Choco Chunk Cookies (6 Pc)',
+                reviews: 104,
+                price: 399,
+                isCake: false,
+                description: 'Brown-butter chewy cookies loaded with 65% dark chocolate chunks and finished with flaky sea salt.',
+                image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 8,
+                category: 'Pastries',
+                name: 'Warm Cinnamon Brioche Rolls (Box of 4)',
+                reviews: 83,
+                price: 479,
+                isCake: false,
+                description: 'Soft brioche spirals swirled with Ceylon cinnamon and jaggery brown sugar, drizzled with vanilla bean glaze.',
+                image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=650&q=85'
+            }
+        ];
+
+        // 2. STATE MANAGEMENT
+        let shoppingBag = [];
+        let activeCategory = 'All';
+        let showAllProducts = false;
+        let promoApplied = false;
+
+        function formatINR(num) {
+            return '₹' + num.toLocaleString('en-IN');
+        }
+
+        function getOatFallback(title) {
+            return `https://placehold.co/500x500/FAF5F0/3E2723?text=${encodeURIComponent(title)}`;
+        }
+
+        // 3. RENDER 'OUR BESTSELLERS' CARDS (Desktop 4-Col Grid | Mobile Horizontal Side-Scroll)
+        function renderBestsellersSection(customList = null) {
+            const grid = document.getElementById('bestsellersCardsGrid');
+            const pill = document.getElementById('activeCategoryPill');
+            const viewAllBtn = document.getElementById('viewAllProductsBtn');
+
+            let list = [];
+            if (customList !== null) {
+                list = customList;
+                pill.classList.remove('hidden');
+                pill.textContent = `Search (${list.length})`;
+            } else if (activeCategory !== 'All') {
+                list = bakeryCatalog.filter(item => item.category === activeCategory);
+                pill.classList.remove('hidden');
+                pill.textContent = `${activeCategory} (${list.length})`;
+                viewAllBtn.innerHTML = `<span>Show All Bestsellers</span> <span>→</span>`;
+            } else {
+                list = showAllProducts ? bakeryCatalog : bakeryCatalog.slice(0, 4);
+                pill.classList.add('hidden');
+                viewAllBtn.innerHTML = showAllProducts
+                    ? `<span>Show Top 4</span> <span>→</span>`
+                    : `<span>View All Products</span> <span>→</span>`;
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-almondText">No freshly baked treats matched your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(item => `
+                <article 
+                    onclick="openProductModal(${item.id})"
+                    class="w-[195px] sm:w-[215px] lg:w-auto shrink-0 snap-start bg-white border border-borderWarm hover:border-almond rounded-xl overflow-hidden shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between cursor-pointer group"
+                >
+                    <div>
+                        <!-- Square Product Photo -->
+                        <div class="aspect-square bg-oat overflow-hidden">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.name}" 
+                                loading="lazy"
+                                onerror="this.src='${getOatFallback(item.name)}'"
+                                class="w-full h-full object-cover crust-zoom"
+                            >
+                        </div>
+
+                        <!-- Card Title & 5 Gold Stars + Review Count -->
+                        <div class="p-3 pb-2">
+                            <h3 class="font-bold text-xs sm:text-[13px] text-espresso leading-snug line-clamp-1 group-hover:text-almondText transition-colors">
+                                ${item.name}
+                            </h3>
+                            <div class="flex items-center gap-1 mt-1 text-[10px]">
+                                <span class="text-starGold tracking-tighter">★★★★★</span>
+                                <span class="text-almondText">(${item.reviews})</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bold INR Price + Dark Espresso Square Cart Button (#3E2723) -->
+                    <div class="px-3 pb-3 pt-1 flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm text-espresso">
+                            ${formatINR(item.price)}
+                        </span>
+
+                        <button 
+                            onclick="event.stopPropagation(); quickAddDefaultItem(${item.id})"
+                            aria-label="Add ${item.name} to bag"
+                            class="w-8 h-8 rounded-lg bg-espresso hover:bg-mocha text-oat flex items-center justify-center text-xs shrink-0 transition-colors shadow-2xs"
+                        >
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterProductsByCategory(cat) {
+            activeCategory = cat;
+            showAllProducts = false;
+            renderBestsellersSection();
+            document.getElementById('bestsellers-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function toggleViewAllProducts() {
+            if (activeCategory !== 'All') {
+                activeCategory = 'All';
+                showAllProducts = false;
+            } else {
+                showAllProducts = !showAllProducts;
+            }
+            renderBestsellersSection();
+        }
+
+        function scrollBestsellersRow(dir) {
+            const grid = document.getElementById('bestsellersCardsGrid');
+            if (!grid) return;
+            grid.scrollBy({ left: dir * grid.clientWidth * 0.78, behavior: 'smooth' });
+        }
+
+        // 4. LIVE SEARCH BAR LOGIC
+        function toggleSearchInput() {
+            const box = document.getElementById('searchBarContainer');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('bakerySearchInput').focus();
+            }
+        }
+
+        function handleBakerySearch(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                renderBestsellersSection();
+                return;
+            }
+            const matches = bakeryCatalog.filter(item =>
+                item.name.toLowerCase().includes(q) ||
+                item.category.toLowerCase().includes(q) ||
+                item.description.toLowerCase().includes(q)
+            );
+            renderBestsellersSection(matches);
+            document.getElementById('bestsellers-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearBakerySearch() {
+            document.getElementById('bakerySearchInput').value = '';
+            document.getElementById('searchBarContainer').classList.add('hidden');
+            renderBestsellersSection();
+        }
+
+        // 5. PRODUCT QUICK-VIEW MODAL (Eggless / Classic With Egg, Weight/Pack Size, Optional Cake Message)
+        function openProductModal(itemId) {
+            const item = bakeryCatalog.find(p => p.id === itemId);
+            if (!item) return;
+
+            let chosenDiet = '100% Eggless';
+            let chosenSize = item.isCake ? '500g' : 'Standard Pack';
+            const sizeMultipliers = {
+                '500g': 1,
+                '1 Kg': 1.85,
+                '2 Kg': 3.5,
+                'Standard Pack': 1,
+                'Double Party Pack': 1.9
+            };
+
+            const sizeOptions = item.isCake ? ['500g', '1 Kg', '2 Kg'] : ['Standard Pack', 'Double Party Pack'];
+
+            const modal = document.getElementById('productQuickModal');
+            const body = document.getElementById('quickModalBody');
+
+            function drawQuickModal() {
+                const finalPrice = Math.round(item.price * sizeMultipliers[chosenSize]);
+
+                body.innerHTML = `
+                    <div class="bg-oat p-5 flex flex-col justify-between">
+                        <div class="aspect-square rounded-xl overflow-hidden bg-white shadow-2xs">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.name}" 
+                                onerror="this.src='${getOatFallback(item.name)}'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="mt-3 flex items-center justify-between text-[11px] font-medium text-almondText">
+                            <span><i class="fa-solid fa-leaf text-green-700 mr-1"></i> Freshly Baked Today</span>
+                            <span>Patan &amp; Pan-India</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-almondText">${item.category}</span>
+                            <h3 class="font-serif font-bold text-2xl text-espresso mt-0.5">${item.name}</h3>
+                            <div class="flex items-center gap-1.5 text-xs mt-1">
+                                <span class="text-starGold">★★★★★</span>
+                                <span class="text-almondText">(${item.reviews} verified reviews)</span>
+                            </div>
+
+                            <div class="font-bold text-xl text-espresso mt-2 pb-2.5 border-b border-borderWarm">
+                                ${formatINR(finalPrice)}
+                            </div>
+
+                            <p class="text-xs text-espresso/75 leading-relaxed mt-2.5">
+                                ${item.description}
+                            </p>
+
+                            <!-- Dietary Preference -->
+                            <div class="mt-3.5">
+                                <span class="text-[11px] font-bold text-espresso block mb-1.5">Dietary Preference</span>
+                                <div class="grid grid-cols-2 gap-2 text-xs">
+                                    ${['100% Eggless', 'Classic With Egg'].map(diet => `
+                                        <button 
+                                            type="button"
+                                            onclick="selectModalDiet('${diet}')"
+                                            class="py-2 rounded-lg border font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                                                chosenDiet === diet 
+                                                ? 'border-espresso bg-oat text-espresso' 
+                                                : 'border-borderWarm bg-white text-espresso/70 hover:border-espresso'
+                                            }"
+                                        >
+                                            <span class="w-2 h-2 rounded-full ${diet === '100% Eggless' ? 'bg-green-600' : 'bg-amber-700'}"></span>
+                                            <span>${diet}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Weight / Pack Size -->
+                            <div class="mt-3">
+                                <span class="text-[11px] font-bold text-espresso block mb-1.5">${item.isCake ? 'Select Weight' : 'Select Pack Size'}</span>
+                                <div class="grid grid-cols-${sizeOptions.length} gap-2 text-xs">
+                                    ${sizeOptions.map(sz => `
+                                        <button 
+                                            type="button"
+                                            onclick="selectModalSize('${sz}')"
+                                            class="py-2 rounded-lg border font-semibold transition-all ${
+                                                chosenSize === sz 
+                                                ? 'border-espresso bg-espresso text-oat' 
+                                                : 'border-borderWarm bg-white text-espresso hover:border-espresso'
+                                            }"
+                                        >${sz}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Optional Cake Message -->
+                            ${item.isCake ? `
+                                <div class="mt-3">
+                                    <label class="text-[11px] font-bold text-espresso block mb-1">Cake Message (Optional)</label>
+                                    <input 
+                                        type="text" 
+                                        id="modalCakeNoteInput" 
+                                        placeholder="e.g., Happy Birthday Priya!" 
+                                        class="w-full bg-oat/60 border border-borderWarm focus:border-espresso rounded-lg px-3 py-2 text-xs text-espresso focus:outline-none"
+                                    >
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <button 
+                            onclick="confirmAddItemToBag(${item.id}, '${chosenDiet}', '${chosenSize}', ${finalPrice})"
+                            class="w-full py-3 rounded-lg bg-espresso hover:bg-mocha text-oat font-semibold text-xs tracking-wide flex items-center justify-center gap-2 transition-colors"
+                        >
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Add to Bag — ${formatINR(finalPrice)}</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            window.selectModalDiet = function(d) {
+                chosenDiet = d;
+                drawQuickModal();
+            };
+
+            window.selectModalSize = function(s) {
+                chosenSize = s;
+                drawQuickModal();
+            };
+
+            window.confirmAddItemToBag = function(id, diet, size, price) {
+                const msg = document.getElementById('modalCakeNoteInput')?.value.trim() || '';
+                addToGoldenBag({
+                    id: id,
+                    name: item.name,
+                    price: price,
+                    image: item.image,
+                    meta: `${diet} • ${size}${msg ? ' • "' + msg + '"' : ''}`,
+                    qty: 1
+                });
+                closeProductModal();
+            };
+
+            drawQuickModal();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productQuickModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 6. TESTIMONIAL CAROUSEL ('What Our Customers Say')
+        const customerTestimonials = [
+            {
+                quote: '“The cake was not only beautiful but absolutely delicious! Golden Crust made my birthday extra special. Highly recommended!”',
+                author: 'Priya Mehta',
+                city: 'Verified Customer • Patan',
+                avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                quote: '“Their country sourdough loaf and Belgian chocolate truffle cake are unmatched in Gujarat. Always delivered warm and fresh on time.”',
+                author: 'Aarav Shah',
+                city: 'Verified Customer • Ahmedabad',
+                avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                quote: '“Ordered a 2-tier eggless Red Velvet cake for our anniversary—every guest asked where it was baked! Pure artisan quality.”',
+                author: 'Sneha Patel',
+                city: 'Verified Customer • Gandhinagar',
+                avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
+            }
+        ];
+
+        let currentReviewIdx = 0;
+
+        function cycleTestimonial(dir) {
+            currentReviewIdx = (currentReviewIdx + dir + customerTestimonials.length) % customerTestimonials.length;
+            const r = customerTestimonials[currentReviewIdx];
+            document.getElementById('testimonialQuote').textContent = r.quote;
+            document.getElementById('testimonialAuthor').textContent = r.author;
+            document.getElementById('testimonialCity').textContent = r.city;
+            document.getElementById('testimonialAvatar').src = r.avatar;
+        }
+
+        // 7. CUSTOM CAKE ORDER MODAL
+        function openCustomCakeModal(defaultOccasion = 'Birthday Celebration') {
+            const modal = document.getElementById('customCakeModal');
+            const sel = document.getElementById('customOccasionSel');
+            for (let opt of sel.options) {
+                if (opt.text.includes(defaultOccasion.split(' ')[0])) {
+                    sel.value = opt.value;
+                    break;
+                }
+            }
+            const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+            document.getElementById('customDateInput').value = tomorrow;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCustomCakeModal() {
+            const modal = document.getElementById('customCakeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function addCustomCakeToBag(e) {
+            e.preventDefault();
+            const occasion = document.getElementById('customOccasionSel').value;
+            const flavor = document.getElementById('customFlavorSel').value;
+            const [weight, priceStr] = document.getElementById('customWeightSel').value.split('|');
+            const diet = document.getElementById('customDietSel').value;
+            const date = document.getElementById('customDateInput').value;
+            const notes = document.getElementById('customNotesInput').value.trim();
+
+            addToGoldenBag({
+                id: 'custom-' + Date.now(),
+                name: `Custom ${occasion} Cake`,
+                price: parseInt(priceStr, 10),
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80',
+                meta: `${flavor} • ${diet} • ${weight} • ${date}${notes ? ' • ' + notes : ''}`,
+                qty: 1
+            });
+
+            closeCustomCakeModal();
+            toggleBagDrawer(true);
+        }
+
+        function sendCustomOrderWhatsApp() {
+            const occasion = document.getElementById('customOccasionSel').value;
+            const flavor = document.getElementById('customFlavorSel').value;
+            const [weight, priceStr] = document.getElementById('customWeightSel').value.split('|');
+            const diet = document.getElementById('customDietSel').value;
+            const date = document.getElementById('customDateInput').value;
+            const notes = document.getElementById('customNotesInput').value.trim() || 'Signature artisan finish';
+
+            const msg = `🥐 *GOLDEN CRUST ARTISAN — CUSTOM CAKE INQUIRY* 🥐\n\n` +
+                `*Occasion:* ${occasion}\n` +
+                `*Flavor:* ${flavor}\n` +
+                `*Dietary:* ${diet}\n` +
+                `*Weight:* ${weight} (Est. ₹${priceStr})\n` +
+                `*Delivery Date:* ${date}\n` +
+                `*Message & Theme:* ${notes}\n\n` +
+                `Please confirm availability for delivery.`;
+
+            window.open(`https://wa.me/919825041290?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // 8. GALLERY LIGHTBOX & TRACK ORDER MODALS
+        const journeyPhotos = [
+            { title: 'Belgian Berry Drip Cake', caption: 'Hand-tempered dark chocolate ganache topped with fresh strawberries and blueberries.', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85' },
+            { title: 'Morning Butter Croissants', caption: 'Fresh out of our deck oven at 7:00 AM on Station Road, Patan.', img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=85' },
+            { title: 'Artisanal Glazed Donuts', caption: 'Small-batch brioche donuts dipped in berry & vanilla bean glaze.', img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=85' },
+            { title: 'Ceylon Cinnamon Brioche Rolls', caption: 'Warm, pillowy rolls finished with Madagascar vanilla frosting.', img: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=85' },
+            { title: 'Classic Espresso Tiramisu', caption: 'House-baked savoiardi layered with mascarpone cream and roasted espresso.', img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=85' }
+        ];
+
+        function openGalleryLightbox(idx) {
+            const p = journeyPhotos[idx];
+            if (!p) return;
+            const modal = document.getElementById('galleryLightboxModal');
+            document.getElementById('galleryLightboxBody').innerHTML = `
+                <div class="aspect-square bg-oat">
+                    <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5 bg-oat">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-almondText">@goldencrustartisan</span>
+                    <h4 class="font-serif font-bold text-xl text-espresso mt-0.5">${p.title}</h4>
+                    <p class="text-xs text-espresso/75 mt-1">${p.caption}</p>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGalleryLightbox() {
+            const modal = document.getElementById('galleryLightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openTrackOrderModal() {
+            const modal = document.getElementById('trackOrderModal');
+            document.getElementById('trackOrderStatusBox').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTrackOrderModal() {
+            const modal = document.getElementById('trackOrderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleTrackOrderSubmit(e) {
+            e.preventDefault();
+            const box = document.getElementById('trackOrderStatusBox');
+            box.classList.remove('hidden');
+            box.innerHTML = `<strong class="text-espresso block mb-1">✓ Freshly Baked &amp; Out for Delivery</strong>Your Golden Crust order is packed in a chilled insulated box and will arrive on schedule.`;
+        }
+
+        // 9. SLIDE-OVER SHOPPING BAG DRAWER & PROMO CODE ('CRUST10')
+        function quickAddDefaultItem(itemId) {
+            const item = bakeryCatalog.find(p => p.id === itemId);
+            if (!item) return;
+            addToGoldenBag({
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                image: item.image,
+                meta: item.isCake ? '100% Eggless • 500g' : '100% Eggless • Standard Pack',
+                qty: 1
+            });
+        }
+
+        function addToGoldenBag(obj) {
+            const existingIdx = shoppingBag.findIndex(i => i.id === obj.id && i.meta === obj.meta);
+            if (existingIdx > -1) {
+                shoppingBag[existingIdx].qty += 1;
+            } else {
+                shoppingBag.push(obj);
+            }
+            syncBagDrawer();
+            showCrustToast(`${obj.name} added to your Golden Crust Bag!`);
+        }
+
+        function changeBagItemQty(index, delta) {
+            shoppingBag[index].qty += delta;
+            if (shoppingBag[index].qty <= 0) {
+                shoppingBag.splice(index, 1);
+            }
+            syncBagDrawer();
+        }
+
+        function removeBagItem(index) {
+            shoppingBag.splice(index, 1);
+            syncBagDrawer();
+        }
+
+        function applyCrustPromo(e) {
+            e.preventDefault();
+            const code = document.getElementById('crustPromoInput').value.trim().toUpperCase();
+            const feedback = document.getElementById('crustPromoFeedback');
+            feedback.classList.remove('hidden', 'text-almondText', 'text-red-600');
+
+            if (code === 'CRUST10') {
+                promoApplied = true;
+                feedback.textContent = '✓ CRUST10 applied! 10% artisan privilege discount unlocked.';
+                feedback.classList.add('text-almondText');
+                syncBagDrawer();
+            } else {
+                promoApplied = false;
+                feedback.textContent = 'Invalid code. Try CRUST10 for 10% off.';
+                feedback.classList.add('text-red-600');
+                syncBagDrawer();
+            }
+        }
+
+        function syncBagDrawer() {
+            const badge = document.getElementById('navBagCount');
+            const container = document.getElementById('bagItemsContainer');
+            const footer = document.getElementById('bagFooter');
+
+            const totalQty = shoppingBag.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = shoppingBag.reduce((sum, i) => sum + i.price * i.qty, 0);
+            badge.textContent = totalQty;
+
+            if (shoppingBag.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-14 px-4">
+                        <div class="w-12 h-12 rounded-full bg-oat border border-borderWarm flex items-center justify-center text-espresso mb-3">
+                            <i class="fa-solid fa-cake-candles text-lg"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-xl text-espresso">Your Bag is Empty</h4>
+                        <p class="text-xs text-almondText mt-1 max-w-xs">
+                            Explore freshly baked truffle cakes, sourdough loaves, flaky croissants, and gourmet cupcakes!
+                        </p>
+                        <button onclick="toggleBagDrawer(false)" class="mt-5 px-5 py-2.5 rounded-lg bg-espresso text-oat font-semibold text-xs">
+                            Explore Menu
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            const discountVal = promoApplied ? Math.round(subtotal * 0.10) : 0;
+            const grandTotal = Math.max(0, subtotal - discountVal);
+
+            document.getElementById('bagSubtotalText').textContent = formatINR(subtotal);
+            const discountRow = document.getElementById('bagDiscountRow');
+            if (promoApplied) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                document.getElementById('bagDiscountText').textContent = '-' + formatINR(discountVal);
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+            document.getElementById('bagTotalText').textContent = formatINR(grandTotal);
+
+            container.innerHTML = shoppingBag.map((item, idx) => `
+                <div class="p-3 rounded-xl bg-oat/70 border border-borderWarm flex items-center gap-3">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover bg-white shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h5 class="font-bold text-xs text-espresso truncate">${item.name}</h5>
+                            <button onclick="removeBagItem(${idx})" aria-label="Remove item" class="text-almondText hover:text-espresso text-xs">
+                                ✕
+                            </button>
+                        </div>
+                        <span class="text-[11px] text-almondText block truncate mt-0.5">${item.meta}</span>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-xs text-espresso">${formatINR(item.price * item.qty)}</span>
+                            <div class="flex items-center bg-white border border-borderWarm rounded-md overflow-hidden text-xs">
+                                <button onclick="changeBagItemQty(${idx}, -1)" class="px-2 py-0.5 hover:bg-oat font-bold">-</button>
+                                <span class="px-2 py-0.5 font-semibold">${item.qty}</span>
+                                <button onclick="changeBagItemQty(${idx}, 1)" class="px-2 py-0.5 hover:bg-oat font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleBagDrawer(open) {
+            const drawer = document.getElementById('bagDrawer');
+            const backdrop = document.getElementById('bagBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // 10. WHATSAPP & EXPRESS ORDER CHECKOUT
+        function orderBagViaWhatsApp() {
+            if (shoppingBag.length === 0) return;
+            const subtotal = shoppingBag.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const discountVal = promoApplied ? Math.round(subtotal * 0.10) : 0;
+            const grandTotal = Math.max(0, subtotal - discountVal);
+
+            let msg = `🥐 *GOLDEN CRUST ARTISAN — BAKERY ORDER* 🥐\n\n`;
+            shoppingBag.forEach((item, i) => {
+                msg += `${i + 1}. *${item.name}* (${item.meta}) × ${item.qty} — ${formatINR(item.price * item.qty)}\n`;
+            });
+            if (promoApplied) {
+                msg += `\n*Promo Code (CRUST10 - 10% OFF):* -${formatINR(discountVal)}`;
+            }
+            msg += `\n*Total Payable:* *${formatINR(grandTotal)}*\n*Delivery:* Free Chilled Express Delivery\n\nPlease confirm my order!`;
+
+            window.open(`https://wa.me/919825041290?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function placeBakeryOrder() {
+            if (shoppingBag.length === 0) return;
+            shoppingBag = [];
+            promoApplied = false;
+            syncBagDrawer();
+            toggleBagDrawer(false);
+            showCrustToast('Order placed! Our bakers in Patan & Gujarat are baking your treats fresh.');
+        }
+
+        function handleSweetDealsSubscribe(e) {
+            e.preventDefault();
+            e.target.reset();
+            showCrustToast('Subscribed! Use code CRUST10 for 10% off your first bake.');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenuPanel').classList.toggle('hidden');
+        }
+
+        let toastTimeout;
+        function showCrustToast(msg) {
+            const toast = document.getElementById('crustToast');
+            document.getElementById('crustToastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3400);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeCustomCakeModal();
+                closeTrackOrderModal();
+                closeGalleryLightbox();
+                toggleBagDrawer(false);
+            }
+        });
+
+        // Initialize Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBestsellersSection();
+            syncBagDrawer();
+        });
+    </script>
+</body>
+</html>

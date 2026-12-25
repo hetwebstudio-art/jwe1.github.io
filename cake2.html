@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Tier Cakes — Ultimate Chocolate Dream &amp; Fresh Indian Bakery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        brand: ['Fredoka', 'Poppins', 'sans-serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: '#DC2E3E',
+                        crimsonDeep: '#B8202F',
+                        coral: '#EB6A77',
+                        blush: '#FAD9DF',
+                        blushSoft: '#FCEBEE',
+                        cardFooter: '#F6F5F5',
+                        charcoal: '#1A1A1A',
+                        mutedGray: '#6E6E73',
+                        starGold: '#F5A623',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean invisible scrollbars for mobile horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Soft Blush Hero Canvas with subtle warmth */
+        .hero-blush-bg {
+            background: linear-gradient(135deg, #FCEBEE 0%, #FAD9DF 55%, #F6C6D0 100%);
+        }
+
+        /* Perforated Cinema/Bakery Ticket Notches */
+        .ticket-cutout {
+            position: relative;
+        }
+        .ticket-cutout::before,
+        .ticket-cutout::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 18px;
+            height: 18px;
+            background-color: #FAD9DF;
+            border-radius: 9999px;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .ticket-cutout::before {
+            left: -9px;
+        }
+        .ticket-cutout::after {
+            right: -9px;
+        }
+
+        /* Smooth image zoom on hover */
+        .sweet-zoom {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .sweet-zoom {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="bg-white text-charcoal font-sans antialiased selection:bg-crimson selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. TOP CRIMSON ANNOUNCEMENT STRIP (#DC2E3E)
+         ===================================================================== -->
+    <div class="bg-crimson text-white text-[11px] sm:text-xs font-medium py-2 px-4 text-center tracking-wide">
+        <span>Free Express Same-Day Delivery Across India • 100% Eggless &amp; Freshly Baked</span>
+    </div>
+
+    <!-- =====================================================================
+         2. CLEAN WHITE STICKY NAVIGATION BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pink-100 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[74px] gap-3">
+                
+                <!-- Left: Bold Rounded Crimson Wordmark "Sweet Tier" with Cake-Tier Icon -->
+                <a href="#" class="flex items-center gap-2 shrink-0 group">
+                    <div class="w-9 h-9 rounded-xl bg-blushSoft border border-pink-200 flex items-center justify-center text-crimson group-hover:bg-crimson group-hover:text-white transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1">
+                            <path d="M14 3v3" stroke-linecap="round"/>
+                            <rect x="8" y="6" width="12" height="6" rx="2"/>
+                            <rect x="4" y="12" width="20" height="8" rx="2.5"/>
+                            <path d="M2 23h24" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="font-brand font-bold text-2xl sm:text-[27px] tracking-tight text-crimson leading-none">
+                        Sweet Tier
+                    </span>
+                </a>
+
+                <!-- Center: Navigation Links + Live Pill Search Input -->
+                <div class="hidden lg:flex items-center gap-6 flex-1 justify-center">
+                    <nav class="flex items-center gap-6 text-[13px] font-semibold text-charcoal">
+                        <a href="#" class="text-crimson">Home</a>
+
+                        <!-- Product Dropdown -->
+                        <div class="relative group py-3">
+                            <button class="flex items-center gap-1 hover:text-crimson transition-colors">
+                                <span>Product</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-mutedGray group-hover:text-crimson"></i>
+                            </button>
+                            <div class="absolute left-0 top-full w-52 bg-white border border-pink-100 rounded-2xl shadow-xl py-2 hidden group-hover:block z-50">
+                                <button onclick="filterBestsellers('Truffle')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-blushSoft hover:text-crimson transition-colors">Truffle Cakes</button>
+                                <button onclick="filterBestsellers('Classic')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-blushSoft hover:text-crimson transition-colors">Fruit Cakes</button>
+                                <button onclick="filterBestsellers('Designer')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-blushSoft hover:text-crimson transition-colors">Designer Cakes</button>
+                                <button onclick="filterBestsellers('Desserts')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-blushSoft hover:text-crimson transition-colors">Cupcakes &amp; Brownies</button>
+                            </div>
+                        </div>
+
+                        <!-- Flavours Dropdown -->
+                        <div class="relative group py-3">
+                            <button class="flex items-center gap-1 hover:text-crimson transition-colors">
+                                <span>Flavours</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-mutedGray group-hover:text-crimson"></i>
+                            </button>
+                            <div class="absolute left-0 top-full w-48 bg-white border border-pink-100 rounded-2xl shadow-xl py-2 hidden group-hover:block z-50">
+                                <button onclick="filterByFlavour('Chocolate')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-blushSoft hover:text-crimson transition-colors">Chocolate</button>
+                                <button onclick="filterByFlavour('Red Velvet')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-blushSoft hover:text-crimson transition-colors">Red Velvet</button>
+                                <button onclick="filterByFlavour('Butterscotch')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-blushSoft hover:text-crimson transition-colors">Butterscotch</button>
+                                <button onclick="filterByFlavour('Pineapple')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-blushSoft hover:text-crimson transition-colors">Pineapple</button>
+                                <button onclick="filterByFlavour('Mango')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-blushSoft hover:text-crimson transition-colors">Mango</button>
+                            </div>
+                        </div>
+
+                        <a href="#footer" class="hover:text-crimson transition-colors">Contact</a>
+                    </nav>
+
+                    <!-- Rounded Pill Search Box -->
+                    <div class="relative w-56 xl:w-64">
+                        <input 
+                            type="text" 
+                            id="desktopCakeSearch"
+                            oninput="handleLiveSearch(this.value)"
+                            placeholder="Search cakes..." 
+                            class="w-full bg-cardFooter border border-gray-200 focus:border-crimson rounded-full pl-4 pr-9 py-2 text-xs text-charcoal placeholder-mutedGray focus:outline-none transition-colors"
+                        >
+                        <i class="fa-solid fa-magnifying-glass text-xs text-mutedGray absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    </div>
+                </div>
+
+                <!-- Right Icons: Account, Wishlist Heart Badge, City Selector & Shopping Bag Badge -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <!-- City Selector Pill -->
+                    <button 
+                        onclick="cycleDeliveryCity()" 
+                        title="Change Delivery City"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-blushSoft/80 hover:bg-blush text-[11px] font-semibold text-crimson transition-colors"
+                    >
+                        <i class="fa-solid fa-globe text-[11px]"></i>
+                        <span id="selectedCityLabel">Patan / All India</span>
+                    </button>
+
+                    <!-- Account Icon -->
+                    <button 
+                        onclick="openAccountModal()" 
+                        aria-label="Account"
+                        class="hidden sm:flex w-9 h-9 rounded-full hover:bg-cardFooter items-center justify-center text-charcoal hover:text-crimson transition-colors"
+                    >
+                        <i class="fa-regular fa-user text-sm"></i>
+                    </button>
+
+                    <!-- Wishlist Heart with Live Badge -->
+                    <button 
+                        onclick="openWishlistModal()" 
+                        aria-label="Wishlist"
+                        class="relative w-9 h-9 rounded-full hover:bg-cardFooter flex items-center justify-center text-charcoal hover:text-crimson transition-colors"
+                    >
+                        <i class="fa-regular fa-heart text-sm"></i>
+                        <span id="navWishlistBadge" class="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-crimson text-white text-[9px] font-bold flex items-center justify-center leading-none">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Shopping Bag with Live Crimson Badge -->
+                    <button 
+                        onclick="toggleBagDrawer(true)" 
+                        aria-label="Shopping Bag"
+                        class="relative w-9 h-9 rounded-full hover:bg-cardFooter flex items-center justify-center text-charcoal hover:text-crimson transition-colors"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-sm"></i>
+                        <span id="navBagBadge" class="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-crimson text-white text-[9px] font-bold flex items-center justify-center leading-none">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button 
+                        onclick="toggleMobileMenu()" 
+                        aria-label="Toggle Menu"
+                        class="lg:hidden w-9 h-9 rounded-full hover:bg-cardFooter flex items-center justify-center text-charcoal"
+                    >
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Mobile Search Bar & Collapsible Drawer -->
+            <div class="lg:hidden pb-2.5">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="mobileCakeSearch"
+                        oninput="handleLiveSearch(this.value)"
+                        placeholder="Search cakes..." 
+                        class="w-full bg-cardFooter border border-gray-200 focus:border-crimson rounded-full pl-4 pr-9 py-2 text-xs text-charcoal placeholder-mutedGray focus:outline-none"
+                    >
+                    <i class="fa-solid fa-magnifying-glass text-xs text-mutedGray absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                </div>
+
+                <div id="mobileMenuPanel" class="hidden pt-3 mt-2.5 border-t border-pink-100 text-xs font-semibold space-y-2">
+                    <a href="#" onclick="toggleMobileMenu()" class="block py-1 text-crimson">Home</a>
+                    <a href="#wish-menu" onclick="toggleMobileMenu()" class="block py-1 text-charcoal hover:text-crimson">Menu Categories</a>
+                    <a href="#bestsellers-section" onclick="toggleMobileMenu()" class="block py-1 text-charcoal hover:text-crimson">India Loves Bestsellers</a>
+                    <a href="#magical-ticket" onclick="toggleMobileMenu()" class="block py-1 text-charcoal hover:text-crimson">The Magical Ticket (20% Off)</a>
+                    <a href="#footer" onclick="toggleMobileMenu()" class="block py-1 text-charcoal hover:text-crimson">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. HERO BANNER WITH SOFT BLUSH BACKDROP & CRIMSON ORGANIC BLOB
+         ===================================================================== -->
+    <section class="relative hero-blush-bg overflow-hidden pb-14 sm:pb-20 pt-4 sm:pt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            
+            <!-- Organic Crimson Blob Container + Dessert Vignettes -->
+            <div class="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-6 min-h-[420px] sm:min-h-[470px]">
+                
+                <!-- Left Organic Rounded Crimson Red Shape (#DC2E3E) -->
+                <div class="lg:col-span-6 relative z-10">
+                    <div class="bg-crimson text-white rounded-[36px] sm:rounded-tl-[44px] sm:rounded-tr-[140px] sm:rounded-br-[180px] sm:rounded-bl-[56px] p-7 sm:p-11 lg:p-12 shadow-xl relative overflow-hidden">
+                        <!-- Subtle Decorative Cream Sparkles -->
+                        <span class="absolute top-6 right-12 w-2.5 h-2.5 rounded-full bg-white/30"></span>
+                        <span class="absolute top-12 right-8 w-1.5 h-1.5 rounded-full bg-white/50"></span>
+
+                        <h1 id="heroTitleText" class="font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.15] tracking-tight">
+                            Sweet Tier's Ultimate<br>
+                            Chocolate Dream!
+                        </h1>
+
+                        <p id="heroSubtitleText" class="text-xs sm:text-sm text-white/90 mt-3 max-w-sm leading-relaxed">
+                            Indulge in pure cocoa bliss! Handcrafted 100% eggless truffle tiers, baked fresh to order.
+                        </p>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <a 
+                                href="#bestsellers-section" 
+                                class="px-6 py-2.5 rounded-full bg-white hover:bg-blushSoft text-crimson font-bold text-xs sm:text-sm tracking-wide shadow-md transition-all"
+                            >
+                                Shop Now
+                            </a>
+                            <span class="text-[11px] font-semibold text-white/90 bg-crimsonDeep/60 px-3 py-1.5 rounded-full">
+                                100% Eggless • Fresh
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Dessert Vignette Bottom-Left: Chocolate Fudge Brownies -->
+                    <div class="hidden sm:flex items-center gap-2.5 bg-white/95 backdrop-blur-xs border border-pink-100 rounded-2xl p-2 pr-3.5 shadow-lg w-fit -mt-5 ml-4 relative z-20 cursor-pointer hover:scale-105 transition-transform" onclick="openQuickModal(5)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=200&q=80" 
+                            alt="Chocolate Fudge Brownies" 
+                            class="w-12 h-12 rounded-xl object-cover"
+                        >
+                        <div>
+                            <span class="text-[10px] font-bold text-crimson block">Fudge Brownies</span>
+                            <span class="text-[11px] font-semibold text-charcoal">₹420 • Box of 4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right & Foreground Opulent Layered Berry-and-Drip Chocolate Cake Centerpiece + Floating Vignettes -->
+                <div class="lg:col-span-6 relative flex items-center justify-center z-10">
+                    
+                    <!-- Top-Right Floating Slice of Chocolate Layer Cake Vignette -->
+                    <div class="hidden md:flex items-center gap-2 bg-white/95 border border-pink-100 rounded-2xl p-2 pr-3 shadow-lg absolute -top-3 right-2 z-20 cursor-pointer hover:scale-105 transition-transform" onclick="openQuickModal(1)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=80" 
+                            alt="Belgian Truffle Slice" 
+                            class="w-11 h-11 rounded-xl object-cover"
+                        >
+                        <div class="text-left">
+                            <span class="text-[10px] font-bold text-charcoal block">Truffle Layer Slice</span>
+                            <span class="text-[10px] font-semibold text-crimson">4.9 ★ Bestseller</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Centerpiece Layered Berry & Chocolate Drip Cake -->
+                    <div class="relative w-full max-w-[420px] sm:max-w-[460px] aspect-[4/3] rounded-[32px] overflow-hidden border-4 border-white shadow-2xl bg-white">
+                        <img 
+                            id="heroCenterCakeImg"
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Sweet Tier Layered Berry and Drip Chocolate Cake" 
+                            onerror="this.src='https://placehold.co/800x600/DC2E3E/FFFFFF?text=SWEET+TIER+CHOCOLATE+DREAM'"
+                            class="w-full h-full object-cover transition-opacity duration-300"
+                        >
+                    </div>
+
+                    <!-- Center-Front Floating Chocolate Ganache Tart Vignette -->
+                    <div class="hidden sm:flex items-center gap-2 bg-white/95 border border-pink-100 rounded-2xl p-2 pr-3 shadow-lg absolute -bottom-4 left-2 lg:-left-8 z-20 cursor-pointer hover:scale-105 transition-transform" onclick="openQuickModal(2)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=200&q=80" 
+                            alt="Chocolate Ganache Berry Tart" 
+                            class="w-11 h-11 rounded-xl object-cover"
+                        >
+                        <div>
+                            <span class="text-[10px] font-bold text-charcoal block">Cocoa Berry Tart</span>
+                            <span class="text-[10px] font-semibold text-crimson">Freshly Glazed</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-Right Floating Swirled Chocolate Cupcakes Vignette -->
+                    <div class="hidden sm:flex items-center gap-2 bg-white/95 border border-pink-100 rounded-2xl p-2 pr-3 shadow-lg absolute -bottom-4 right-2 z-20 cursor-pointer hover:scale-105 transition-transform" onclick="openQuickModal(8)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=200&q=80" 
+                            alt="Swirled Chocolate Cupcakes" 
+                            class="w-11 h-11 rounded-xl object-cover"
+                        >
+                        <div>
+                            <span class="text-[10px] font-bold text-charcoal block">Swirl Cupcakes</span>
+                            <span class="text-[10px] font-semibold text-crimson">₹480 • Set of 6</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- 3 Subtle Pagination Dots Below Hero -->
+            <div class="mt-8 flex items-center justify-center gap-2">
+                <button onclick="switchHeroSlide(0)" aria-label="Hero Slide 1" class="hero-slide-dot w-5 h-2 rounded-full bg-crimson transition-all"></button>
+                <button onclick="switchHeroSlide(1)" aria-label="Hero Slide 2" class="hero-slide-dot w-2 h-2 rounded-full bg-crimson/35 hover:bg-crimson transition-all"></button>
+                <button onclick="switchHeroSlide(2)" aria-label="Hero Slide 3" class="hero-slide-dot w-2 h-2 rounded-full bg-crimson/35 hover:bg-crimson transition-all"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SMOOTH UPWARD ROUNDED WHITE CARD OVERLAP TRANSITIONING INTO BODY
+         ===================================================================== -->
+    <main class="relative z-20 -mt-8 bg-white rounded-t-[36px] sm:rounded-t-[48px] pt-10 sm:pt-14 shadow-[0_-10px_30px_rgba(220,46,62,0.06)]">
+
+        <!-- =================================================================
+             SECTION 1: "Menu: What will you wish for?" (6 Alternating Coral/Crimson Cards)
+             ================================================================= -->
+        <section id="wish-menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+            <h2 class="font-extrabold text-2xl sm:text-3xl text-charcoal text-center mb-7 sm:mb-9 tracking-tight">
+                Menu: What will you wish for?
+            </h2>
+
+            <!-- 6-Card Strip: Smooth Horizontal Scroll on Mobile, 6-Column Grid on Desktop (`lg:grid-cols-6`) -->
+            <div class="flex overflow-x-auto snap-x snap-mandatory gap-3.5 sm:gap-4 pb-2 no-scrollbar lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0">
+                
+                <!-- Card 1: Classic (#EB6A77) -->
+                <button 
+                    onclick="filterBestsellers('Classic')" 
+                    class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start h-44 sm:h-48 rounded-2xl bg-coral hover:bg-crimson text-white p-4 flex flex-col justify-between text-left relative overflow-hidden group transition-colors shadow-sm"
+                >
+                    <span class="font-bold text-base sm:text-lg tracking-tight z-10">Classic</span>
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-md -mb-6 -mr-6 self-end">
+                        <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=400&q=80" alt="Classic Chocolate Truffle Gateau" class="w-full h-full object-cover sweet-zoom">
+                    </div>
+                </button>
+
+                <!-- Card 2: Truffle (#DC2E3E) -->
+                <button 
+                    onclick="filterBestsellers('Truffle')" 
+                    class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start h-44 sm:h-48 rounded-2xl bg-crimson hover:bg-crimsonDeep text-white p-4 flex flex-col justify-between text-left relative overflow-hidden group transition-colors shadow-sm"
+                >
+                    <span class="font-bold text-base sm:text-lg tracking-tight z-10">Truffle</span>
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-md -mb-6 -mr-6 self-end">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80" alt="Dark Ganache Slice Cake" class="w-full h-full object-cover sweet-zoom">
+                    </div>
+                </button>
+
+                <!-- Card 3: Gourmet (#EB6A77) -->
+                <button 
+                    onclick="filterBestsellers('Gourmet')" 
+                    class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start h-44 sm:h-48 rounded-2xl bg-coral hover:bg-crimson text-white p-4 flex flex-col justify-between text-left relative overflow-hidden group transition-colors shadow-sm"
+                >
+                    <span class="font-bold text-base sm:text-lg tracking-tight z-10">Gourmet</span>
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-md -mb-6 -mr-6 self-end">
+                        <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=400&q=80" alt="Layered Ferrero Praline" class="w-full h-full object-cover sweet-zoom">
+                    </div>
+                </button>
+
+                <!-- Card 4: Designer (#DC2E3E) -->
+                <button 
+                    onclick="filterBestsellers('Designer')" 
+                    class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start h-44 sm:h-48 rounded-2xl bg-crimson hover:bg-crimsonDeep text-white p-4 flex flex-col justify-between text-left relative overflow-hidden group transition-colors shadow-sm"
+                >
+                    <span class="font-bold text-base sm:text-lg tracking-tight z-10">Designer</span>
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-md -mb-6 -mr-6 self-end">
+                        <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=400&q=80" alt="Tiered Berry Cream Designer Cake" class="w-full h-full object-cover sweet-zoom">
+                    </div>
+                </button>
+
+                <!-- Card 5: Desserts (#EB6A77) -->
+                <button 
+                    onclick="filterBestsellers('Desserts')" 
+                    class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start h-44 sm:h-48 rounded-2xl bg-coral hover:bg-crimson text-white p-4 flex flex-col justify-between text-left relative overflow-hidden group transition-colors shadow-sm"
+                >
+                    <span class="font-bold text-base sm:text-lg tracking-tight z-10">Desserts</span>
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-md -mb-6 -mr-6 self-end">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&q=80" alt="Fudge Brownie Stack" class="w-full h-full object-cover sweet-zoom">
+                    </div>
+                </button>
+
+                <!-- Card 6: Cookies (#DC2E3E) -->
+                <button 
+                    onclick="filterBestsellers('Cookies')" 
+                    class="w-[155px] sm:w-[175px] lg:w-auto shrink-0 snap-start h-44 sm:h-48 rounded-2xl bg-crimson hover:bg-crimsonDeep text-white p-4 flex flex-col justify-between text-left relative overflow-hidden group transition-colors shadow-sm"
+                >
+                    <span class="font-bold text-base sm:text-lg tracking-tight z-10">Cookies</span>
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-md -mb-6 -mr-6 self-end">
+                        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=80" alt="Choco-Chip Artisan Cookies" class="w-full h-full object-cover sweet-zoom">
+                    </div>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 2: "India Loves: Bestsellers from across the country"
+             ================================================================= -->
+        <section id="bestsellers-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+            
+            <!-- Header Row: Left Bold Title + Right Crimson 'View All' Pill Button -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
+                <div>
+                    <h2 class="font-extrabold text-xl sm:text-2xl lg:text-[26px] text-charcoal tracking-tight">
+                        India Loves: Bestsellers from across the country
+                    </h2>
+                    <p id="activeBestsellerLabel" class="text-xs text-mutedGray mt-0.5">
+                        Showing top 5 freshly baked favorites across India
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <!-- Mobile Side-Scroll Arrows -->
+                    <div class="flex md:hidden items-center gap-1.5">
+                        <button onclick="scrollBestsellerCarousel(-1)" aria-label="Scroll Left" class="w-8 h-8 rounded-full bg-cardFooter border border-gray-200 flex items-center justify-center text-charcoal text-xs">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollBestsellerCarousel(1)" aria-label="Scroll Right" class="w-8 h-8 rounded-full bg-cardFooter border border-gray-200 flex items-center justify-center text-charcoal text-xs">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <button 
+                        id="viewAllBtn"
+                        onclick="toggleViewAllCakes()"
+                        class="px-5 py-2 rounded-full bg-crimson hover:bg-crimsonDeep text-white font-bold text-xs tracking-wide shadow-2xs transition-colors"
+                    >
+                        View All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Responsive Showcase: Horizontal Side-Scroll on Mobile, 5-Column Grid on Desktop (`lg:grid-cols-5`) -->
+            <div id="bestsellersShowcaseGrid" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 no-scrollbar md:grid md:grid-cols-4 lg:grid-cols-5 md:overflow-visible md:pb-0">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+        </section>
+
+        <!-- =================================================================
+             SECTION 3: "Our Promise" Rounded Blush Pill Banner (#FAD9DF)
+             ================================================================= -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="bg-blush rounded-[36px] sm:rounded-[48px] px-6 sm:px-12 py-8 sm:py-10 text-center shadow-2xs border border-pink-200/60">
+                <h2 class="font-extrabold text-2xl sm:text-3xl text-charcoal mb-7">
+                    Our Promise
+                </h2>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 max-w-4xl mx-auto">
+                    
+                    <!-- 1. On-Time Delivery -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-white/75 flex items-center justify-center text-crimson text-xl mb-2.5 shadow-2xs">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <span class="font-bold text-xs sm:text-sm text-charcoal">On-Time Delivery</span>
+                    </div>
+
+                    <!-- 2. 500+ Designs -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-white/75 flex items-center justify-center text-crimson text-xl mb-2.5 shadow-2xs">
+                            <i class="fa-solid fa-pen-ruler"></i>
+                        </div>
+                        <span class="font-bold text-xs sm:text-sm text-charcoal">500+ Designs</span>
+                    </div>
+
+                    <!-- 3. 2 Cr+ Orders -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-white/75 flex items-center justify-center text-crimson text-xl mb-2.5 shadow-2xs">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+                        <span class="font-bold text-xs sm:text-sm text-charcoal">2 Cr+ Orders</span>
+                    </div>
+
+                    <!-- 4. Baked Fresh -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-white/75 flex items-center justify-center text-crimson text-xl mb-2.5 shadow-2xs">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </div>
+                        <span class="font-bold text-xs sm:text-sm text-charcoal">Baked Fresh</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 4: "The Magical Ticket" Interactive Coupon Strip (#FAD9DF)
+             ================================================================= -->
+        <section id="magical-ticket" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+            <div class="bg-blush rounded-2xl px-6 sm:px-12 py-7 sm:py-8 border border-pink-200/70">
+                <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6 max-w-4xl mx-auto">
+                    
+                    <!-- Left 6 Columns: Stylized Crimson Perforated Ticket Graphic ('SWEET20') -->
+                    <div class="md:col-span-6 flex justify-center">
+                        <div class="ticket-cutout bg-gradient-to-r from-crimson via-crimson to-coral text-white rounded-xl shadow-lg flex items-stretch w-full max-w-[320px] overflow-hidden border border-white/25">
+                            <!-- Left Main Ticket Stub -->
+                            <div class="flex-1 py-4 px-5 flex flex-col items-center justify-center text-center border-r-2 border-dashed border-white/60">
+                                <span class="text-[9px] uppercase tracking-[0.22em] text-white/85 font-semibold">
+                                    20% OFF PRIVILEGE PASS
+                                </span>
+                                <span class="font-brand font-bold text-xl sm:text-2xl leading-tight mt-0.5">
+                                    The Magical<br>Ticket
+                                </span>
+                                <span id="ticketCodeBadge" class="mt-1.5 px-2.5 py-0.5 rounded bg-white/20 text-[10px] font-bold tracking-widest">
+                                    CODE: SWEET20
+                                </span>
+                            </div>
+
+                            <!-- Right Barcode Stub -->
+                            <div class="w-16 py-3 px-2 bg-coral/90 flex flex-col items-center justify-center gap-1">
+                                <div class="w-full h-14 flex flex-col justify-between opacity-85">
+                                    <div class="h-0.5 bg-white"></div>
+                                    <div class="h-1 bg-white"></div>
+                                    <div class="h-0.5 bg-white"></div>
+                                    <div class="h-1.5 bg-white"></div>
+                                    <div class="h-0.5 bg-white"></div>
+                                    <div class="h-1 bg-white"></div>
+                                    <div class="h-0.5 bg-white"></div>
+                                </div>
+                                <span class="text-[8px] font-bold tracking-widest uppercase">20%OFF</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 6 Columns: Bold Heading, Subtitle & 'UNLOCK NOW' Pill Button -->
+                    <div class="md:col-span-6 text-center md:text-left space-y-2.5">
+                        <h3 class="font-extrabold text-2xl sm:text-3xl text-charcoal">
+                            The Magical Ticket
+                        </h3>
+                        <p class="text-xs sm:text-sm text-mutedGray">
+                            Indulge in pure cocoa bliss! Unlock instant 20% savings on your entire Sweet Tier order.
+                        </p>
+                        <div class="pt-1.5">
+                            <button 
+                                id="unlockTicketBtn"
+                                onclick="unlockMagicalTicket()"
+                                class="px-6 py-2.5 rounded-full bg-crimson hover:bg-crimsonDeep text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
+                            >
+                                UNLOCK NOW
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 5: "What's In Your Heart?" Social Reels Strip (5 Square Cards)
+             ================================================================= -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            
+            <!-- Header Row: Left Title + Right Circular Facebook & Instagram Icons -->
+            <div class="flex items-center justify-between mb-6 sm:mb-8">
+                <h2 class="font-extrabold text-xl sm:text-2xl lg:text-[26px] text-charcoal tracking-tight">
+                    What's In Your Heart?
+                </h2>
+
+                <div class="flex items-center gap-2.5">
+                    <a href="#footer" aria-label="Facebook" class="w-8 h-8 rounded-full bg-[#1877F2] text-white flex items-center justify-center text-xs hover:opacity-90 transition-opacity">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#footer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center text-xs hover:bg-crimson transition-colors">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5 Square Rounded Photo Cards with Centered Play Circle & Top-Right Reel Badge -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+                
+                <!-- Reel 1 -->
+                <div onclick="openReelModal(0)" class="aspect-square rounded-2xl overflow-hidden relative bg-cardFooter cursor-pointer group shadow-xs">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Berry Drip Truffle Reel" class="w-full h-full object-cover sweet-zoom">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors"></div>
+                    <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-black/45 backdrop-blur-xs text-white flex items-center justify-center text-[11px]">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </span>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white/95 text-charcoal group-hover:bg-crimson group-hover:text-white flex items-center justify-center text-xs shadow-lg transition-all">
+                            <i class="fa-solid fa-play ml-0.5"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Reel 2 -->
+                <div onclick="openReelModal(1)" class="aspect-square rounded-2xl overflow-hidden relative bg-cardFooter cursor-pointer group shadow-xs">
+                    <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80" alt="Belgian Ganache Pour Reel" class="w-full h-full object-cover sweet-zoom">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors"></div>
+                    <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-black/45 backdrop-blur-xs text-white flex items-center justify-center text-[11px]">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </span>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white/95 text-charcoal group-hover:bg-crimson group-hover:text-white flex items-center justify-center text-xs shadow-lg transition-all">
+                            <i class="fa-solid fa-play ml-0.5"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Reel 3 -->
+                <div onclick="openReelModal(2)" class="aspect-square rounded-2xl overflow-hidden relative bg-cardFooter cursor-pointer group shadow-xs">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Fudge Brownie Stack Reel" class="w-full h-full object-cover sweet-zoom">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors"></div>
+                    <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-black/45 backdrop-blur-xs text-white flex items-center justify-center text-[11px]">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </span>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white/95 text-charcoal group-hover:bg-crimson group-hover:text-white flex items-center justify-center text-xs shadow-lg transition-all">
+                            <i class="fa-solid fa-play ml-0.5"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Reel 4 -->
+                <div onclick="openReelModal(3)" class="aspect-square rounded-2xl overflow-hidden relative bg-cardFooter cursor-pointer group shadow-xs">
+                    <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=600&q=80" alt="Red Velvet Cream Cheese Swirl Reel" class="w-full h-full object-cover sweet-zoom">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors"></div>
+                    <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-black/45 backdrop-blur-xs text-white flex items-center justify-center text-[11px]">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </span>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white/95 text-charcoal group-hover:bg-crimson group-hover:text-white flex items-center justify-center text-xs shadow-lg transition-all">
+                            <i class="fa-solid fa-play ml-0.5"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Reel 5 -->
+                <div onclick="openReelModal(4)" class="col-span-2 sm:col-span-1 aspect-[2/1] sm:aspect-square rounded-2xl overflow-hidden relative bg-cardFooter cursor-pointer group shadow-xs">
+                    <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=600&q=80" alt="Chocolate Truffle Cupcakes Reel" class="w-full h-full object-cover sweet-zoom">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors"></div>
+                    <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-black/45 backdrop-blur-xs text-white flex items-center justify-center text-[11px]">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </span>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white/95 text-charcoal group-hover:bg-crimson group-hover:text-white flex items-center justify-center text-xs shadow-lg transition-all">
+                            <i class="fa-solid fa-play ml-0.5"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER WITH WAVY CRIMSON TOP EDGE (#FAD9DF -> SVG WAVE -> #DC2E3E)
+         ===================================================================== -->
+    <div id="footer" class="bg-blush pt-8 sm:pt-12 mt-4">
+        <!-- Smooth Organic SVG Wave Curve into Crimson Footer -->
+        <div class="w-full overflow-hidden leading-none">
+            <svg class="w-full h-12 sm:h-20 block" viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,96 C320,10 560,0 720,42 C960,105 1220,90 1440,28 L1440,120 L0,120 Z" fill="#DC2E3E"></path>
+            </svg>
+        </div>
+
+        <footer class="bg-crimson text-white pt-4 pb-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10">
+                    
+                    <!-- Column 1 (5 Cols): Brand Wordmark + Tagline + White Pill Email Input with Embedded Crimson 'Sign Up' -->
+                    <div class="lg:col-span-5 space-y-3.5">
+                        <a href="#" class="font-brand font-bold text-3xl text-white tracking-tight inline-block">
+                            Sweet Tier
+                        </a>
+                        <p class="text-xs text-white/85 max-w-xs leading-relaxed">
+                            Sign up to get newsletter emails and enjoy exclusive sweet offers.
+                        </p>
+
+                        <form onsubmit="handleFooterNewsletter(event)" class="max-w-sm pt-1">
+                            <div class="flex items-center bg-white rounded-full p-1 shadow-md">
+                                <input 
+                                    type="email" 
+                                    required 
+                                    placeholder="Enter email address" 
+                                    class="flex-1 min-w-0 bg-transparent px-4 py-2 text-xs text-charcoal placeholder-mutedGray focus:outline-none"
+                                >
+                                <button type="submit" class="px-5 py-2 rounded-full bg-crimson hover:bg-crimsonDeep text-white font-bold text-xs transition-colors shrink-0">
+                                    Sign Up
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Column 2 (2 Cols): Newsletter -->
+                    <div class="lg:col-span-2">
+                        <h4 class="font-bold text-sm text-white mb-3.5">Newsletter</h4>
+                        <ul class="space-y-2 text-xs text-white/85">
+                            <li><a href="#wish-menu" class="hover:text-white hover:underline">About Us</a></li>
+                            <li><a href="#footer" class="hover:text-white hover:underline">Career</a></li>
+                            <li><a href="#magical-ticket" class="hover:text-white hover:underline">Rewards</a></li>
+                            <li><a href="#footer" class="hover:text-white hover:underline">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3 (2 Cols): Categories -->
+                    <div class="lg:col-span-2">
+                        <h4 class="font-bold text-sm text-white mb-3.5">Categories</h4>
+                        <ul class="space-y-2 text-xs text-white/85">
+                            <li><button onclick="filterBestsellers('Classic')" class="hover:text-white hover:underline">Classic Cakes</button></li>
+                            <li><button onclick="filterBestsellers('Cookies')" class="hover:text-white hover:underline">Cookies</button></li>
+                            <li><button onclick="filterBestsellers('Gourmet')" class="hover:text-white hover:underline">Gourmet</button></li>
+                            <li><button onclick="filterBestsellers('Designer')" class="hover:text-white hover:underline">Designer</button></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4 (3 Cols): Links -->
+                    <div class="lg:col-span-3">
+                        <h4 class="font-bold text-sm text-white mb-3.5">Links</h4>
+                        <ul class="space-y-2 text-xs text-white/85">
+                            <li><a href="#footer" class="hover:text-white hover:underline">Contact Us</a></li>
+                            <li><a href="#footer" class="hover:text-white hover:underline">Terms &amp; Conditions</a></li>
+                            <li><a href="#wish-menu" class="hover:text-white hover:underline">Sitemap</a></li>
+                            <li><a href="#footer" class="hover:text-white hover:underline">Refund Policy</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Copyright & Domain Bar (Clean, No Floating Corner Watermark) -->
+                <div class="pt-5 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/85 gap-2">
+                    <span>Copyright © 2026 Sweet Tier Cakes. All Rights Reserved.</span>
+                    <span class="font-semibold">www.sweettiercakes.in</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =====================================================================
+         QUICK-VIEW CAKE CUSTOMIZER MODAL (Weight: 500g/1kg/2kg, Eggless, Message)
+         ===================================================================== -->
+    <div id="cakeQuickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden relative max-h-[92vh] overflow-y-auto border border-pink-100">
+            <button onclick="closeQuickModal()" aria-label="Close Modal" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-blushSoft hover:bg-crimson text-charcoal hover:text-white flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+            <div id="quickModalContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         REEL PREVIEW & SHOP-THE-CAKE LIGHTBOX MODAL
+         ===================================================================== -->
+    <div id="reelLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative">
+            <button onclick="closeReelModal()" aria-label="Close Reel" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-crimson flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+            <div id="reelModalBody"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         WISHLIST & ACCOUNT MODALS
+         ===================================================================== -->
+    <div id="wishlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-pink-100">
+            <button onclick="closeWishlistModal()" aria-label="Close Wishlist" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-blushSoft text-charcoal flex items-center justify-center text-xs">✕</button>
+            <h3 class="font-extrabold text-xl text-charcoal mb-3">Your Saved Cakes</h3>
+            <div id="wishlistItemsContainer" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-pink-100">
+            <button onclick="closeAccountModal()" aria-label="Close Account" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-blushSoft text-charcoal flex items-center justify-center text-xs">✕</button>
+            <span class="px-3 py-1 rounded-full bg-blushSoft text-crimson font-bold text-[10px] uppercase tracking-wider">Sweet Tier Rewards</span>
+            <h3 class="font-extrabold text-xl text-charcoal mt-2">Track Order or Sign In</h3>
+            <p class="text-xs text-mutedGray mt-1">Enter your mobile number or Order ID to view live cake dispatch.</p>
+            <form onsubmit="submitAccountLookup(event)" class="mt-4 space-y-3 text-xs">
+                <input type="text" required placeholder="Mobile Number or Order ID (e.g. ST-9042)" class="w-full bg-cardFooter border border-gray-200 focus:border-crimson rounded-full px-4 py-2.5 text-charcoal focus:outline-none">
+                <button type="submit" class="w-full py-2.5 rounded-full bg-crimson hover:bg-crimsonDeep text-white font-bold">
+                    Check Live Order Status
+                </button>
+            </form>
+            <div id="accountLookupResult" class="hidden mt-3 p-3 rounded-2xl bg-blushSoft text-xs text-charcoal"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER SHOPPING BAG DRAWER (With Promo 'SWEET20' & WhatsApp)
+         ===================================================================== -->
+    <div id="bagBackdrop" onclick="toggleBagDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs"></div>
+    <aside id="bagDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-pink-100 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-4 sm:p-5 bg-blushSoft border-b border-pink-100 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-crimson"></i>
+                <h3 class="font-extrabold text-lg text-charcoal">Your Sweet Tier Bag</h3>
+            </div>
+            <button onclick="toggleBagDrawer(false)" aria-label="Close Bag" class="w-8 h-8 rounded-full bg-white hover:bg-crimson text-charcoal hover:text-white flex items-center justify-center text-xs transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Bag Items Container -->
+        <div id="bagDrawerItems" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Drawer Footer: Promo Code 'SWEET20', Totals & WhatsApp / Express Checkout -->
+        <div id="bagDrawerFooter" class="p-4 sm:p-5 bg-cardFooter border-t border-gray-200 space-y-3.5">
+            <!-- Promo Code Input -->
+            <div>
+                <form onsubmit="applyPromoCodeForm(event)" class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="bagPromoInput" 
+                        placeholder="Promo code (Try SWEET20)" 
+                        class="flex-1 bg-white border border-gray-200 focus:border-crimson rounded-full px-4 py-2 text-xs uppercase font-semibold focus:outline-none"
+                    >
+                    <button type="submit" class="px-4 py-2 rounded-full bg-charcoal hover:bg-crimson text-white font-bold text-xs transition-colors">
+                        Apply
+                    </button>
+                </form>
+                <p id="bagPromoStatus" class="text-[11px] mt-1 hidden"></p>
+            </div>
+
+            <!-- Totals -->
+            <div class="space-y-1 text-xs border-t border-gray-200 pt-2.5">
+                <div class="flex justify-between text-mutedGray">
+                    <span>Subtotal</span>
+                    <span id="bagSubtotalVal" class="font-bold text-charcoal">₹0</span>
+                </div>
+                <div id="bagDiscountRow" class="hidden justify-between text-crimson font-semibold">
+                    <span>Magical Ticket Discount (SWEET20 — 20%)</span>
+                    <span id="bagDiscountVal">-₹0</span>
+                </div>
+                <div class="flex justify-between text-mutedGray">
+                    <span>Same-Day Chilled Delivery</span>
+                    <span class="text-green-600 font-bold">FREE</span>
+                </div>
+                <div class="flex justify-between font-extrabold text-lg text-charcoal pt-2 border-t border-gray-200">
+                    <span>Total Payable</span>
+                    <span id="bagTotalVal" class="text-crimson">₹0</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2 pt-1">
+                <button onclick="orderBagViaWhatsApp()" class="w-full py-3 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white font-bold text-xs tracking-wide flex items-center justify-center gap-2 shadow-2xs transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Order via WhatsApp</span>
+                </button>
+                <button onclick="placeExpressOrder()" class="w-full py-3 rounded-full bg-crimson hover:bg-crimsonDeep text-white font-bold text-xs tracking-wide shadow-xs transition-colors">
+                    Place Express Order
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CELEBRATORY TOAST NOTIFICATION -->
+    <div id="sweetToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-charcoal text-white border border-crimson px-4 py-3 rounded-full shadow-xl text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-crimson"></span>
+        <span id="sweetToastMsg">Added to your Sweet Tier Bag</span>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT BAKERY ENGINE
+         ===================================================================== -->
+    <script>
+        // 1. HERO CAROUSEL SLIDES (3 Dots)
+        const heroSlides = [
+            {
+                titleHTML: `Sweet Tier's Ultimate<br>Chocolate Dream!`,
+                subtitle: `Indulge in pure cocoa bliss! Handcrafted 100% eggless truffle tiers, baked fresh to order.`,
+                image: `https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85`
+            },
+            {
+                titleHTML: `Velvety Red Velvet &amp;<br>Berry Couture!`,
+                subtitle: `Whipped Madagascar cream cheese layers topped with fresh berries for birthdays and anniversaries.`,
+                image: `https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=1000&q=85`
+            },
+            {
+                titleHTML: `Grand Designer Tiers<br>Baked With Love!`,
+                subtitle: `From bespoke floral celebrations to midnight truffle surprises delivered chilled to your doorstep.`,
+                image: `https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1000&q=85`
+            }
+        ];
+
+        function switchHeroSlide(idx) {
+            const slide = heroSlides[idx];
+            if (!slide) return;
+            document.getElementById('heroTitleText').innerHTML = slide.titleHTML;
+            document.getElementById('heroSubtitleText').textContent = slide.subtitle;
+
+            const img = document.getElementById('heroCenterCakeImg');
+            img.style.opacity = '0.35';
+            setTimeout(() => {
+                img.src = slide.image;
+                img.style.opacity = '1';
+            }, 150);
+
+            document.querySelectorAll('.hero-slide-dot').forEach((dot, i) => {
+                if (i === idx) {
+                    dot.className = 'hero-slide-dot w-5 h-2 rounded-full bg-crimson transition-all';
+                } else {
+                    dot.className = 'hero-slide-dot w-2 h-2 rounded-full bg-crimson/35 hover:bg-crimson transition-all';
+                }
+            });
+        }
+
+        // 2. CURATED 8-PRODUCT INDIAN BAKERY CATALOG
+        const sweetCatalog = [
+            {
+                id: 1,
+                category: 'Truffle',
+                flavour: 'Chocolate',
+                name: 'Chocolate Truffle',
+                rating: '4.9',
+                price: 499,
+                mrp: 699,
+                description: 'Three layers of moist Belgian dark chocolate sponge drenched in silky 70% couverture ganache and chocolate truffles.',
+                image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 2,
+                category: 'Classic',
+                flavour: 'Chocolate',
+                name: 'Choco Chip',
+                rating: '4.9',
+                price: 549,
+                mrp: 749,
+                description: 'Rich Dutch cocoa cream cake loaded with crunchy dark & white Belgian choco chips inside every layer.',
+                image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 3,
+                category: 'Classic',
+                flavour: 'Mango',
+                name: 'Tropical Fruit',
+                rating: '4.8',
+                price: 460,
+                mrp: 620,
+                description: 'Cloud-light vanilla cream sponge topped with fresh Alphonso mango, kiwi, dragonfruit, and glazed cherries.',
+                image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 4,
+                category: 'Classic',
+                flavour: 'Butterscotch',
+                name: 'Butterscotch',
+                rating: '4.8',
+                price: 450,
+                mrp: 599,
+                description: 'Golden caramelized cashew praline crunch layered with velvety butterscotch whipped cream and caramel drizzle.',
+                image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 5,
+                category: 'Classic',
+                flavour: 'Pineapple',
+                name: 'Pineapple',
+                rating: '4.9',
+                price: 420,
+                mrp: 580,
+                description: 'Classic bakery-style fresh pineapple cream cake infused with juicy pineapple tidbits and white chocolate shavings.',
+                image: 'https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 6,
+                category: 'Gourmet',
+                flavour: 'Red Velvet',
+                name: 'Red Velvet Royale',
+                rating: '4.9',
+                price: 599,
+                mrp: 799,
+                description: 'Signature crimson velvet sponge frosted with tangy-sweet cream cheese mousse and ruby red velvet crumbs.',
+                image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 7,
+                category: 'Designer',
+                flavour: 'Chocolate',
+                name: 'Rasmalai Tres Leches',
+                rating: '5.0',
+                price: 649,
+                mrp: 849,
+                description: 'Saffron-cardamom milk-soaked sponge crowned with soft pistachio rasmalai, rose petals, and silver varq.',
+                image: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=650&q=85'
+            },
+            {
+                id: 8,
+                category: 'Desserts',
+                flavour: 'Chocolate',
+                name: 'Hazelnut Crunch',
+                rating: '4.9',
+                price: 579,
+                mrp: 760,
+                description: 'Roasted Piedmont hazelnut gianduja mousse layered with crispy wafer feuilletine and dark chocolate glaze.',
+                image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=650&q=85'
+            }
+        ];
+
+        // 3. STATE MANAGEMENT
+        let shoppingBag = [];
+        let wishlistIds = new Set();
+        let showAllItems = false;
+        let currentCategoryFilter = 'All';
+        let ticketPromoUnlocked = false;
+
+        const deliveryCities = ['Patan / All India', 'Ahmedabad', 'Gandhinagar', 'Mumbai', 'Surat', 'Jaipur'];
+        let cityIndex = 0;
+
+        function cycleDeliveryCity() {
+            cityIndex = (cityIndex + 1) % deliveryCities.length;
+            document.getElementById('selectedCityLabel').textContent = deliveryCities[cityIndex];
+            showSweetToast(`Delivery location set to ${deliveryCities[cityIndex]}`);
+        }
+
+        function formatINR(num) {
+            return '₹' + num.toLocaleString('en-IN');
+        }
+
+        function getBlushFallback(title) {
+            return `https://placehold.co/500x500/FCEBEE/DC2E3E?text=${encodeURIComponent(title)}`;
+        }
+
+        // 4. RENDER 'INDIA LOVES: BESTSELLERS' CARDS (Mobile Side-Scroll | Desktop 5-Col Grid)
+        function renderBestsellersGrid(customList = null) {
+            const grid = document.getElementById('bestsellersShowcaseGrid');
+            const label = document.getElementById('activeBestsellerLabel');
+            const viewAllBtn = document.getElementById('viewAllBtn');
+
+            let list = [];
+            if (customList !== null) {
+                list = customList;
+                label.textContent = `Search results (${list.length} cakes found)`;
+            } else if (currentCategoryFilter !== 'All') {
+                list = sweetCatalog.filter(c => c.category === currentCategoryFilter || c.flavour === currentCategoryFilter);
+                if (list.length === 0) list = sweetCatalog.slice(0, 5);
+                label.textContent = `Filtered by: ${currentCategoryFilter} (${list.length})`;
+                viewAllBtn.textContent = 'Reset Filter';
+            } else {
+                list = showAllItems ? sweetCatalog : sweetCatalog.slice(0, 5);
+                label.textContent = showAllItems
+                    ? `Showing all ${list.length} freshly baked creations`
+                    : `Showing top 5 freshly baked favorites across India`;
+                viewAllBtn.textContent = showAllItems ? 'Show Top 5' : 'View All';
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-mutedGray">No cakes matched your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(cake => {
+                const isWished = wishlistIds.has(cake.id);
+                return `
+                <article 
+                    onclick="openQuickModal(${cake.id})"
+                    class="w-[210px] sm:w-[230px] md:w-auto shrink-0 snap-start rounded-2xl overflow-hidden border border-gray-200/80 bg-white shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between cursor-pointer group"
+                >
+                    <!-- Upper Crisp White-Background Cake Photo + Floating Top-Right Wishlist Heart -->
+                    <div class="relative aspect-square bg-white p-3 flex items-center justify-center overflow-hidden">
+                        <img 
+                            src="${cake.image}" 
+                            alt="${cake.name}" 
+                            loading="lazy"
+                            onerror="this.src='${getBlushFallback(cake.name)}'"
+                            class="w-full h-full object-cover rounded-xl sweet-zoom"
+                        >
+
+                        <button 
+                            onclick="event.stopPropagation(); toggleWishlistItem(${cake.id})"
+                            aria-label="Save ${cake.name} to wishlist"
+                            class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white border border-gray-100 shadow-sm flex items-center justify-center text-xs transition-transform active:scale-90"
+                        >
+                            <i class="${isWished ? 'fa-solid fa-heart text-crimson' : 'fa-solid fa-heart text-crimson/35 hover:text-crimson'}"></i>
+                        </button>
+                    </div>
+
+                    <!-- Lower Light-Gray Info Footer (#F6F5F5) + Bottom-Right Crimson Cart Square Button -->
+                    <div class="bg-cardFooter p-3.5 pt-3 flex items-end justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-xs sm:text-[13px] text-charcoal truncate group-hover:text-crimson transition-colors">
+                                ${cake.name}
+                            </h3>
+
+                            <div class="flex items-center gap-1 mt-0.5 text-[10px]">
+                                <span class="text-starGold tracking-tighter">★★★★★</span>
+                                <span class="font-semibold text-mutedGray">${cake.rating}</span>
+                            </div>
+
+                            <div class="flex items-baseline gap-1.5 mt-1">
+                                <span class="font-extrabold text-sm text-charcoal">${formatINR(cake.price)}</span>
+                                <span class="text-[11px] text-mutedGray line-through">${formatINR(cake.mrp)}</span>
+                            </div>
+                        </div>
+
+                        <button 
+                            onclick="event.stopPropagation(); quickAddCake(${cake.id})"
+                            aria-label="Add ${cake.name} to bag"
+                            class="w-9 h-9 rounded-xl bg-crimson hover:bg-crimsonDeep text-white flex items-center justify-center text-xs shrink-0 shadow-xs transition-transform active:scale-90"
+                        >
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function filterBestsellers(cat) {
+            currentCategoryFilter = cat;
+            showAllItems = true;
+            renderBestsellersGrid();
+            document.getElementById('bestsellers-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function filterByFlavour(flav) {
+            currentCategoryFilter = flav;
+            showAllItems = true;
+            renderBestsellersGrid();
+            document.getElementById('bestsellers-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function toggleViewAllCakes() {
+            if (currentCategoryFilter !== 'All') {
+                currentCategoryFilter = 'All';
+                showAllItems = false;
+            } else {
+                showAllItems = !showAllItems;
+            }
+            renderBestsellersGrid();
+        }
+
+        function scrollBestsellerCarousel(dir) {
+            const grid = document.getElementById('bestsellersShowcaseGrid');
+            if (!grid) return;
+            grid.scrollBy({ left: dir * grid.clientWidth * 0.78, behavior: 'smooth' });
+        }
+
+        // 5. LIVE SEARCH BAR LOGIC
+        function handleLiveSearch(query) {
+            const q = query.trim().toLowerCase();
+            const dInput = document.getElementById('desktopCakeSearch');
+            const mInput = document.getElementById('mobileCakeSearch');
+            if (dInput && dInput.value !== query) dInput.value = query;
+            if (mInput && mInput.value !== query) mInput.value = query;
+
+            if (!q) {
+                renderBestsellersGrid();
+                return;
+            }
+
+            const matches = sweetCatalog.filter(c =>
+                c.name.toLowerCase().includes(q) ||
+                c.category.toLowerCase().includes(q) ||
+                c.flavour.toLowerCase().includes(q)
+            );
+            renderBestsellersGrid(matches);
+        }
+
+        // 6. QUICK-VIEW CAKE CUSTOMIZER MODAL (Weight: 500g / 1 kg / 2 kg, Eggless Badge, Cake Message)
+        function openQuickModal(cakeId) {
+            const cake = sweetCatalog.find(c => c.id === cakeId);
+            if (!cake) return;
+
+            let chosenWeight = '500g';
+            const multipliers = { '500g': 1, '1 kg': 1.85, '2 kg': 3.5 };
+
+            const modal = document.getElementById('cakeQuickViewModal');
+            const content = document.getElementById('quickModalContent');
+
+            function drawQuickModal() {
+                const finalPrice = Math.round(cake.price * multipliers[chosenWeight]);
+                const finalMrp = Math.round(cake.mrp * multipliers[chosenWeight]);
+
+                content.innerHTML = `
+                    <div class="bg-blushSoft/60 p-5 flex flex-col justify-between">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-white p-2 shadow-2xs">
+                            <img 
+                                src="${cake.image}" 
+                                alt="${cake.name}" 
+                                onerror="this.src='${getBlushFallback(cake.name)}'"
+                                class="w-full h-full object-cover rounded-xl"
+                            >
+                        </div>
+                        <div class="mt-3 flex items-center justify-between text-[11px] font-semibold text-charcoal">
+                            <span class="inline-flex items-center gap-1.5 text-green-700">
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-600"></span> 100% Eggless
+                            </span>
+                            <span class="text-crimson">Same-Day Chilled Delivery</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-blush text-crimson font-bold text-[10px] uppercase tracking-wider">
+                                ${cake.category} • ${cake.flavour}
+                            </span>
+                            <h3 class="font-extrabold text-xl sm:text-2xl text-charcoal mt-1.5">${cake.name}</h3>
+                            <div class="flex items-center gap-1.5 text-xs mt-1">
+                                <span class="text-starGold">★★★★★</span>
+                                <span class="font-semibold text-mutedGray">${cake.rating} (Verified Indian Bakery Rating)</span>
+                            </div>
+
+                            <div class="flex items-baseline gap-2 mt-2 pb-2.5 border-b border-gray-100">
+                                <span class="font-extrabold text-2xl text-crimson">${formatINR(finalPrice)}</span>
+                                <span class="text-xs text-mutedGray line-through">${formatINR(finalMrp)}</span>
+                            </div>
+
+                            <p class="text-xs text-mutedGray leading-relaxed mt-2.5">
+                                ${cake.description}
+                            </p>
+
+                            <!-- Weight Selector -->
+                            <div class="mt-3.5">
+                                <span class="text-[11px] font-bold text-charcoal block mb-1.5">Select Weight</span>
+                                <div class="grid grid-cols-3 gap-2 text-xs">
+                                    ${['500g', '1 kg', '2 kg'].map(wt => `
+                                        <button 
+                                            type="button"
+                                            onclick="selectModalCakeWeight('${wt}')"
+                                            class="py-2 rounded-xl border font-bold transition-all ${
+                                                chosenWeight === wt 
+                                                ? 'border-crimson bg-crimson text-white shadow-2xs' 
+                                                : 'border-gray-200 bg-white text-charcoal hover:border-crimson'
+                                            }"
+                                        >${wt}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Cake Message Input -->
+                            <div class="mt-3">
+                                <label class="text-[11px] font-bold text-charcoal block mb-1">Message on Cake (Optional)</label>
+                                <input 
+                                    type="text" 
+                                    id="modalCakeMsgInput" 
+                                    placeholder="e.g., Happy Birthday Aarav!" 
+                                    class="w-full bg-cardFooter border border-gray-200 focus:border-crimson rounded-xl px-3.5 py-2 text-xs text-charcoal focus:outline-none"
+                                >
+                            </div>
+                        </div>
+
+                        <button 
+                            onclick="confirmAddCustomCakeToBag(${cake.id}, '${chosenWeight}', ${finalPrice})"
+                            class="w-full py-3 rounded-full bg-crimson hover:bg-crimsonDeep text-white font-bold text-xs tracking-wide flex items-center justify-center gap-2 shadow-sm transition-colors"
+                        >
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Add to Bag — ${formatINR(finalPrice)}</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            window.selectModalCakeWeight = function(wt) {
+                chosenWeight = wt;
+                drawQuickModal();
+            };
+
+            window.confirmAddCustomCakeToBag = function(id, weight, price) {
+                const msg = document.getElementById('modalCakeMsgInput')?.value.trim() || '';
+                addCakeToBag({
+                    id: id,
+                    name: cake.name,
+                    price: price,
+                    image: cake.image,
+                    weight: weight,
+                    message: msg,
+                    qty: 1
+                });
+                closeQuickModal();
+            };
+
+            drawQuickModal();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuickModal() {
+            const modal = document.getElementById('cakeQuickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. "THE MAGICAL TICKET" UNLOCK & AUTO-APPLY 'SWEET20' (20% OFF)
+        function unlockMagicalTicket() {
+            ticketPromoUnlocked = true;
+            const btn = document.getElementById('unlockTicketBtn');
+            btn.textContent = 'UNLOCKED: SWEET20 (20% OFF) ✓';
+            btn.classList.remove('bg-crimson');
+            btn.classList.add('bg-charcoal');
+
+            const input = document.getElementById('bagPromoInput');
+            if (input) input.value = 'SWEET20';
+
+            // Copy SWEET20 to clipboard safely using execCommand fallback
+            const temp = document.createElement('textarea');
+            temp.value = 'SWEET20';
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(temp);
+
+            syncBagDrawer();
+            showSweetToast('🎉 Magical Ticket Unlocked! Code SWEET20 (20% OFF) applied to your bag!');
+        }
+
+        // 8. SOCIAL REELS LIGHTBOX MODAL ("What's In Your Heart?")
+        const socialReels = [
+            {
+                cakeId: 1,
+                title: '70% Belgian Chocolate Ganache Pour',
+                caption: 'Watch warm couverture chocolate cascade over three moist eggless truffle layers.',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                cakeId: 2,
+                cakeName: 'Choco Chip',
+                title: 'Triple Choco Chip Crunch Layering',
+                caption: 'Loaded with dark and white Belgian choco chips in every single bite.',
+                image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                cakeId: 8,
+                title: 'Warm Fudge Brownie & Hazelnut Stack',
+                caption: 'Baked fresh every morning with roasted hazelnuts and pure cocoa butter.',
+                image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                cakeId: 6,
+                title: 'Red Velvet Cream Cheese Swirl',
+                caption: 'Velvety crimson sponge paired with whipped Madagascar vanilla cream cheese.',
+                image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                cakeId: 1,
+                title: 'Midnight Truffle Cupcake Piping',
+                caption: 'Hand-piped silky chocolate rosettes ready for same-day doorstep gifting.',
+                image: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=85'
+            }
+        ];
+
+        function openReelModal(idx) {
+            const reel = socialReels[idx];
+            if (!reel) return;
+            const cake = sweetCatalog.find(c => c.id === reel.cakeId) || sweetCatalog[0];
+
+            const modal = document.getElementById('reelLightboxModal');
+            const body = document.getElementById('reelModalBody');
+            body.innerHTML = `
+                <div class="aspect-square bg-charcoal relative">
+                    <img src="${reel.image}" alt="${reel.title}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-5 right-5 text-white">
+                        <span class="px-2.5 py-0.5 rounded-full bg-crimson text-[10px] font-bold uppercase">Sweet Tier Reel</span>
+                        <h4 class="font-bold text-lg mt-1">${reel.title}</h4>
+                        <p class="text-xs text-white/80 mt-0.5">${reel.caption}</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-blushSoft flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${cake.image}" alt="${cake.name}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold text-crimson uppercase block">Featured In Reel</span>
+                            <h5 class="font-bold text-xs text-charcoal truncate">${cake.name} — ${formatINR(cake.price)}</h5>
+                        </div>
+                    </div>
+                    <button onclick="closeReelModal(); openQuickModal(${cake.id});" class="px-4 py-2 rounded-full bg-crimson hover:bg-crimsonDeep text-white font-bold text-xs shrink-0">
+                        Shop Cake
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeReelModal() {
+            const modal = document.getElementById('reelLightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 9. WISHLIST & ACCOUNT MODALS
+        function toggleWishlistItem(cakeId) {
+            const cake = sweetCatalog.find(c => c.id === cakeId);
+            if (!cake) return;
+
+            if (wishlistIds.has(cakeId)) {
+                wishlistIds.delete(cakeId);
+                showSweetToast(`Removed ${cake.name} from wishlist`);
+            } else {
+                wishlistIds.add(cakeId);
+                showSweetToast(`Saved ${cake.name} to wishlist`);
+            }
+
+            document.getElementById('navWishlistBadge').textContent = wishlistIds.size;
+            renderBestsellersGrid();
+        }
+
+        function openWishlistModal() {
+            const modal = document.getElementById('wishlistModal');
+            const container = document.getElementById('wishlistItemsContainer');
+
+            if (wishlistIds.size === 0) {
+                container.innerHTML = `<p class="text-xs text-mutedGray py-6 text-center">No saved cakes yet. Tap the heart icon on any cake to save it!</p>`;
+            } else {
+                const items = Array.from(wishlistIds).map(id => sweetCatalog.find(c => c.id === id)).filter(Boolean);
+                container.innerHTML = items.map(item => `
+                    <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-cardFooter">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-xs text-charcoal truncate">${item.name}</h4>
+                                <span class="text-xs font-extrabold text-crimson">${formatINR(item.price)}</span>
+                            </div>
+                        </div>
+                        <button onclick="closeWishlistModal(); openQuickModal(${item.id});" class="px-3.5 py-1.5 rounded-full bg-crimson text-white font-bold text-[10px] shrink-0">
+                            Select
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWishlistModal() {
+            const modal = document.getElementById('wishlistModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openAccountModal() {
+            const modal = document.getElementById('accountModal');
+            document.getElementById('accountLookupResult').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAccountModal() {
+            const modal = document.getElementById('accountModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitAccountLookup(e) {
+            e.preventDefault();
+            const res = document.getElementById('accountLookupResult');
+            res.classList.remove('hidden');
+            res.innerHTML = `<strong class="text-crimson block mb-0.5">✓ Kitchen Status: Freshly Frosted</strong>Your eggless cake is packed in a chilled insulated box and scheduled for on-time doorstep delivery.`;
+        }
+
+        // 10. SLIDE-OVER SHOPPING BAG DRAWER
+        function quickAddCake(cakeId) {
+            const cake = sweetCatalog.find(c => c.id === cakeId);
+            if (!cake) return;
+            addCakeToBag({
+                id: cake.id,
+                name: cake.name,
+                price: cake.price,
+                image: cake.image,
+                weight: '500g',
+                message: '',
+                qty: 1
+            });
+        }
+
+        function addCakeToBag(itemObj) {
+            const existingIdx = shoppingBag.findIndex(i => i.id === itemObj.id && i.weight === itemObj.weight && i.message === itemObj.message);
+            if (existingIdx > -1) {
+                shoppingBag[existingIdx].qty += 1;
+            } else {
+                shoppingBag.push(itemObj);
+            }
+            syncBagDrawer();
+            showSweetToast(`${itemObj.name} (${itemObj.weight}) added to bag!`);
+        }
+
+        function changeBagQty(index, delta) {
+            shoppingBag[index].qty += delta;
+            if (shoppingBag[index].qty <= 0) {
+                shoppingBag.splice(index, 1);
+            }
+            syncBagDrawer();
+        }
+
+        function removeBagItem(index) {
+            shoppingBag.splice(index, 1);
+            syncBagDrawer();
+        }
+
+        function applyPromoCodeForm(e) {
+            e.preventDefault();
+            const code = document.getElementById('bagPromoInput').value.trim().toUpperCase();
+            const status = document.getElementById('bagPromoStatus');
+            status.classList.remove('hidden', 'text-crimson', 'text-green-600');
+
+            if (code === 'SWEET20') {
+                ticketPromoUnlocked = true;
+                status.textContent = '✓ Magical Ticket SWEET20 applied! 20% discount unlocked.';
+                status.classList.add('text-green-600');
+                syncBagDrawer();
+            } else {
+                ticketPromoUnlocked = false;
+                status.textContent = 'Invalid code. Click UNLOCK NOW on The Magical Ticket for SWEET20 (20% Off).';
+                status.classList.add('text-crimson');
+                syncBagDrawer();
+            }
+        }
+
+        function syncBagDrawer() {
+            const badge = document.getElementById('navBagBadge');
+            const itemsEl = document.getElementById('bagDrawerItems');
+            const footer = document.getElementById('bagDrawerFooter');
+
+            const totalQty = shoppingBag.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = shoppingBag.reduce((sum, i) => sum + i.price * i.qty, 0);
+            badge.textContent = totalQty;
+
+            if (shoppingBag.length === 0) {
+                footer.classList.add('hidden');
+                itemsEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-14 px-4">
+                        <div class="w-12 h-12 rounded-full bg-blushSoft flex items-center justify-center text-crimson mb-3">
+                            <i class="fa-solid fa-cake-candles text-lg"></i>
+                        </div>
+                        <h4 class="font-extrabold text-lg text-charcoal">Your Sweet Tier Bag is Empty</h4>
+                        <p class="text-xs text-mutedGray mt-1 max-w-xs">
+                            Explore 100% eggless truffle cakes, fruit gateaux, and artisan brownies baked fresh for you!
+                        </p>
+                        <button onclick="toggleBagDrawer(false)" class="mt-5 px-5 py-2.5 rounded-full bg-crimson text-white font-bold text-xs">
+                            Explore Menu
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            const discountVal = ticketPromoUnlocked ? Math.round(subtotal * 0.20) : 0;
+            const grandTotal = Math.max(0, subtotal - discountVal);
+
+            document.getElementById('bagSubtotalVal').textContent = formatINR(subtotal);
+            const discountRow = document.getElementById('bagDiscountRow');
+            if (ticketPromoUnlocked) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                document.getElementById('bagDiscountVal').textContent = '-' + formatINR(discountVal);
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+            document.getElementById('bagTotalVal').textContent = formatINR(grandTotal);
+
+            itemsEl.innerHTML = shoppingBag.map((item, idx) => `
+                <div class="p-3 rounded-2xl bg-cardFooter border border-gray-200/80 flex items-center gap-3">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-white shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h5 class="font-bold text-xs text-charcoal truncate">${item.name}</h5>
+                            <button onclick="removeBagItem(${idx})" aria-label="Remove item" class="text-mutedGray hover:text-crimson text-xs">
+                                ✕
+                            </button>
+                        </div>
+                        <span class="text-[11px] text-mutedGray block truncate mt-0.5">
+                            100% Eggless • ${item.weight}${item.message ? ' • "' + item.message + '"' : ''}
+                        </span>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-extrabold text-xs text-crimson">${formatINR(item.price * item.qty)}</span>
+                            <div class="flex items-center bg-white border border-gray-200 rounded-full overflow-hidden text-xs">
+                                <button onclick="changeBagQty(${idx}, -1)" class="px-2.5 py-0.5 hover:bg-blushSoft font-bold">-</button>
+                                <span class="px-2 py-0.5 font-semibold">${item.qty}</span>
+                                <button onclick="changeBagQty(${idx}, 1)" class="px-2.5 py-0.5 hover:bg-blushSoft font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleBagDrawer(open) {
+            const drawer = document.getElementById('bagDrawer');
+            const backdrop = document.getElementById('bagBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // 11. WHATSAPP ORDER & EXPRESS CHECKOUT
+        function orderBagViaWhatsApp() {
+            if (shoppingBag.length === 0) return;
+            const city = document.getElementById('selectedCityLabel')?.textContent || 'All India';
+            const subtotal = shoppingBag.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const discountVal = ticketPromoUnlocked ? Math.round(subtotal * 0.20) : 0;
+            const grandTotal = Math.max(0, subtotal - discountVal);
+
+            let msg = `🎂 *SWEET TIER CAKES — FRESH ORDER* 🎂\n\n`;
+            msg += `*Delivery City:* ${city}\n\n`;
+            shoppingBag.forEach((item, i) => {
+                msg += `${i + 1}. *${item.name}* (${item.weight}, Eggless)${item.message ? ` [Msg: "${item.message}"]` : ''} × ${item.qty} — ${formatINR(item.price * item.qty)}\n`;
+            });
+            if (ticketPromoUnlocked) {
+                msg += `\n*Magical Ticket (SWEET20 - 20% OFF):* -${formatINR(discountVal)}`;
+            }
+            msg += `\n*Total Payable:* *${formatINR(grandTotal)}*\n*Delivery:* Free Same-Day Chilled Delivery\n\nPlease confirm my order!`;
+
+            window.open(`https://wa.me/919825092000?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function placeExpressOrder() {
+            if (shoppingBag.length === 0) return;
+            shoppingBag = [];
+            ticketPromoUnlocked = false;
+            syncBagDrawer();
+            toggleBagDrawer(false);
+            showSweetToast('Order confirmed! Our bakers are preparing your fresh cake now.');
+        }
+
+        function handleFooterNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showSweetToast('Subscribed! Welcome to Sweet Tier Cakes rewards.');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenuPanel').classList.toggle('hidden');
+        }
+
+        let toastTimer;
+        function showSweetToast(msg) {
+            const toast = document.getElementById('sweetToast');
+            document.getElementById('sweetToastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3400);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeQuickModal();
+                closeReelModal();
+                closeWishlistModal();
+                closeAccountModal();
+                toggleBagDrawer(false);
+            }
+        });
+
+        // Initialize Sweet Tier Storefront
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBestsellersGrid();
+            syncBagDrawer();
+        });
+    </script>
+</body>
+</html>
